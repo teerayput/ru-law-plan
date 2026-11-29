@@ -1,0 +1,1448 @@
+{
+ "name": "หลักสูตรนิติศาสตรบัณฑิต (หลักสูตรปรับปรุง พ.ศ. 2565)",
+ "faculty": "คณะนิติศาสตร์ มหาวิทยาลัยรามคำแหง",
+ "source": "ระเบียบการสมัครเข้าเป็นนักศึกษา ม.ร. พ.ศ. 2569 (04_69.pdf) หน้า 67-73",
+ "totalCredits": 140,
+ "sections": [
+  {
+   "id": "ge",
+   "name": "หมวดวิชาศึกษาทั่วไป",
+   "heading": "รายวิชาตามทักษะ ไม่น้อยกว่า 30 หน่วยกิต",
+   "credits": 30,
+   "groups": [
+    {
+     "id": "ge-thai",
+     "name": "(1) ภาษาไทย (เลือก 1 วิชา) 3 หน่วยกิต",
+     "path": [
+      "1. กลุ่มวิชาพัฒนาทักษะการเรียนรู้ตลอดชีวิต ไม่น้อยกว่า 15 หน่วยกิต",
+      "1.1 ด้านทักษะการใช้ภาษาเพื่อการสื่อสาร 9 หน่วยกิต"
+     ],
+     "type": "elective",
+     "requiredCredits": 3,
+     "courses": [
+      {
+       "code": "RAM1101",
+       "name": "ทักษะการใช้ภาษาไทย",
+       "nameEn": "Thai Language Skills",
+       "credits": 3
+      },
+      {
+       "code": "RAM1102",
+       "name": "ภาษาไทยเพื่อการนำเสนอ",
+       "nameEn": "Thai for Presentations",
+       "credits": 3
+      },
+      {
+       "code": "RAM1103",
+       "name": "ภาษาไทยเพื่อการสื่อสารในการทำงาน",
+       "nameEn": "Thai for Communication at Work",
+       "credits": 3
+      }
+     ]
+    },
+    {
+     "id": "ge-eng",
+     "name": "(2) ภาษาอังกฤษ (บังคับ 1 วิชา) 3 หน่วยกิต",
+     "path": [
+      "1. กลุ่มวิชาพัฒนาทักษะการเรียนรู้ตลอดชีวิต ไม่น้อยกว่า 15 หน่วยกิต",
+      "1.1 ด้านทักษะการใช้ภาษาเพื่อการสื่อสาร 9 หน่วยกิต"
+     ],
+     "type": "required",
+     "requiredCredits": 3,
+     "courses": [
+      {
+       "code": "RAM1111",
+       "name": "ภาษาอังกฤษในชีวิตประจำวัน",
+       "nameEn": "English in Daily Life",
+       "credits": 3
+      }
+     ]
+    },
+    {
+     "id": "ge-foreign",
+     "name": "(3) ภาษาและวัฒนธรรมต่างประเทศ (เลือก 1 วิชา) 3 หน่วยกิต",
+     "path": [
+      "1. กลุ่มวิชาพัฒนาทักษะการเรียนรู้ตลอดชีวิต ไม่น้อยกว่า 15 หน่วยกิต",
+      "1.1 ด้านทักษะการใช้ภาษาเพื่อการสื่อสาร 9 หน่วยกิต"
+     ],
+     "type": "elective",
+     "requiredCredits": 3,
+     "courses": [
+      {
+       "code": "RAM1112",
+       "name": "ภาษาและวัฒนธรรมอังกฤษ",
+       "nameEn": "English Language and Culture",
+       "credits": 3
+      },
+      {
+       "code": "RAM1113",
+       "name": "ภาษาและวัฒนธรรมจีน",
+       "nameEn": "Chinese Language and Culture",
+       "credits": 3
+      },
+      {
+       "code": "RAM1114",
+       "name": "ภาษาและวัฒนธรรมญี่ปุ่น",
+       "nameEn": "Japanese Language and Culture",
+       "credits": 3
+      },
+      {
+       "code": "RAM1115",
+       "name": "ภาษาและวัฒนธรรมเกาหลี",
+       "nameEn": "Korean Language and Culture",
+       "credits": 3
+      },
+      {
+       "code": "RAM1116",
+       "name": "ภาษาและวัฒนธรรมมลายู",
+       "nameEn": "Malay Language and Culture",
+       "credits": 3
+      },
+      {
+       "code": "RAM1117",
+       "name": "ภาษาและวัฒนธรรมเมียนมา",
+       "nameEn": "Myanmar Language and Culture",
+       "credits": 3
+      },
+      {
+       "code": "RAM1118",
+       "name": "ภาษาและวัฒนธรรมเขมร",
+       "nameEn": "Khmer Language and Culture",
+       "credits": 3
+      },
+      {
+       "code": "RAM1119",
+       "name": "ภาษาและวัฒนธรรมเวียดนาม",
+       "nameEn": "Vietnamese Language and Culture",
+       "credits": 3
+      },
+      {
+       "code": "RAM1121",
+       "name": "ภาษาและวัฒนธรรมลาว",
+       "nameEn": "Laotian Language and Culture",
+       "credits": 3
+      },
+      {
+       "code": "RAM1122",
+       "name": "ภาษาและวัฒนธรรมอาหรับ",
+       "nameEn": "Arabic Language and Culture",
+       "credits": 3
+      },
+      {
+       "code": "RAM1123",
+       "name": "ภาษาฮินดีและวัฒนธรรมอินเดีย",
+       "nameEn": "Hindi Language and Indian Culture",
+       "credits": 3
+      },
+      {
+       "code": "RAM1124",
+       "name": "ภาษาและวัฒนธรรมฝรั่งเศส",
+       "nameEn": "French Language and Culture",
+       "credits": 3
+      },
+      {
+       "code": "RAM1125",
+       "name": "ภาษาและวัฒนธรรมเยอรมัน",
+       "nameEn": "German Language and Culture",
+       "credits": 3
+      },
+      {
+       "code": "RAM1126",
+       "name": "ภาษาและวัฒนธรรมสเปน",
+       "nameEn": "Spanish Language and Culture",
+       "credits": 3
+      },
+      {
+       "code": "RAM1127",
+       "name": "ภาษาและวัฒนธรรมรัสเซีย",
+       "nameEn": "Russian Language and Culture",
+       "credits": 3
+      },
+      {
+       "code": "RAM1128",
+       "name": "ภาษาและวัฒนธรรมกรีก",
+       "nameEn": "Greek Language and Culture",
+       "credits": 3
+      }
+     ]
+    },
+    {
+     "id": "ge-tech",
+     "name": "1.2 ด้านทักษะการใช้เทคโนโลยี (เลือก 1 วิชา) 3 หน่วยกิต",
+     "path": [
+      "1. กลุ่มวิชาพัฒนาทักษะการเรียนรู้ตลอดชีวิต ไม่น้อยกว่า 15 หน่วยกิต"
+     ],
+     "type": "elective",
+     "requiredCredits": 3,
+     "courses": [
+      {
+       "code": "RAM1131",
+       "name": "ทักษะการเข้าใจดิจิทัล",
+       "nameEn": "Digital Literacy",
+       "credits": 3
+      },
+      {
+       "code": "RAM1132",
+       "name": "ทักษะทางสารสนเทศ",
+       "nameEn": "Information Literacy",
+       "credits": 3
+      }
+     ]
+    },
+    {
+     "id": "ge-adapt",
+     "name": "1.3 ด้านทักษะการปรับตัว (เลือก 1 วิชา) 3 หน่วยกิต",
+     "path": [
+      "1. กลุ่มวิชาพัฒนาทักษะการเรียนรู้ตลอดชีวิต ไม่น้อยกว่า 15 หน่วยกิต"
+     ],
+     "type": "elective",
+     "requiredCredits": 3,
+     "courses": [
+      {
+       "code": "RAM1141",
+       "name": "ศาสตร์แห่งบุคลิกภาพ",
+       "nameEn": "Science of Personality",
+       "credits": 3
+      },
+      {
+       "code": "RAM1142",
+       "name": "การพัฒนาคุณภาพชีวิตและสังคม",
+       "nameEn": "Quality of Life and Society Development",
+       "credits": 3
+      }
+     ]
+    },
+    {
+     "id": "ge-think",
+     "name": "2.1 ด้านทักษะการคิด (เลือก 1 วิชา) 3 หน่วยกิต",
+     "path": [
+      "2. กลุ่มวิชาพัฒนาทักษะการเป็นผู้สร้างสรรค์นวัตกรรม ไม่น้อยกว่า 6 หน่วยกิต"
+     ],
+     "type": "elective",
+     "requiredCredits": 3,
+     "courses": [
+      {
+       "code": "RAM1201",
+       "name": "ความคิดสร้างสรรค์เพื่อการพัฒนานวัตกรรม",
+       "nameEn": "Creativity for Innovation Development",
+       "credits": 3
+      },
+      {
+       "code": "RAM1202",
+       "name": "ศิลป์สร้างสรรค์",
+       "nameEn": "Creativity Arts",
+       "credits": 3
+      },
+      {
+       "code": "RAM1203",
+       "name": "ศาสตร์การคิดเปลี่ยนโลก",
+       "nameEn": "Thinking Science that Changes the World",
+       "credits": 3
+      },
+      {
+       "code": "RAM1204",
+       "name": "คณิตศาสตร์และสถิติเพื่อการดำเนินชีวิตในโลกสมัยใหม่",
+       "nameEn": "Mathematics and Statistics for Daily Life in the Modern World",
+       "credits": 3
+      }
+     ]
+    },
+    {
+     "id": "ge-entre",
+     "name": "2.2 ด้านทักษะการเป็นผู้ประกอบการ (เลือก 1 วิชา) 3 หน่วยกิต",
+     "path": [
+      "2. กลุ่มวิชาพัฒนาทักษะการเป็นผู้สร้างสรรค์นวัตกรรม ไม่น้อยกว่า 6 หน่วยกิต"
+     ],
+     "type": "elective",
+     "requiredCredits": 3,
+     "courses": [
+      {
+       "code": "RAM1211",
+       "name": "ศาสตร์แห่งการเป็นผู้ประกอบการ",
+       "nameEn": "Principles of Entrepreneurship",
+       "credits": 3
+      },
+      {
+       "code": "RAM1212",
+       "name": "ผู้ประกอบการรุ่นใหม่",
+       "nameEn": "Smart Entrepreneurs",
+       "credits": 3
+      },
+      {
+       "code": "RAM1213",
+       "name": "ภูมิปัญญาท้องถิ่นกับการพัฒนานวัตกรรมเพื่อสังคมและเศรษฐกิจ",
+       "nameEn": "Local Wisdom and Innovation Development for Society and Economy",
+       "credits": 3
+      },
+      {
+       "code": "RAM1214",
+       "name": "วิถีวิทย์สู่โมเดลเศรษฐกิจ BCG",
+       "nameEn": "Science, Technology, and Innovation (STI) for the BCG Economy Model",
+       "credits": 3
+      }
+     ]
+    },
+    {
+     "id": "ge-citizen-req",
+     "name": "บังคับ 1 วิชา 3 หน่วยกิต",
+     "path": [
+      "3. กลุ่มวิชาพัฒนาทักษะการเป็นพลเมืองที่เข้มแข็ง ไม่น้อยกว่า 9 หน่วยกิต",
+      "3.1 ด้านทักษะการเป็นพลเมืองและการมีจิตอาสา 6 หน่วยกิต"
+     ],
+     "type": "required",
+     "requiredCredits": 3,
+     "courses": [
+      {
+       "code": "RAM1301",
+       "name": "(RAM1000) คุณธรรมคู่ความรู้",
+       "nameEn": "Morality and Knowledge",
+       "credits": 3
+      }
+     ]
+    },
+    {
+     "id": "ge-citizen-el",
+     "name": "เลือก 1 วิชา 3 หน่วยกิต",
+     "path": [
+      "3. กลุ่มวิชาพัฒนาทักษะการเป็นพลเมืองที่เข้มแข็ง ไม่น้อยกว่า 9 หน่วยกิต",
+      "3.1 ด้านทักษะการเป็นพลเมืองและการมีจิตอาสา 6 หน่วยกิต"
+     ],
+     "type": "elective",
+     "requiredCredits": 3,
+     "courses": [
+      {
+       "code": "RAM1302",
+       "name": "การเมืองและกฎหมายในชีวิตประจำวัน",
+       "nameEn": "Politics and Law in Daily Life",
+       "credits": 3
+      },
+      {
+       "code": "RAM1303",
+       "name": "วิทยาศาสตร์เพื่อการพัฒนาที่ยั่งยืน",
+       "nameEn": "Science for Sustainable Development",
+       "credits": 3
+      }
+     ]
+    },
+    {
+     "id": "ge-art",
+     "name": "3.2 ด้านการเห็นคุณค่าของศิลปะและวัฒนธรรม (เลือก 1 วิชา) 3 หน่วยกิต",
+     "path": [
+      "3. กลุ่มวิชาพัฒนาทักษะการเป็นพลเมืองที่เข้มแข็ง ไม่น้อยกว่า 9 หน่วยกิต"
+     ],
+     "type": "elective",
+     "requiredCredits": 3,
+     "courses": [
+      {
+       "code": "RAM1311",
+       "name": "ศิลปะและวัฒนธรรมในท้องถิ่นไทย",
+       "nameEn": "Thai Local Art and Culture",
+       "credits": 3
+      },
+      {
+       "code": "RAM1312",
+       "name": "วัฒนธรรมร่วมสมัยกับการเปลี่ยนฉับพลันทางดิจิทัล",
+       "nameEn": "Contemporary Culture and Digital Disruption",
+       "credits": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "major",
+   "name": "หมวดวิชาเฉพาะ",
+   "heading": "หมวดวิชาเฉพาะ 104 หน่วยกิต",
+   "credits": 104,
+   "groups": [
+    {
+     "id": "core-1",
+     "name": "1. กลุ่มวิชาหลักทั่วไปแห่งกฎหมาย",
+     "path": [
+      "กลุ่มวิชาแกน (วิชาบังคับทางกฎหมาย) 92 หน่วยกิต"
+     ],
+     "type": "required",
+     "requiredCredits": 9,
+     "courses": [
+      {
+       "code": "LAW1102",
+       "name": "หลักกฎหมายเอกชน",
+       "nameEn": "Principle of Private Law",
+       "credits": 2
+      },
+      {
+       "code": "LAW1106",
+       "name": "ประวัติศาสตร์กฎหมายไทยและระบบกฎหมายหลัก",
+       "nameEn": "Thai Legal History and Major Legal Systems",
+       "credits": 3
+      },
+      {
+       "code": "LAW4105",
+       "name": "หลักวิชาชีพและจรรยาบรรณของนักกฎหมาย",
+       "nameEn": "Legal Profession, Ethics Visual Moral and Disciplines for Lawyers",
+       "credits": 2
+      },
+      {
+       "code": "LAW4107",
+       "name": "นิติปรัชญา",
+       "nameEn": "Philosophy of Law",
+       "credits": 2
+      }
+     ]
+    },
+    {
+     "id": "core-2",
+     "name": "2. กลุ่มวิชากฎหมายแพ่ง",
+     "path": [
+      "กลุ่มวิชาแกน (วิชาบังคับทางกฎหมาย) 92 หน่วยกิต"
+     ],
+     "type": "required",
+     "requiredCredits": 16,
+     "courses": [
+      {
+       "code": "LAW1103",
+       "name": "กฎหมายแพ่งและพาณิชย์ว่าด้วยนิติกรรมและสัญญา",
+       "nameEn": "Civil and Commercial Code : Juristic Acts and Contracts",
+       "credits": 3
+      },
+      {
+       "code": "LAW2101",
+       "name": "กฎหมายแพ่งและพาณิชย์ว่าด้วยทรัพย์",
+       "nameEn": "Civil and Commercial Code : Property",
+       "credits": 3
+      },
+      {
+       "code": "LAW2102",
+       "name": "กฎหมายแพ่งและพาณิชย์ว่าด้วยหนี้",
+       "nameEn": "Civil and Commercial Code : Obligation",
+       "credits": 3
+      },
+      {
+       "code": "LAW2103",
+       "name": "กฎหมายแพ่งและพาณิชย์ว่าด้วยละเมิด จัดการงานนอกสั่ง ลาภมิควรได้",
+       "nameEn": "Civil and Commercial Code : Torts, Management of Affairs Without Mandate and Undue Enrichment",
+       "credits": 2
+      },
+      {
+       "code": "LAW3103",
+       "name": "กฎหมายแพ่งและพาณิชย์ว่าด้วยครอบครัว",
+       "nameEn": "Civil and Commercial Code : Family",
+       "credits": 3
+      },
+      {
+       "code": "LAW3109",
+       "name": "กฎหมายแพ่งและพาณิชย์ว่าด้วยมรดก",
+       "nameEn": "Civil and Commercial Code : Succession",
+       "credits": 2
+      }
+     ]
+    },
+    {
+     "id": "core-3",
+     "name": "3. กลุ่มวิชากฎหมายอาญา",
+     "path": [
+      "กลุ่มวิชาแกน (วิชาบังคับทางกฎหมาย) 92 หน่วยกิต"
+     ],
+     "type": "required",
+     "requiredCredits": 7,
+     "courses": [
+      {
+       "code": "LAW2106",
+       "name": "กฎหมายอาญา 1",
+       "nameEn": "Criminal Law 1",
+       "credits": 3
+      },
+      {
+       "code": "LAW2107",
+       "name": "กฎหมายอาญา 2",
+       "nameEn": "Criminal Law 2",
+       "credits": 2
+      },
+      {
+       "code": "LAW3101",
+       "name": "กฎหมายอาญา 3",
+       "nameEn": "Criminal Law 3",
+       "credits": 2
+      }
+     ]
+    },
+    {
+     "id": "core-4",
+     "name": "4. กลุ่มวิชากฎหมายมหาชน",
+     "path": [
+      "กลุ่มวิชาแกน (วิชาบังคับทางกฎหมาย) 92 หน่วยกิต"
+     ],
+     "type": "required",
+     "requiredCredits": 8,
+     "courses": [
+      {
+       "code": "LAW1101",
+       "name": "หลักกฎหมายมหาชน",
+       "nameEn": "Principle of Public Law",
+       "credits": 2
+      },
+      {
+       "code": "LAW2104",
+       "name": "กฎหมายรัฐธรรมนูญและสถาบันการเมือง",
+       "nameEn": "Constitutional Law and Political Institution",
+       "credits": 3
+      },
+      {
+       "code": "LAW3112",
+       "name": "กฎหมายปกครอง",
+       "nameEn": "Administrative Law",
+       "credits": 3
+      }
+     ]
+    },
+    {
+     "id": "core-5",
+     "name": "5. กลุ่มวิชากฎหมายพาณิชย์และธุรกิจ",
+     "path": [
+      "กลุ่มวิชาแกน (วิชาบังคับทางกฎหมาย) 92 หน่วยกิต"
+     ],
+     "type": "required",
+     "requiredCredits": 16,
+     "courses": [
+      {
+       "code": "LAW2105",
+       "name": "กฎหมายแพ่งและพาณิชย์ว่าด้วยซื้อขาย แลกเปลี่ยน ให้",
+       "nameEn": "Civil and Commercial Code : Sale, Exchange, Gift",
+       "credits": 2
+      },
+      {
+       "code": "LAW2108",
+       "name": "กฎหมายแพ่งและพาณิชย์ว่าด้วยเช่าทรัพย์ เช่าซื้อ จ้างแรงงาน จ้างทำของ รับขน",
+       "nameEn": "Civil and Commercial Code : Hire of Property, Hire Purchase, Hire of Services,Hire of work, Carriages",
+       "credits": 2
+      },
+      {
+       "code": "LAW2109",
+       "name": "กฎหมายแพ่งและพาณิชย์ว่าด้วยยืม ฝากทรัพย์ เก็บของในคลังสินค้า ประนีประนอมยอมความ การพนันขันต่อ",
+       "nameEn": "Civil and Commercial Code : Loan, Deposit, Warehousing, Compromise, Gambling and Betting",
+       "credits": 2
+      },
+      {
+       "code": "LAW2110",
+       "name": "กฎหมายแพ่งและพาณิชย์ว่าด้วย ค้ำประกัน จำนอง จำนำ",
+       "nameEn": "Civil and Commercial Code : Suretyship, Mortgage, Pledge",
+       "credits": 2
+      },
+      {
+       "code": "LAW2111",
+       "name": "กฎหมายแพ่งและพาณิชย์ว่าด้วยตัวแทน นายหน้า",
+       "nameEn": "Civil and Commercial Code : Agency, Brokerage",
+       "credits": 2
+      },
+      {
+       "code": "LAW2112",
+       "name": "กฎหมายแพ่งและพาณิชย์ว่าด้วยประกันภัย",
+       "nameEn": "Civil and Commercial Code : Insurance",
+       "credits": 2
+      },
+      {
+       "code": "LAW2113",
+       "name": "กฎหมายแพ่งและพาณิชย์ว่าด้วยตั๋วเงิน บัญชีเดินสะพัด",
+       "nameEn": "Civil and Commercial Code : Bills, Current Account",
+       "credits": 2
+      },
+      {
+       "code": "LAW3102",
+       "name": "กฎหมายแพ่งและพาณิชย์ว่าด้วยหุ้นส่วน บริษัท และบริษัทมหาชนจำกัด",
+       "nameEn": "Civil and Commercial Code : Partnerships, Companies, Public Company Limited",
+       "credits": 2
+      }
+     ]
+    },
+    {
+     "id": "core-6",
+     "name": "6. กลุ่มวิชากฎหมายวิธีสบัญญัติ",
+     "path": [
+      "กลุ่มวิชาแกน (วิชาบังคับทางกฎหมาย) 92 หน่วยกิต"
+     ],
+     "type": "required",
+     "requiredCredits": 16,
+     "courses": [
+      {
+       "code": "LAW3104",
+       "name": "พระธรรมนูญศาลยุติธรรม",
+       "nameEn": "Law on Court Organization",
+       "credits": 2
+      },
+      {
+       "code": "LAW3105",
+       "name": "กฎหมายวิธีพิจารณาความแพ่ง 1",
+       "nameEn": "Civil Procedure Code 1",
+       "credits": 3
+      },
+      {
+       "code": "LAW3106",
+       "name": "กฎหมายวิธีพิจารณาความอาญา 1",
+       "nameEn": "Criminal Procedure Code 1",
+       "credits": 3
+      },
+      {
+       "code": "LAW3107",
+       "name": "กฎหมายวิธีพิจารณาความแพ่ง 2",
+       "nameEn": "Civil Procedure Code 2",
+       "credits": 2
+      },
+      {
+       "code": "LAW3108",
+       "name": "กฎหมายวิธีพิจารณาความอาญา 2",
+       "nameEn": "Criminal Procedure Code 2",
+       "credits": 2
+      },
+      {
+       "code": "LAW3111",
+       "name": "กฎหมายลักษณะพยาน",
+       "nameEn": "Law of Evidence",
+       "credits": 2
+      },
+      {
+       "code": "LAW3117",
+       "name": "หลักวิธีพิจารณาความทางกฎหมายมหาชน",
+       "nameEn": "Principle of Public Procedure Law",
+       "credits": 2
+      }
+     ]
+    },
+    {
+     "id": "core-7",
+     "name": "7. กลุ่มวิชากฎหมายระหว่างประเทศ",
+     "path": [
+      "กลุ่มวิชาแกน (วิชาบังคับทางกฎหมาย) 92 หน่วยกิต"
+     ],
+     "type": "required",
+     "requiredCredits": 6,
+     "courses": [
+      {
+       "code": "LAW4103",
+       "name": "กฎหมายระหว่างประเทศแผนกคดีเมือง",
+       "nameEn": "Public International Law",
+       "credits": 3
+      },
+      {
+       "code": "LAW4106",
+       "name": "กฎหมายระหว่างประเทศแผนกคดีบุคคลและคดีอาญา",
+       "nameEn": "Private and Criminal International Law",
+       "credits": 3
+      }
+     ]
+    },
+    {
+     "id": "core-8",
+     "name": "8. กลุ่มวิชากฎหมายเกี่ยวกับการเปลี่ยนแปลงทางสังคม การพัฒนาชุมชนหรือวิทยาศาสตร์และเทคโนโลยี",
+     "path": [
+      "กลุ่มวิชาแกน (วิชาบังคับทางกฎหมาย) 92 หน่วยกิต"
+     ],
+     "type": "required",
+     "requiredCredits": 14,
+     "courses": [
+      {
+       "code": "LAW3110",
+       "name": "กฎหมายล้มละลายและฟื้นฟูกิจการ",
+       "nameEn": "Bankruptcy and Reorganization Law",
+       "credits": 2
+      },
+      {
+       "code": "LAW4101",
+       "name": "กฎหมายเกี่ยวกับภาษีเงินได้",
+       "nameEn": "Law on Income Tax",
+       "credits": 2
+      },
+      {
+       "code": "LAW4102",
+       "name": "การว่าความและการจัดทำเอกสารทางกฎหมาย",
+       "nameEn": "Lawyer Practice and Legal Document Preparation",
+       "credits": 2
+      },
+      {
+       "code": "LAW4104",
+       "name": "กฎหมายแรงงานและการประกันสังคม",
+       "nameEn": "Labour and Social Security Law",
+       "credits": 2
+      },
+      {
+       "code": "LAW4108",
+       "name": "กฎหมายที่ดิน",
+       "nameEn": "Land Law",
+       "credits": 2
+      },
+      {
+       "code": "LAW4109",
+       "name": "กฎหมายทรัพย์สินทางปัญญา 1",
+       "nameEn": "Intellectual Property Law 1",
+       "credits": 2
+      },
+      {
+       "code": "LAW4110",
+       "name": "กฎหมายการค้าระหว่างประเทศ",
+       "nameEn": "International Trade Law",
+       "credits": 2
+      }
+     ]
+    },
+    {
+     "id": "law-elective",
+     "name": "กลุ่มวิชาเฉพาะด้าน (วิชาเลือกทางกฎหมาย) 12 หน่วยกิต",
+     "path": [],
+     "type": "elective",
+     "requiredCredits": 12,
+     "courses": [
+      {
+       "code": "LAW3131",
+       "name": "กฎหมายอาญาเปรียบเทียบ",
+       "nameEn": "Comparative Criminal Law",
+       "credits": 3,
+       "sub": "1. กฎหมายอาญาและกระบวนการยุติธรรมทางอาญา"
+      },
+      {
+       "code": "LAW3132",
+       "name": "ปัญหาในกฎหมายอาญา",
+       "nameEn": "Problems in Criminal Law",
+       "credits": 3,
+       "sub": "1. กฎหมายอาญาและกระบวนการยุติธรรมทางอาญา"
+      },
+      {
+       "code": "LAW3133",
+       "name": "อาชญาวิทยาและทัณฑวิทยา",
+       "nameEn": "Criminology and Penology",
+       "credits": 3,
+       "sub": "1. กฎหมายอาญาและกระบวนการยุติธรรมทางอาญา"
+      },
+      {
+       "code": "LAW3134",
+       "name": "นิติเวชศาสตร์",
+       "nameEn": "Forensic Medicine",
+       "credits": 3,
+       "sub": "1. กฎหมายอาญาและกระบวนการยุติธรรมทางอาญา"
+      },
+      {
+       "code": "LAW3135",
+       "name": "การสืบสวนและสอบสวน",
+       "nameEn": "Criminal Inquiry and Interrogation",
+       "credits": 3,
+       "sub": "1. กฎหมายอาญาและกระบวนการยุติธรรมทางอาญา"
+      },
+      {
+       "code": "LAW3136",
+       "name": "ปัญหาในกฎหมายวิธีพิจารณาความอาญา",
+       "nameEn": "Problems in Criminal Procedure Law",
+       "credits": 3,
+       "sub": "1. กฎหมายอาญาและกระบวนการยุติธรรมทางอาญา"
+      },
+      {
+       "code": "LAW3138",
+       "name": "กฎหมายเกี่ยวกับการกระทำผิดของเด็กและเยาวชน และวิธีพิจารณาคดีเยาวชนและครอบครัว",
+       "nameEn": "Law on Juvenile Delinquency and Procedure of the Court",
+       "credits": 3,
+       "sub": "1. กฎหมายอาญาและกระบวนการยุติธรรมทางอาญา"
+      },
+      {
+       "code": "LAW3155",
+       "name": "อาชญากรรมทางเศรษฐกิจ",
+       "nameEn": "Economic Crime",
+       "credits": 3,
+       "sub": "1. กฎหมายอาญาและกระบวนการยุติธรรมทางอาญา"
+      },
+      {
+       "code": "LAW3168",
+       "name": "กฎหมายยาเสพติด",
+       "nameEn": "Law of Narcotic Drugs",
+       "credits": 3,
+       "sub": "1. กฎหมายอาญาและกระบวนการยุติธรรมทางอาญา",
+       "star": true
+      },
+      {
+       "code": "LAW3169",
+       "name": "อาชญากรรมไซเบอร์",
+       "nameEn": "Cybercrime Law",
+       "credits": 3,
+       "sub": "1. กฎหมายอาญาและกระบวนการยุติธรรมทางอาญา",
+       "star": true
+      },
+      {
+       "code": "LAW4173",
+       "name": "กระบวนการยุติธรรมทางอาญาเปรียบเทียบ",
+       "nameEn": "Comparative Criminal Law",
+       "credits": 3,
+       "sub": "1. กฎหมายอาญาและกระบวนการยุติธรรมทางอาญา"
+      },
+      {
+       "code": "LAW3137",
+       "name": "ปัญหาในกฎหมายวิธีพิจารณาความแพ่ง",
+       "nameEn": "Problems in Civil Procedure Law",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW3156",
+       "name": "อนุญาโตตุลาการ",
+       "nameEn": "Arbitration",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW3161",
+       "name": "กฎหมายแพ่งเปรียบเทียบ",
+       "nameEn": "Comparative Civil Law",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW3162",
+       "name": "กฎหมายธุรกิจเปรียบเทียบ",
+       "nameEn": "Comparative Business Law",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW3163",
+       "name": "สัญญาสำคัญทางธุรกิจ",
+       "nameEn": "Major Business Contracts",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW3164",
+       "name": "ปัญหาในกฎหมายแพ่ง",
+       "nameEn": "Problems in Civil Law",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW3165",
+       "name": "การให้คำปรึกษาปัญหากฎหมายทางธุรกิจ",
+       "nameEn": "Counsel for Problems in Business Law",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW3167",
+       "name": "กฎหมายเกี่ยวกับธุรกิจประกันภัย",
+       "nameEn": "Insurance Business Law",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4137",
+       "name": "กฎหมายทรัพย์สินทางปัญญา 2",
+       "nameEn": "Law on Intellectual Property 2",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4138",
+       "name": "กฎหมายศุลกากร",
+       "nameEn": "Customs Law",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4143",
+       "name": "กฎหมายเกี่ยวกับธุรกิจอสังหาริมทรัพย์",
+       "nameEn": "Law on Real Estate Business",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4154",
+       "name": "หลักการบัญชีสำหรับนักกฎหมาย",
+       "nameEn": "Accounting for Lawyers",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4159",
+       "name": "การเจรจาต่อรอง",
+       "nameEn": "Negotiation",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4169",
+       "name": "ปัญหาในกฎหมายทรัพย์สินทางปัญญาและการค้าระหว่างประเทศ",
+       "nameEn": "Problems in Intellectual Property Law",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4170",
+       "name": "กฎหมายการค้าระหว่างประเทศในยุคเศรษฐกิจดิจิทัล",
+       "nameEn": "International Trade Law in Digital Economy",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4171",
+       "name": "กฎหมายบริษัทเปรียบเทียบ",
+       "nameEn": "Comparative Company Tax",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4176",
+       "name": "กฎหมายเกี่ยวกับภาษีสรรพสามิต",
+       "nameEn": "Law on Excise Tax",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4177",
+       "name": "กฎหมายเกี่ยวกับภาษีมูลค่าเพิ่ม ภาษีธุรกิจเฉพาะและอากรแสตมป์",
+       "nameEn": "Law on Value Added Tax, Specific Business Tax and Stamp Duty",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4180",
+       "name": "การวางแผนโครงสร้างภาษีเบื้องต้นสำหรับธุรกิจ",
+       "nameEn": "Basic Tax Planning for Business",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4183",
+       "name": "กฎหมายภาษีระหว่างประเทศเบื้องต้น",
+       "nameEn": "Introduction to International Tax Law",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4184",
+       "name": "กฎหมายเกี่ยวกับสถาบันการเงิน",
+       "nameEn": "Law on Financial Institution",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4185",
+       "name": "กฎหมายเกี่ยวกับการลงทุน",
+       "nameEn": "Investment Law",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4186",
+       "name": "กฎหมายหลักทรัพย์และตลาดหลักทรัพย์",
+       "nameEn": "Securities and Exchange Law",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4187",
+       "name": "ปัญหาในกฎหมายพาณิชย์",
+       "nameEn": "Problems in Commercial Law",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4190",
+       "name": "กฎหมายซื้อขายระหว่างประเทศ",
+       "nameEn": "International Sale of Goods Law",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4191",
+       "name": "กฎหมายเกี่ยวกับการก่อสร้าง",
+       "nameEn": "Construction Law",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4192",
+       "name": "กฎหมายการแข่งขันทางการค้า",
+       "nameEn": "Competition Law",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4193",
+       "name": "กฎหมายดิจิทัล",
+       "nameEn": "Digital Law",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4194",
+       "name": "กฎหมายคุ้มครองข้อมูลส่วนบุคคลสำหรับภาคธุรกิจ",
+       "nameEn": "Personal Data Protection Law for Business",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4195",
+       "name": "ปัญหาในกฎหมายล้มละลาย",
+       "nameEn": "Problem in Bankruptcy Law",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4131",
+       "name": "กฎหมายว่าด้วยองค์การระหว่างประเทศ",
+       "nameEn": "Law on International Organization",
+       "credits": 3,
+       "sub": "3. กฎหมายระหว่างประเทศ",
+       "star": true
+      },
+      {
+       "code": "LAW4132",
+       "name": "กฎหมายอาเซียน",
+       "nameEn": "ASEAN Law",
+       "credits": 3,
+       "sub": "3. กฎหมายระหว่างประเทศ"
+      },
+      {
+       "code": "LAW4133",
+       "name": "ปัญหากฎหมายระหว่างประเทศ",
+       "nameEn": "Problems of International Law",
+       "credits": 3,
+       "sub": "3. กฎหมายระหว่างประเทศ"
+      },
+      {
+       "code": "LAW4134",
+       "name": "กฎหมายระหว่างประเทศว่าด้วยทะเล",
+       "nameEn": "International Law of The Sea",
+       "credits": 3,
+       "sub": "3. กฎหมายระหว่างประเทศ"
+      },
+      {
+       "code": "LAW4135",
+       "name": "กฎหมายเศรษฐกิจระหว่างประเทศ",
+       "nameEn": "International Economic Law",
+       "credits": 3,
+       "sub": "3. กฎหมายระหว่างประเทศ"
+      },
+      {
+       "code": "LAW4136",
+       "name": "กฎหมายพาณิชย์นาวี",
+       "nameEn": "Maritime Law",
+       "credits": 3,
+       "sub": "3. กฎหมายระหว่างประเทศ"
+      },
+      {
+       "code": "LAW4149",
+       "name": "กฎหมายอากาศ",
+       "nameEn": "Air Law",
+       "credits": 3,
+       "sub": "3. กฎหมายระหว่างประเทศ"
+      },
+      {
+       "code": "LAW4160",
+       "name": "กฎหมายประชาคมอาเซียน",
+       "nameEn": "ASEAN Community Law",
+       "credits": 3,
+       "sub": "3. กฎหมายระหว่างประเทศ"
+      },
+      {
+       "code": "LAW4161",
+       "name": "กฎหมายสหภาพยุโรป",
+       "nameEn": "European Union Law",
+       "credits": 3,
+       "sub": "3. กฎหมายระหว่างประเทศ"
+      },
+      {
+       "code": "LAW4163",
+       "name": "สิทธิมนุษยชน",
+       "nameEn": "Human Rights",
+       "credits": 3,
+       "sub": "3. กฎหมายระหว่างประเทศ"
+      },
+      {
+       "code": "LAW4188",
+       "name": "กฎหมายการทูตและความสัมพันธ์ทางกงสุล",
+       "nameEn": "Diplomatic Law and Consular Relations",
+       "credits": 3,
+       "sub": "3. กฎหมายระหว่างประเทศ"
+      },
+      {
+       "code": "LAW4189",
+       "name": "กฎหมายมนุษยธรรมระหว่างประเทศ",
+       "nameEn": "International Humanitarian Law",
+       "credits": 3,
+       "sub": "3. กฎหมายระหว่างประเทศ"
+      },
+      {
+       "code": "LAW3139",
+       "name": "กฎหมายรัฐธรรมนูญเปรียบเทียบ",
+       "nameEn": "Comparative Constitutional Law",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน",
+       "star": true
+      },
+      {
+       "code": "LAW3140",
+       "name": "กฎหมายปกครองเปรียบเทียบ",
+       "nameEn": "Comparative Administrative Law",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน",
+       "star": true
+      },
+      {
+       "code": "LAW3141",
+       "name": "ศาลปกครองและวิธีพิจารณาคดีปกครอง",
+       "nameEn": "Administrative Courts and Administrative Procedure",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน",
+       "star": true
+      },
+      {
+       "code": "LAW3142",
+       "name": "กฎหมายวิธีปฏิบัติราชการทางปกครองและความรับผิดทางละเมิดของเจ้าหน้าที่",
+       "nameEn": "Law on Administrative Procedure and Liability for the Wrongful Acts of Officials",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน"
+      },
+      {
+       "code": "LAW3143",
+       "name": "กฎหมายเกี่ยวกับระเบียบบริหารราชการแผ่นดิน",
+       "nameEn": "Law on Administrative of State Affairs",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน"
+      },
+      {
+       "code": "LAW3144",
+       "name": "การบริหารงานบุคคลภาครัฐ",
+       "nameEn": "Personal Executive of State Affairs",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน"
+      },
+      {
+       "code": "LAW3145",
+       "name": "สัญญาของฝ่ายปกครอง",
+       "nameEn": "Administrative Contracts",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน"
+      },
+      {
+       "code": "LAW3146",
+       "name": "กฎหมายข้อมูลข่าวสารของทางราชการ",
+       "nameEn": "Official Information Law",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน",
+       "star": true
+      },
+      {
+       "code": "LAW3147",
+       "name": "กฎหมายรัฐวิสาหกิจ",
+       "nameEn": "Public Enterprise Law",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน",
+       "star": true
+      },
+      {
+       "code": "LAW3149",
+       "name": "กฎหมายเกี่ยวกับบริการสาธารณะ",
+       "nameEn": "Law on Public Service",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน",
+       "star": true
+      },
+      {
+       "code": "LAW3150",
+       "name": "กฎหมายศาลรัฐธรรมนูญ",
+       "nameEn": "Law on Constitution Court",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน",
+       "star": true
+      },
+      {
+       "code": "LAW3151",
+       "name": "กฎหมายรัฐสภา",
+       "nameEn": "Parliamentary Law",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน",
+       "star": true
+      },
+      {
+       "code": "LAW3152",
+       "name": "กฎหมายว่าด้วยระบบพรรคการเมือง",
+       "nameEn": "Law on Political Parties",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน",
+       "star": true
+      },
+      {
+       "code": "LAW3153",
+       "name": "กฎหมายเลือกตั้ง",
+       "nameEn": "Election Law",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน"
+      },
+      {
+       "code": "LAW3154",
+       "name": "กฎหมายเกี่ยวกับสถาบันการคลังของรัฐ",
+       "nameEn": "Financial Institution Law",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน"
+      },
+      {
+       "code": "LAW4144",
+       "name": "กฎหมายเกี่ยวกับการปฏิรูปที่ดิน",
+       "nameEn": "Land Reform Law",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน"
+      },
+      {
+       "code": "LAW4145",
+       "name": "กฎหมายว่าด้วยการเกษตร",
+       "nameEn": "Law of Agriculture",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน"
+      },
+      {
+       "code": "LAW4150",
+       "name": "กฎหมายสิ่งแวดล้อม",
+       "nameEn": "Environmental Law",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน",
+       "star": true
+      },
+      {
+       "code": "LAW4151",
+       "name": "การร่างกฎหมาย",
+       "nameEn": "Legislative Drafting",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน",
+       "star": true
+      },
+      {
+       "code": "LAW4178",
+       "name": "กฎหมายภาษีท้องถิ่น",
+       "nameEn": "Law on local Tax",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน"
+      },
+      {
+       "code": "LAW4179",
+       "name": "กฎหมายเกี่ยวกับการดำเนินคดีภาษีอากร",
+       "nameEn": "Law on Tax Case Procedure",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน"
+      },
+      {
+       "code": "LAW4181",
+       "name": "ระบบภาษีเปรียบเทียบ",
+       "nameEn": "Comparative Tax Systems",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน"
+      },
+      {
+       "code": "LAW3148",
+       "name": "สังคมวิทยาทางกฎหมาย",
+       "nameEn": "Sociology of Law",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW3157",
+       "name": "กฎหมายโรมัน",
+       "nameEn": "Roman Law",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW3158",
+       "name": "กฎหมายแองโกล - อเมริกัน",
+       "nameEn": "Anglo-American Law",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW3159",
+       "name": "สถาบันกฎหมายอเมริกัน",
+       "nameEn": "American Legal Institution",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW3160",
+       "name": "กฎหมายอิสลาม",
+       "nameEn": "Islamic Law",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW3170",
+       "name": "ศาลจำลอง 1",
+       "nameEn": "Moot Court 1",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW3171",
+       "name": "ศาลจำลอง 2",
+       "nameEn": "Moot Court 2",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4146",
+       "name": "กฎหมายเกี่ยวกับการขนส่งและการจราจร",
+       "nameEn": "Transportation and Traffic Law",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4147",
+       "name": "กฎหมายเกี่ยวกับอุตสาหกรรม",
+       "nameEn": "Industrial Law",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4148",
+       "name": "กฎหมายทหาร",
+       "nameEn": "Military Law",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4152",
+       "name": "การใช้และการตีความกฎหมาย",
+       "nameEn": "Application and Interpretation of Laws",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4153",
+       "name": "กฎหมายเกี่ยวกับคอมพิวเตอร์",
+       "nameEn": "Computer Law",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4155",
+       "name": "ภาษากฎหมายไทย",
+       "nameEn": "Language of Thai Law",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4156",
+       "name": "ภาษาอังกฤษสำหรับนักกฎหมาย",
+       "nameEn": "English for Lawyers",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4157",
+       "name": "ภาษาฝรั่งเศสสำหรับนักกฎหมาย",
+       "nameEn": "French for Lawyers",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4158",
+       "name": "ภาษาเยอรมันสำหรับนักกฎหมาย",
+       "nameEn": "German for Lawyers",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4164",
+       "name": "เศรษฐศาสตร์การเมืองสำหรับนักกฎหมาย",
+       "nameEn": "Political Economics for Lawyers",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4165",
+       "name": "สังคมการเมืองสำหรับนักกฎหมาย",
+       "nameEn": "Political Sociology for Lawyers",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4166",
+       "name": "กฎหมายเศรษฐกิจ",
+       "nameEn": "Economic Law",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4167",
+       "name": "กฎหมายป้องกันการผูกขาดทางเศรษฐกิจ และการคุ้มครองผู้บริโภค",
+       "nameEn": "Anti Trust and Consumer Protection Law",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4168",
+       "name": "กฎหมายเกี่ยวกับความรับผิดต่อความเสียหายที่เกิดขึ้นจากสินค้า",
+       "nameEn": "Product Liability Law",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4172",
+       "name": "กฎหมายการแพทย์",
+       "nameEn": "Medical Law",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4174",
+       "name": "นิติเศรษฐศาสตร์",
+       "nameEn": "Economic Law",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4175",
+       "name": "กฎหมายกีฬา",
+       "nameEn": "Sports Law",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4182",
+       "name": "กฎหมายภาษีการรับมรดกและภาษีการให้",
+       "nameEn": "Inheritance and Gift Tax Law",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4196",
+       "name": "ปัญหาในกฎหมายแรงงาน",
+       "nameEn": "Problem in Labour Law",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      }
+     ],
+     "note": "เลือกเรียนวิชากฎหมาย 12 หน่วยกิต จากกระบวนวิชาในกลุ่มวิชาใดกลุ่มวิชาหนึ่ง หรือหลายกลุ่ม"
+    }
+   ]
+  },
+  {
+   "id": "free",
+   "name": "หมวดวิชาเลือกเสรี",
+   "heading": "หมวดวิชาเลือกเสรี 6 หน่วยกิต",
+   "credits": 6,
+   "groups": [
+    {
+     "id": "free",
+     "name": "เลือกเรียน 2 กระบวนวิชา กระบวนวิชาละ 3 หน่วยกิต",
+     "path": [],
+     "type": "elective",
+     "requiredCredits": 6,
+     "courses": [],
+     "note": "เลือกวิชาใดก็ได้ที่เปิดสอนใน ม.ร. ที่ไม่ซ้ำกับวิชาศึกษาทั่วไปและวิชาเฉพาะ ยกเว้นวิชากฎหมายสำหรับนักศึกษาคณะอื่น (LAW1104, LAW1105, LAW2114-2116, LAW3113-3116)",
+     "excludedCodes": [
+      "LAW1104",
+      "LAW1105",
+      "LAW2114",
+      "LAW2115",
+      "LAW2116",
+      "LAW3113",
+      "LAW3114",
+      "LAW3115",
+      "LAW3116"
+     ]
+    }
+   ]
+  }
+ ]
+}

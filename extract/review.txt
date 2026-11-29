@@ -1,0 +1,178 @@
+ge-thai||RAM1101|3|ทักษะการใช้ภาษาไทย|Thai Language Skills
+ge-thai||RAM1102|3|ภาษาไทยเพื่อการนำเสนอ|Thai for Presentations
+ge-thai||RAM1103|3|ภาษาไทยเพื่อการสื่อสารในการทำงาน|Thai for Communication at Work
+ge-eng||RAM1111|3|ภาษาอังกฤษในชีวิตประจำวัน|English in Daily Life
+ge-foreign||RAM1112|3|ภาษาและวัฒนธรรมอังกฤษ|English Language and Culture
+ge-foreign||RAM1113|3|ภาษาและวัฒนธรรมจีน|Chinese Language and Culture
+ge-foreign||RAM1114|3|ภาษาและวัฒนธรรมญี่ปุ่น|Japanese Language and Culture
+ge-foreign||RAM1115|3|ภาษาและวัฒนธรรมเกาหลี|Korean Language and Culture
+ge-foreign||RAM1116|3|ภาษาและวัฒนธรรมมลายู|Malay Language and Culture
+ge-foreign||RAM1117|3|ภาษาและวัฒนธรรมเมียนมา|Myanmar Language and Culture
+ge-foreign||RAM1118|3|ภาษาและวัฒนธรรมเขมร|Khmer Language and Culture
+ge-foreign||RAM1119|3|ภาษาและวัฒนธรรมเวียดนาม|Vietnamese Language and Culture
+ge-foreign||RAM1121|3|ภาษาและวัฒนธรรมลาว|Laotian Language and Culture
+ge-foreign||RAM1122|3|ภาษาและวัฒนธรรมอาหรับ|Arabic Language and Culture
+ge-foreign||RAM1123|3|ภาษาฮินดีและวัฒนธรรมอินเดีย|Hindi Language and Indian Culture
+ge-foreign||RAM1124|3|ภาษาและวัฒนธรรมฝรั่งเศส|French Language and Culture
+ge-foreign||RAM1125|3|ภาษาและวัฒนธรรมเยอรมัน|German Language and Culture
+ge-foreign||RAM1126|3|ภาษาและวัฒนธรรมสเปน|Spanish Language and Culture
+ge-foreign||RAM1127|3|ภาษาและวัฒนธรรมรัสเซีย|Russian Language and Culture
+ge-foreign||RAM1128|3|ภาษาและวัฒนธรรมกรีก|Greek Language and Culture
+ge-tech||RAM1131|3|ทักษะการเข้าใจดิจิทัล|Digital Literacy
+ge-tech||RAM1132|3|ทักษะทางสารสนเทศ|Information Literacy
+ge-adapt||RAM1141|3|ศาสตร์แห่งบุคลิกภาพ|Science of Personality
+ge-adapt||RAM1142|3|การพัฒนาคุณภาพชีวิตและสังคม|Quality of Life and Society Development
+ge-think||RAM1201|3|ความคิดสร้างสรรค์เพื่อการพัฒนานวัตกรรม|Creativity for Innovation Development
+ge-think||RAM1202|3|ศิลป์สร้างสรรค์|Creativity Arts
+ge-think||RAM1203|3|ศาสตร์การคิดเปลี่ยนโลก|Thinking Science that Changes the World
+ge-think||RAM1204|3|คณิตศาสตร์และสถิติเพื่อการดำเนินชีวิตในโลกสมัยใหม่|Mathematics and Statistics for Daily Life in the Modern World
+ge-entre||RAM1211|3|ศาสตร์แห่งการเป็นผู้ประกอบการ|Principles of Entrepreneurship
+ge-entre||RAM1212|3|ผู้ประกอบการรุ่นใหม่|Smart Entrepreneurs
+ge-entre||RAM1213|3|ภูมิปัญญาท้องถิ่นกับการพัฒนานวัตกรรมเพื่อสังคมและเศรษฐกิจ|Local Wisdom and Innovation Development for Society and Economy
+ge-entre||RAM1214|3|วิถีวิทย์สู่โมเดลเศรษฐกิจ BCG|Science, Technology, and Innovation (STI) for the BCG Economy Model
+ge-citizen-req||RAM1301|3|(RAM1000) คุณธรรมคู่ความรู้|Morality and Knowledge
+ge-citizen-el||RAM1302|3|การเมืองและกฎหมายในชีวิตประจำวัน|Politics and Law in Daily Life
+ge-citizen-el||RAM1303|3|วิทยาศาสตร์เพื่อการพัฒนาที่ยั่งยืน|Science for Sustainable Development
+ge-art||RAM1311|3|ศิลปะและวัฒนธรรมในท้องถิ่นไทย|Thai Local Art and Culture
+ge-art||RAM1312|3|วัฒนธรรมร่วมสมัยกับการเปลี่ยนฉับพลันทางดิจิทัล|Contemporary Culture and Digital Disruption
+core-1||LAW1102|2|หลักกฎหมายเอกชน|Principle of Private Law
+core-1||LAW1106|3|ประวัติศาสตร์กฎหมายไทยและระบบกฎหมายหลัก|Thai Legal History and Major Legal Systems
+core-1||LAW4105|2|หลักวิชาชีพและจรรยาบรรณของนักกฎหมาย|Legal Profession, Ethics Visual Moral and Disciplines for Lawyers
+core-1||LAW4107|2|นิติปรัชญา|Philosophy of Law
+core-2||LAW1103|3|กฎหมายแพ่งและพาณิชย์ว่าด้วยนิติกรรมและสัญญา|Civil and Commercial Code : Juristic Acts and Contracts
+core-2||LAW2101|3|กฎหมายแพ่งและพาณิชย์ว่าด้วยทรัพย์|Civil and Commercial Code : Property
+core-2||LAW2102|3|กฎหมายแพ่งและพาณิชย์ว่าด้วยหนี้|Civil and Commercial Code : Obligation
+core-2||LAW2103|2|กฎหมายแพ่งและพาณิชย์ว่าด้วยละเมิด จัดการงานนอกสั่ง ลาภมิควรได้|Civil and Commercial Code : Torts, Management of Affairs Without Mandate and Undue Enrichment
+core-2||LAW3103|3|กฎหมายแพ่งและพาณิชย์ว่าด้วยครอบครัว|Civil and Commercial Code : Family
+core-2||LAW3109|2|กฎหมายแพ่งและพาณิชย์ว่าด้วยมรดก|Civil and Commercial Code : Succession
+core-3||LAW2106|3|กฎหมายอาญา 1|Criminal Law 1
+core-3||LAW2107|2|กฎหมายอาญา 2|Criminal Law 2
+core-3||LAW3101|2|กฎหมายอาญา 3|Criminal Law 3
+core-4||LAW1101|2|หลักกฎหมายมหาชน|Principle of Public Law
+core-4||LAW2104|3|กฎหมายรัฐธรรมนูญและสถาบันการเมือง|Constitutional Law and Political Institution
+core-4||LAW3112|3|กฎหมายปกครอง|Administrative Law
+core-5||LAW2105|2|กฎหมายแพ่งและพาณิชย์ว่าด้วยซื้อขาย แลกเปลี่ยน ให้|Civil and Commercial Code : Sale, Exchange, Gift
+core-5||LAW2108|2|กฎหมายแพ่งและพาณิชย์ว่าด้วยเช่าทรัพย์ เช่าซื้อ จ้างแรงงาน จ้างทำของ รับขน|Civil and Commercial Code : Hire of Property, Hire Purchase, Hire of Services,Hire of work, Carriages
+core-5||LAW2109|2|กฎหมายแพ่งและพาณิชย์ว่าด้วยยืม ฝากทรัพย์ เก็บของในคลังสินค้า ประนีประนอมยอมความ การพนันขันต่อ|Civil and Commercial Code : Loan, Deposit, Warehousing, Compromise, Gambling and Betting
+core-5||LAW2110|2|กฎหมายแพ่งและพาณิชย์ว่าด้วย ค้ำประกัน จำนอง จำนำ|Civil and Commercial Code : Suretyship, Mortgage, Pledge
+core-5||LAW2111|2|กฎหมายแพ่งและพาณิชย์ว่าด้วยตัวแทน นายหน้า|Civil and Commercial Code : Agency, Brokerage
+core-5||LAW2112|2|กฎหมายแพ่งและพาณิชย์ว่าด้วยประกันภัย|Civil and Commercial Code : Insurance
+core-5||LAW2113|2|กฎหมายแพ่งและพาณิชย์ว่าด้วยตั๋วเงิน บัญชีเดินสะพัด|Civil and Commercial Code : Bills, Current Account
+core-5||LAW3102|2|กฎหมายแพ่งและพาณิชย์ว่าด้วยหุ้นส่วน บริษัท และบริษัทมหาชนจำกัด|Civil and Commercial Code : Partnerships, Companies, Public Company Limited
+core-6||LAW3104|2|พระธรรมนูญศาลยุติธรรม|Law on Court Organization
+core-6||LAW3105|3|กฎหมายวิธีพิจารณาความแพ่ง 1|Civil Procedure Code 1
+core-6||LAW3106|3|กฎหมายวิธีพิจารณาความอาญา 1|Criminal Procedure Code 1
+core-6||LAW3107|2|กฎหมายวิธีพิจารณาความแพ่ง 2|Civil Procedure Code 2
+core-6||LAW3108|2|กฎหมายวิธีพิจารณาความอาญา 2|Criminal Procedure Code 2
+core-6||LAW3111|2|กฎหมายลักษณะพยาน|Law of Evidence
+core-6||LAW3117|2|หลักวิธีพิจารณาความทางกฎหมายมหาชน|Principle of Public Procedure Law
+core-7||LAW4103|3|กฎหมายระหว่างประเทศแผนกคดีเมือง|Public International Law
+core-7||LAW4106|3|กฎหมายระหว่างประเทศแผนกคดีบุคคลและคดีอาญา|Private and Criminal International Law
+core-8||LAW3110|2|กฎหมายล้มละลายและฟื้นฟูกิจการ|Bankruptcy and Reorganization Law
+core-8||LAW4101|2|กฎหมายเกี่ยวกับภาษีเงินได้|Law on Income Tax
+core-8||LAW4102|2|การว่าความและการจัดทำเอกสารทางกฎหมาย|Lawyer Practice and Legal Document Preparation
+core-8||LAW4104|2|กฎหมายแรงงานและการประกันสังคม|Labour and Social Security Law
+core-8||LAW4108|2|กฎหมายที่ดิน|Land Law
+core-8||LAW4109|2|กฎหมายทรัพย์สินทางปัญญา 1|Intellectual Property Law 1
+core-8||LAW4110|2|กฎหมายการค้าระหว่างประเทศ|International Trade Law
+law-elective|1. กฎหมายอาญาและกระบวนการยุติธรรมทางอาญา|LAW3131|3|กฎหมายอาญาเปรียบเทียบ|Comparative Criminal Law
+law-elective|1. กฎหมายอาญาและกระบวนการยุติธรรมทางอาญา|LAW3132|3|ปัญหาในกฎหมายอาญา|Problems in Criminal Law
+law-elective|1. กฎหมายอาญาและกระบวนการยุติธรรมทางอาญา|LAW3133|3|อาชญาวิทยาและทัณฑวิทยา|Criminology and Penology
+law-elective|1. กฎหมายอาญาและกระบวนการยุติธรรมทางอาญา|LAW3134|3|นิติเวชศาสตร์|Forensic Medicine
+law-elective|1. กฎหมายอาญาและกระบวนการยุติธรรมทางอาญา|LAW3135|3|การสืบสวนและสอบสวน|Criminal Inquiry and Interrogation
+law-elective|1. กฎหมายอาญาและกระบวนการยุติธรรมทางอาญา|LAW3136|3|ปัญหาในกฎหมายวิธีพิจารณาความอาญา|Problems in Criminal Procedure Law
+law-elective|1. กฎหมายอาญาและกระบวนการยุติธรรมทางอาญา|LAW3138|3|กฎหมายเกี่ยวกับการกระทำผิดของเด็กและเยาวชน และวิธีพิจารณาคดีเยาวชนและครอบครัว|Law on Juvenile Delinquency and Procedure of the Court
+law-elective|1. กฎหมายอาญาและกระบวนการยุติธรรมทางอาญา|LAW3155|3|อาชญากรรมทางเศรษฐกิจ|Economic Crime
+law-elective|1. กฎหมายอาญาและกระบวนการยุติธรรมทางอาญา|**LAW3168|3|กฎหมายยาเสพติด|Law of Narcotic Drugs
+law-elective|1. กฎหมายอาญาและกระบวนการยุติธรรมทางอาญา|**LAW3169|3|อาชญากรรมไซเบอร์|Cybercrime Law
+law-elective|1. กฎหมายอาญาและกระบวนการยุติธรรมทางอาญา|LAW4173|3|กระบวนการยุติธรรมทางอาญาเปรียบเทียบ|Comparative Criminal Law
+law-elective|2. กฎหมายเอกชนและกฎหมายธุรกิจ|LAW3137|3|ปัญหาในกฎหมายวิธีพิจารณาความแพ่ง|Problems in Civil Procedure Law
+law-elective|2. กฎหมายเอกชนและกฎหมายธุรกิจ|LAW3156|3|อนุญาโตตุลาการ|Arbitration
+law-elective|2. กฎหมายเอกชนและกฎหมายธุรกิจ|LAW3161|3|กฎหมายแพ่งเปรียบเทียบ|Comparative Civil Law
+law-elective|2. กฎหมายเอกชนและกฎหมายธุรกิจ|LAW3162|3|กฎหมายธุรกิจเปรียบเทียบ|Comparative Business Law
+law-elective|2. กฎหมายเอกชนและกฎหมายธุรกิจ|LAW3163|3|สัญญาสำคัญทางธุรกิจ|Major Business Contracts
+law-elective|2. กฎหมายเอกชนและกฎหมายธุรกิจ|LAW3164|3|ปัญหาในกฎหมายแพ่ง|Problems in Civil Law
+law-elective|2. กฎหมายเอกชนและกฎหมายธุรกิจ|LAW3165|3|การให้คำปรึกษาปัญหากฎหมายทางธุรกิจ|Counsel for Problems in Business Law
+law-elective|2. กฎหมายเอกชนและกฎหมายธุรกิจ|LAW3167|3|กฎหมายเกี่ยวกับธุรกิจประกันภัย|Insurance Business Law
+law-elective|2. กฎหมายเอกชนและกฎหมายธุรกิจ|LAW4137|3|กฎหมายทรัพย์สินทางปัญญา 2|Law on Intellectual Property 2
+law-elective|2. กฎหมายเอกชนและกฎหมายธุรกิจ|LAW4138|3|กฎหมายศุลกากร|Customs Law
+law-elective|2. กฎหมายเอกชนและกฎหมายธุรกิจ|LAW4143|3|กฎหมายเกี่ยวกับธุรกิจอสังหาริมทรัพย์|Law on Real Estate Business
+law-elective|2. กฎหมายเอกชนและกฎหมายธุรกิจ|LAW4154|3|หลักการบัญชีสำหรับนักกฎหมาย|Accounting for Lawyers
+law-elective|2. กฎหมายเอกชนและกฎหมายธุรกิจ|LAW4159|3|การเจรจาต่อรอง|Negotiation
+law-elective|2. กฎหมายเอกชนและกฎหมายธุรกิจ|LAW4169|3|ปัญหาในกฎหมายทรัพย์สินทางปัญญาและการค้าระหว่างประเทศ|Problems in Intellectual Property Law
+law-elective|2. กฎหมายเอกชนและกฎหมายธุรกิจ|LAW4170|3|กฎหมายการค้าระหว่างประเทศในยุคเศรษฐกิจดิจิทัล|International Trade Law in Digital Economy
+law-elective|2. กฎหมายเอกชนและกฎหมายธุรกิจ|LAW4171|3|กฎหมายบริษัทเปรียบเทียบ|Comparative Company Tax
+law-elective|2. กฎหมายเอกชนและกฎหมายธุรกิจ|LAW4176|3|กฎหมายเกี่ยวกับภาษีสรรพสามิต|Law on Excise Tax
+law-elective|2. กฎหมายเอกชนและกฎหมายธุรกิจ|LAW4177|3|กฎหมายเกี่ยวกับภาษีมูลค่าเพิ่ม ภาษีธุรกิจเฉพาะและอากรแสตมป์|Law on Value Added Tax, Specific Business Tax and Stamp Duty
+law-elective|2. กฎหมายเอกชนและกฎหมายธุรกิจ|LAW4180|3|การวางแผนโครงสร้างภาษีเบื้องต้นสำหรับธุรกิจ|Basic Tax Planning for Business
+law-elective|2. กฎหมายเอกชนและกฎหมายธุรกิจ|LAW4183|3|กฎหมายภาษีระหว่างประเทศเบื้องต้น|Introduction to International Tax Law
+law-elective|2. กฎหมายเอกชนและกฎหมายธุรกิจ|LAW4184|3|กฎหมายเกี่ยวกับสถาบันการเงิน|Law on Financial Institution
+law-elective|2. กฎหมายเอกชนและกฎหมายธุรกิจ|LAW4185|3|กฎหมายเกี่ยวกับการลงทุน|Investment Law
+law-elective|2. กฎหมายเอกชนและกฎหมายธุรกิจ|LAW4186|3|กฎหมายหลักทรัพย์และตลาดหลักทรัพย์|Securities and Exchange Law
+law-elective|2. กฎหมายเอกชนและกฎหมายธุรกิจ|LAW4187|3|ปัญหาในกฎหมายพาณิชย์|Problems in Commercial Law
+law-elective|2. กฎหมายเอกชนและกฎหมายธุรกิจ|LAW4190|3|กฎหมายซื้อขายระหว่างประเทศ|International Sale of Goods Law
+law-elective|2. กฎหมายเอกชนและกฎหมายธุรกิจ|LAW4191|3|กฎหมายเกี่ยวกับการก่อสร้าง|Construction Law
+law-elective|2. กฎหมายเอกชนและกฎหมายธุรกิจ|LAW4192|3|กฎหมายการแข่งขันทางการค้า|Competition Law
+law-elective|2. กฎหมายเอกชนและกฎหมายธุรกิจ|LAW4193|3|กฎหมายดิจิทัล|Digital Law
+law-elective|2. กฎหมายเอกชนและกฎหมายธุรกิจ|LAW4194|3|กฎหมายคุ้มครองข้อมูลส่วนบุคคลสำหรับภาคธุรกิจ|Personal Data Protection Law for Business
+law-elective|2. กฎหมายเอกชนและกฎหมายธุรกิจ|LAW4195|3|ปัญหาในกฎหมายล้มละลาย|Problem in Bankruptcy Law
+law-elective|3. กฎหมายระหว่างประเทศ|**LAW4131|3|กฎหมายว่าด้วยองค์การระหว่างประเทศ|Law on International Organization
+law-elective|3. กฎหมายระหว่างประเทศ|LAW4132|3|กฎหมายอาเซียน|ASEAN Law
+law-elective|3. กฎหมายระหว่างประเทศ|LAW4133|3|ปัญหากฎหมายระหว่างประเทศ|Problems of International Law
+law-elective|3. กฎหมายระหว่างประเทศ|LAW4134|3|กฎหมายระหว่างประเทศว่าด้วยทะเล|International Law of The Sea
+law-elective|3. กฎหมายระหว่างประเทศ|LAW4135|3|กฎหมายเศรษฐกิจระหว่างประเทศ|International Economic Law
+law-elective|3. กฎหมายระหว่างประเทศ|LAW4136|3|กฎหมายพาณิชย์นาวี|Maritime Law
+law-elective|3. กฎหมายระหว่างประเทศ|LAW4149|3|กฎหมายอากาศ|Air Law
+law-elective|3. กฎหมายระหว่างประเทศ|LAW4160|3|กฎหมายประชาคมอาเซียน|ASEAN Community Law
+law-elective|3. กฎหมายระหว่างประเทศ|LAW4161|3|กฎหมายสหภาพยุโรป|European Union Law
+law-elective|3. กฎหมายระหว่างประเทศ|LAW4163|3|สิทธิมนุษยชน|Human Rights
+law-elective|3. กฎหมายระหว่างประเทศ|LAW4188|3|กฎหมายการทูตและความสัมพันธ์ทางกงสุล|Diplomatic Law and Consular Relations
+law-elective|3. กฎหมายระหว่างประเทศ|LAW4189|3|กฎหมายมนุษยธรรมระหว่างประเทศ|International Humanitarian Law
+law-elective|4. กฎหมายมหาชน|**LAW3139|3|กฎหมายรัฐธรรมนูญเปรียบเทียบ|Comparative Constitutional Law
+law-elective|4. กฎหมายมหาชน|**LAW3140|3|กฎหมายปกครองเปรียบเทียบ|Comparative Administrative Law
+law-elective|4. กฎหมายมหาชน|**LAW3141|3|ศาลปกครองและวิธีพิจารณาคดีปกครอง|Administrative Courts and Administrative Procedure
+law-elective|4. กฎหมายมหาชน|LAW3142|3|กฎหมายวิธีปฏิบัติราชการทางปกครองและความรับผิดทางละเมิดของเจ้าหน้าที่|Law on Administrative Procedure and Liability for the Wrongful Acts of Officials
+law-elective|4. กฎหมายมหาชน|LAW3143|3|กฎหมายเกี่ยวกับระเบียบบริหารราชการแผ่นดิน|Law on Administrative of State Affairs
+law-elective|4. กฎหมายมหาชน|LAW3144|3|การบริหารงานบุคคลภาครัฐ|Personal Executive of State Affairs
+law-elective|4. กฎหมายมหาชน|LAW3145|3|สัญญาของฝ่ายปกครอง|Administrative Contracts
+law-elective|4. กฎหมายมหาชน|**LAW3146|3|กฎหมายข้อมูลข่าวสารของทางราชการ|Official Information Law
+law-elective|4. กฎหมายมหาชน|**LAW3147|3|กฎหมายรัฐวิสาหกิจ|Public Enterprise Law
+law-elective|4. กฎหมายมหาชน|**LAW3149|3|กฎหมายเกี่ยวกับบริการสาธารณะ|Law on Public Service
+law-elective|4. กฎหมายมหาชน|**LAW3150|3|กฎหมายศาลรัฐธรรมนูญ|Law on Constitution Court
+law-elective|4. กฎหมายมหาชน|**LAW3151|3|กฎหมายรัฐสภา|Parliamentary Law
+law-elective|4. กฎหมายมหาชน|**LAW3152|3|กฎหมายว่าด้วยระบบพรรคการเมือง|Law on Political Parties
+law-elective|4. กฎหมายมหาชน|LAW3153|3|กฎหมายเลือกตั้ง|Election Law
+law-elective|4. กฎหมายมหาชน|LAW3154|3|กฎหมายเกี่ยวกับสถาบันการคลังของรัฐ|Financial Institution Law
+law-elective|4. กฎหมายมหาชน|LAW4144|3|กฎหมายเกี่ยวกับการปฏิรูปที่ดิน|Land Reform Law
+law-elective|4. กฎหมายมหาชน|LAW4145|3|กฎหมายว่าด้วยการเกษตร|Law of Agriculture
+law-elective|4. กฎหมายมหาชน|**LAW4150|3|กฎหมายสิ่งแวดล้อม|Environmental Law
+law-elective|4. กฎหมายมหาชน|**LAW4151|3|การร่างกฎหมาย|Legislative Drafting
+law-elective|4. กฎหมายมหาชน|LAW4178|3|กฎหมายภาษีท้องถิ่น|Law on local Tax
+law-elective|4. กฎหมายมหาชน|LAW4179|3|กฎหมายเกี่ยวกับการดำเนินคดีภาษีอากร|Law on Tax Case Procedure
+law-elective|4. กฎหมายมหาชน|LAW4181|3|ระบบภาษีเปรียบเทียบ|Comparative Tax Systems
+law-elective|5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย|LAW3148|3|สังคมวิทยาทางกฎหมาย|Sociology of Law
+law-elective|5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย|LAW3157|3|กฎหมายโรมัน|Roman Law
+law-elective|5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย|LAW3158|3|กฎหมายแองโกล - อเมริกัน|Anglo-American Law
+law-elective|5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย|LAW3159|3|สถาบันกฎหมายอเมริกัน|American Legal Institution
+law-elective|5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย|LAW3160|3|กฎหมายอิสลาม|Islamic Law
+law-elective|5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย|LAW3170|3|ศาลจำลอง 1|Moot Court 1
+law-elective|5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย|LAW3171|3|ศาลจำลอง 2|Moot Court 2
+law-elective|5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย|LAW4146|3|กฎหมายเกี่ยวกับการขนส่งและการจราจร|Transportation and Traffic Law
+law-elective|5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย|LAW4147|3|กฎหมายเกี่ยวกับอุตสาหกรรม|Industrial Law
+law-elective|5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย|LAW4148|3|กฎหมายทหาร|Military Law
+law-elective|5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย|LAW4152|3|การใช้และการตีความกฎหมาย|Application and Interpretation of Laws
+law-elective|5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย|LAW4153|3|กฎหมายเกี่ยวกับคอมพิวเตอร์|Computer Law
+law-elective|5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย|LAW4155|3|ภาษากฎหมายไทย|Language of Thai Law
+law-elective|5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย|LAW4156|3|ภาษาอังกฤษสำหรับนักกฎหมาย|English for Lawyers
+law-elective|5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย|LAW4157|3|ภาษาฝรั่งเศสสำหรับนักกฎหมาย|French for Lawyers
+law-elective|5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย|LAW4158|3|ภาษาเยอรมันสำหรับนักกฎหมาย|German for Lawyers
+law-elective|5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย|LAW4164|3|เศรษฐศาสตร์การเมืองสำหรับนักกฎหมาย|Political Economics for Lawyers
+law-elective|5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย|LAW4165|3|สังคมการเมืองสำหรับนักกฎหมาย|Political Sociology for Lawyers
+law-elective|5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย|LAW4166|3|กฎหมายเศรษฐกิจ|Economic Law
+law-elective|5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย|LAW4167|3|กฎหมายป้องกันการผูกขาดทางเศรษฐกิจ และการคุ้มครองผู้บริโภค|Anti Trust and Consumer Protection Law
+law-elective|5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย|LAW4168|3|กฎหมายเกี่ยวกับความรับผิดต่อความเสียหายที่เกิดขึ้นจากสินค้า|Product Liability Law
+law-elective|5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย|LAW4172|3|กฎหมายการแพทย์|Medical Law
+law-elective|5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย|LAW4174|3|นิติเศรษฐศาสตร์|Economic Law
+law-elective|5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย|LAW4175|3|กฎหมายกีฬา|Sports Law
+law-elective|5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย|LAW4182|3|กฎหมายภาษีการรับมรดกและภาษีการให้|Inheritance and Gift Tax Law
+law-elective|5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย|LAW4196|3|ปัญหาในกฎหมายแรงงาน|Problem in Labour Law

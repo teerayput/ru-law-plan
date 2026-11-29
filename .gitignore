@@ -1,0 +1,4 @@
+# Source PDFs stay local (the e-Services printout contains personal data)
+*.pdf
+extract/__pycache__/
+extract/index_v1_backup.html

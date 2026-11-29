@@ -1,0 +1,2509 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>วางแผนเรียน นิติศาสตร์ ม.รามคำแหง</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e3a8a">
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="แผนเรียน นิติ ม.ร.">
+<style>
+  :root {
+    --bg: #f4f5f7; --card: #fff; --text: #1f2937; --muted: #6b7280; --line: #e5e7eb;
+    --brand: #1e3a8a; --warn: #b45309; --danger: #b91c1c;
+    --s-none: #9ca3af; --s-studying: #2563eb; --s-pending: #ca8a04;
+    --s-passed: #16a34a; --s-retake: #ea580c; --s-reenroll: #dc2626;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.5;
+         font-family: "Sarabun", "Leelawadee UI", "Leelawadee", "Tahoma", sans-serif; }
+  button, input, select { font: inherit; }
+  button { cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 4px 10px; }
+  button:hover { border-color: #9ca3af; }
+  button.primary { background: var(--brand); color: #fff; border-color: var(--brand); }
+  button.danger { color: var(--danger); }
+  button.small { padding: 2px 8px; font-size: .85rem; }
+  header { background: var(--brand); color: #fff; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+  header h1 { margin: 0; font-size: 1.15rem; flex: 1; min-width: 220px; }
+  header small { display: block; font-weight: normal; opacity: .85; font-size: .85rem; }
+  header label { font-size: .9rem; white-space: nowrap; }
+  header select { margin-left: 4px; border-radius: 6px; border: none; padding: 3px 6px; }
+  header { padding-top: max(12px, env(safe-area-inset-top)); padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+  #btn-install { background: #facc15; border-color: #facc15; color: #1e3a8a; font-weight: 700; }
+  #ios-tip { max-width: 1100px; margin: 10px auto 0; font-size: .9rem; background: #fffbeb; border-color: #fde68a; }
+  main { max-width: 1100px; margin: 0 auto; padding: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; }
+
+  /* Screen 1: dashboard */
+  .nums { display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: baseline; }
+  .nums b { font-size: 1.5rem; }
+  .bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--line); margin: 8px 0 12px; }
+  .bar > div { height: 100%; }
+  .boxes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .box { border: 2px solid var(--line); border-radius: 10px; padding: 8px 4px; text-align: center; background: #fff; }
+  .box .n { font-size: 1.5rem; font-weight: 700; display: block; line-height: 1.2; }
+  .box .l { font-size: .85rem; }
+  .box.on { border-color: currentColor; box-shadow: 0 0 0 2px currentColor inset; }
+  .hint { font-size: .8rem; color: var(--muted); margin-top: 6px; }
+  .grades { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .gchip { display: inline-flex; flex-direction: column; align-items: center; min-width: 76px; padding: 4px 10px;
+           border: 2px solid #bbf7d0; background: #f0fdf4; border-radius: 10px; }
+  .gchip .g { font-size: 1.15rem; font-weight: 700; color: var(--s-passed); line-height: 1.3; }
+  .gchip .c { font-size: .78rem; color: var(--muted); }
+  .gchip.fail { border-color: #fecaca; background: #fef2f2; } .gchip.fail .g { color: var(--danger); }
+  .gchip.nog { border-color: #fde68a; background: #fffbeb; } .gchip.nog .g { color: var(--warn); font-size: .9rem; }
+  .gchip.on { box-shadow: 0 0 0 2px var(--brand); }
+  .need-grade { display: inline-block; font-size: .78rem; color: var(--warn); background: #fffbeb; border: 1px solid #fde68a;
+                border-radius: 999px; padding: 0 8px; }
+  .tabs { display: flex; gap: 4px; margin: 4px 0 12px; border-bottom: 2px solid var(--line); flex-wrap: wrap; }
+  .tabs button { border: none; border-radius: 8px 8px 0 0; padding: 7px 14px; background: none; margin-bottom: -2px; border-bottom: 3px solid transparent; }
+  .tabs button.on { border-bottom-color: var(--brand); color: var(--brand); font-weight: 700; }
+  .tabs .spacer { flex: 1; }
+
+  /* Screen 2: course table */
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .tools input[type=search] { flex: 1; min-width: 220px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; }
+  .filter-tag { background: #eef2ff; border-radius: 999px; padding: 2px 10px; font-size: .88rem; }
+  .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; align-items: baseline; margin: 18px 2px 6px; }
+  .sec-head h2 { margin: 0; font-size: 1.12rem; color: var(--brand); }
+  .sec-head h2 small { font-weight: normal; color: var(--muted); font-size: .9rem; }
+  .lvl { margin: 10px 2px 4px; font-weight: 700; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .lvl.l2 { padding-left: 14px; font-weight: 600; }
+  .lvl .p { font-weight: normal; font-size: .88rem; color: var(--muted); }
+  .group { margin-left: 0; }
+  .group.d1 { margin-left: 14px; } .group.d2 { margin-left: 28px; }
+  .g-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: baseline; }
+  .g-title { font-weight: 600; }
+  .g-msg { font-size: .9rem; color: var(--warn); }
+  .g-msg.done { color: var(--s-passed); }
+  .g-meta { font-size: .84rem; color: var(--muted); }
+  .note { font-size: .84rem; color: var(--muted); margin: 4px 0; }
+  table.courses { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: .93rem; table-layout: fixed; }
+  table.courses th:nth-child(1) { width: 84px; } table.courses th:nth-child(3) { width: 40px; }
+  table.courses th:nth-child(4) { width: 130px; } table.courses th:nth-child(5) { width: 100px; }
+  table.courses th:nth-child(6) { width: 120px; } table.courses th:nth-child(7) { width: 120px; }
+  table.courses th:nth-child(8) { width: 64px; }
+  table.courses th { text-align: left; font-size: .8rem; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--line); padding: 4px 6px; }
+  table.courses td { border-top: 1px solid var(--line); padding: 6px; vertical-align: top; }
+  table.courses tr.row { cursor: pointer; }
+  table.courses tr.row:hover td { background: #f9fafb; }
+  tr.subrow td { background: #f9fafb; font-size: .82rem; font-weight: 600; color: var(--muted); padding: 3px 6px; }
+  .code { font-family: Consolas, monospace; font-weight: 700; white-space: nowrap; }
+  .en { display: block; font-size: .8rem; color: var(--muted); }
+  .nowrap { white-space: nowrap; }
+  .badge { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font-size: .86rem; }
+  .badge::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: currentColor; flex: none; }
+  .st-none { color: var(--s-none); } .st-studying { color: var(--s-studying); } .st-pending { color: var(--s-pending); }
+  .st-passed { color: var(--s-passed); } .st-retake { color: var(--s-retake); } .st-reenroll { color: var(--s-reenroll); }
+  .result { font-weight: 700; }
+  .empty { color: var(--muted); font-size: .9rem; padding: 6px 0; }
+
+  /* searchable dropdown */
+  .picker { position: relative; margin-top: 8px; }
+  .picker input { width: 100%; padding: 6px 10px; border: 1px dashed #9ca3af; border-radius: 8px; background: #fafafa; }
+  .picker ul { position: absolute; z-index: 20; left: 0; right: 0; top: 100%; margin: 2px 0 0; padding: 0; list-style: none;
+               background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,.12); max-height: 280px; overflow: auto; }
+  .picker li { padding: 6px 10px; cursor: pointer; display: flex; gap: 8px; }
+  .picker li.sub { cursor: default; font-size: .8rem; color: var(--muted); font-weight: 600; background: #f9fafb; padding: 3px 10px; }
+  .picker li.act { background: #eef2ff; }
+  .picker li .nm { flex: 1; } .picker li .cr { color: var(--muted); font-size: .85rem; }
+  form.add { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  form.add input { padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; }
+  form.add input[name=code] { width: 110px; } form.add input[name=name] { flex: 1; min-width: 140px; } form.add input[name=credits] { width: 64px; }
+  .err { color: var(--danger); font-size: .85rem; width: 100%; }
+
+  /* Screen 3: dialog */
+  dialog { border: none; border-radius: 12px; padding: 0; width: min(680px, 96vw); box-shadow: 0 10px 40px rgba(0,0,0,.3); }
+  dialog::backdrop { background: rgba(0,0,0,.35); }
+  .dlg-h { background: var(--brand); color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; gap: 8px; }
+  .dlg-h h3 { margin: 0; font-size: 1.05rem; }
+  .dlg-h button { background: none; border: none; color: #fff; font-size: 1.2rem; }
+  .dlg-b { padding: 12px 16px; max-height: 70vh; overflow: auto; }
+  .dlg-f { padding: 10px 16px; border-top: 1px solid var(--line); display: flex; gap: 8px; }
+  .dlg-f .spacer { flex: 1; }
+  .attempt { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin: 8px 0; display: grid;
+             grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 6px 10px; }
+  .attempt label { font-size: .8rem; color: var(--muted); display: flex; flex-direction: column; }
+  .attempt input, .attempt select, .dlg-b select { padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; color: var(--text); }
+  .attempt .a-h { grid-column: 1 / -1; display: flex; justify-content: space-between; font-weight: 600; font-size: .9rem; }
+  .info { background: #f9fafb; border-radius: 8px; padding: 8px 10px; font-size: .88rem; margin-top: 10px; }
+  .modes label { margin-right: 14px; }
+
+  footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 16px; }
+  #toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: #111827; color: #fff; padding: 8px 16px;
+           border-radius: 8px; font-size: .9rem; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  #toast.show { opacity: .95; }
+  #tests { font-family: Consolas, monospace; font-size: .85rem; white-space: pre-wrap; }
+  #tests .ok { color: var(--s-passed); } #tests .bad { color: var(--danger); }
+
+  @media (max-width: 720px) {
+    .boxes { grid-template-columns: repeat(3, 1fr); }
+    .group.d1, .group.d2 { margin-left: 0; } .lvl.l2 { padding-left: 0; }
+    table.courses thead { display: none; }
+    table.courses, table.courses tbody, table.courses tr, table.courses td { display: block; width: 100%; }
+    table.courses tr.row { border-top: 1px solid var(--line); padding: 8px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; }
+    table.courses td { border: none; padding: 0; width: auto; font-size: .85rem; }
+    table.courses td.c-code { order: 1; flex: 1; font-size: .95rem; }
+    table.courses td.c-act { order: 2; }
+    table.courses td.c-name { order: 3; flex-basis: 100%; font-size: .93rem; }
+    table.courses td.c-cr, table.courses td.c-sem, table.courses td.c-st, table.courses td.c-res, table.courses td.c-exam { order: 4; }
+    table.courses td.c-cr, table.courses td.c-sem, table.courses td.c-exam { color: var(--muted); }
+    table.courses td.c-cr::after { content: " นก."; }
+    table.courses td.c-sem::before { content: "ภาค "; }
+    table.courses td.c-exam::before { content: "สอบ "; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <label>ภาคปัจจุบัน <select id="cur-sem"></select></label>
+  <button id="btn-install" class="small" type="button" hidden>⬇ ติดตั้งแอป</button>
+</header>
+<div id="ios-tip" class="card" hidden>
+  <b>ติดตั้งเป็นแอปบน iPhone / iPad:</b> แตะปุ่ม <b>แชร์</b> (สี่เหลี่ยมมีลูกศรขึ้น) ใน Safari
+  → เลือก <b>เพิ่มไปยังหน้าจอโฮม</b> → <b>เพิ่ม</b>
+  <button class="small" type="button" id="ios-tip-close" style="float:right">ปิด</button>
+</div>
+<main>
+  <!-- Screen 1: Dashboard -->
+  <section class="card" id="dash"></section>
+  <nav class="tabs" id="tabs">
+    <button data-tab="table" class="on">ตารางวิชา</button>
+    <button data-tab="retake">สอบซ่อม</button>
+    <button data-tab="calendar">ปฏิทิน</button>
+    <span class="spacer"></span>
+    <button class="small" id="btn-export" title="ดาวน์โหลดไฟล์สำรองข้อมูล">Export</button>
+    <button class="small" id="btn-import" title="โหลดข้อมูลจากไฟล์สำรอง">Import</button>
+    <button class="small danger" id="btn-reset">รีเซ็ต</button>
+    <input type="file" id="file-import" accept=".json,application/json" hidden>
+  </nav>
+  <div id="tests" class="card" hidden></div>
+  <section id="view"></section>
+</main>
+<dialog id="dlg"></dialog>
+<div id="toast"></div>
+<footer>ข้อมูลเก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น · กด Export เพื่อสำรองข้อมูลเป็นระยะ</footer>
+
+<script>
+/* ------------------------------------------------------------------
+   ข้อมูลหลักสูตร (สร้างโดย extract/build_curriculum.py จาก 04_69.pdf)
+   group.type: "required" = ต้องผ่านทุกวิชา, "elective" = เลือกให้ครบหน่วยกิต
+   ------------------------------------------------------------------ */
+/* ==== CURRICULUM START ==== */
+const CURRICULUM = {
+ "name": "หลักสูตรนิติศาสตรบัณฑิต (หลักสูตรปรับปรุง พ.ศ. 2565)",
+ "faculty": "คณะนิติศาสตร์ มหาวิทยาลัยรามคำแหง",
+ "source": "ระเบียบการสมัครเข้าเป็นนักศึกษา ม.ร. พ.ศ. 2569 (04_69.pdf) หน้า 67-73",
+ "totalCredits": 140,
+ "sections": [
+  {
+   "id": "ge",
+   "name": "หมวดวิชาศึกษาทั่วไป",
+   "heading": "รายวิชาตามทักษะ ไม่น้อยกว่า 30 หน่วยกิต",
+   "credits": 30,
+   "groups": [
+    {
+     "id": "ge-thai",
+     "name": "(1) ภาษาไทย (เลือก 1 วิชา) 3 หน่วยกิต",
+     "path": [
+      "1. กลุ่มวิชาพัฒนาทักษะการเรียนรู้ตลอดชีวิต ไม่น้อยกว่า 15 หน่วยกิต",
+      "1.1 ด้านทักษะการใช้ภาษาเพื่อการสื่อสาร 9 หน่วยกิต"
+     ],
+     "type": "elective",
+     "requiredCredits": 3,
+     "courses": [
+      {
+       "code": "RAM1101",
+       "name": "ทักษะการใช้ภาษาไทย",
+       "nameEn": "Thai Language Skills",
+       "credits": 3
+      },
+      {
+       "code": "RAM1102",
+       "name": "ภาษาไทยเพื่อการนำเสนอ",
+       "nameEn": "Thai for Presentations",
+       "credits": 3
+      },
+      {
+       "code": "RAM1103",
+       "name": "ภาษาไทยเพื่อการสื่อสารในการทำงาน",
+       "nameEn": "Thai for Communication at Work",
+       "credits": 3
+      }
+     ]
+    },
+    {
+     "id": "ge-eng",
+     "name": "(2) ภาษาอังกฤษ (บังคับ 1 วิชา) 3 หน่วยกิต",
+     "path": [
+      "1. กลุ่มวิชาพัฒนาทักษะการเรียนรู้ตลอดชีวิต ไม่น้อยกว่า 15 หน่วยกิต",
+      "1.1 ด้านทักษะการใช้ภาษาเพื่อการสื่อสาร 9 หน่วยกิต"
+     ],
+     "type": "required",
+     "requiredCredits": 3,
+     "courses": [
+      {
+       "code": "RAM1111",
+       "name": "ภาษาอังกฤษในชีวิตประจำวัน",
+       "nameEn": "English in Daily Life",
+       "credits": 3
+      }
+     ]
+    },
+    {
+     "id": "ge-foreign",
+     "name": "(3) ภาษาและวัฒนธรรมต่างประเทศ (เลือก 1 วิชา) 3 หน่วยกิต",
+     "path": [
+      "1. กลุ่มวิชาพัฒนาทักษะการเรียนรู้ตลอดชีวิต ไม่น้อยกว่า 15 หน่วยกิต",
+      "1.1 ด้านทักษะการใช้ภาษาเพื่อการสื่อสาร 9 หน่วยกิต"
+     ],
+     "type": "elective",
+     "requiredCredits": 3,
+     "courses": [
+      {
+       "code": "RAM1112",
+       "name": "ภาษาและวัฒนธรรมอังกฤษ",
+       "nameEn": "English Language and Culture",
+       "credits": 3
+      },
+      {
+       "code": "RAM1113",
+       "name": "ภาษาและวัฒนธรรมจีน",
+       "nameEn": "Chinese Language and Culture",
+       "credits": 3
+      },
+      {
+       "code": "RAM1114",
+       "name": "ภาษาและวัฒนธรรมญี่ปุ่น",
+       "nameEn": "Japanese Language and Culture",
+       "credits": 3
+      },
+      {
+       "code": "RAM1115",
+       "name": "ภาษาและวัฒนธรรมเกาหลี",
+       "nameEn": "Korean Language and Culture",
+       "credits": 3
+      },
+      {
+       "code": "RAM1116",
+       "name": "ภาษาและวัฒนธรรมมลายู",
+       "nameEn": "Malay Language and Culture",
+       "credits": 3
+      },
+      {
+       "code": "RAM1117",
+       "name": "ภาษาและวัฒนธรรมเมียนมา",
+       "nameEn": "Myanmar Language and Culture",
+       "credits": 3
+      },
+      {
+       "code": "RAM1118",
+       "name": "ภาษาและวัฒนธรรมเขมร",
+       "nameEn": "Khmer Language and Culture",
+       "credits": 3
+      },
+      {
+       "code": "RAM1119",
+       "name": "ภาษาและวัฒนธรรมเวียดนาม",
+       "nameEn": "Vietnamese Language and Culture",
+       "credits": 3
+      },
+      {
+       "code": "RAM1121",
+       "name": "ภาษาและวัฒนธรรมลาว",
+       "nameEn": "Laotian Language and Culture",
+       "credits": 3
+      },
+      {
+       "code": "RAM1122",
+       "name": "ภาษาและวัฒนธรรมอาหรับ",
+       "nameEn": "Arabic Language and Culture",
+       "credits": 3
+      },
+      {
+       "code": "RAM1123",
+       "name": "ภาษาฮินดีและวัฒนธรรมอินเดีย",
+       "nameEn": "Hindi Language and Indian Culture",
+       "credits": 3
+      },
+      {
+       "code": "RAM1124",
+       "name": "ภาษาและวัฒนธรรมฝรั่งเศส",
+       "nameEn": "French Language and Culture",
+       "credits": 3
+      },
+      {
+       "code": "RAM1125",
+       "name": "ภาษาและวัฒนธรรมเยอรมัน",
+       "nameEn": "German Language and Culture",
+       "credits": 3
+      },
+      {
+       "code": "RAM1126",
+       "name": "ภาษาและวัฒนธรรมสเปน",
+       "nameEn": "Spanish Language and Culture",
+       "credits": 3
+      },
+      {
+       "code": "RAM1127",
+       "name": "ภาษาและวัฒนธรรมรัสเซีย",
+       "nameEn": "Russian Language and Culture",
+       "credits": 3
+      },
+      {
+       "code": "RAM1128",
+       "name": "ภาษาและวัฒนธรรมกรีก",
+       "nameEn": "Greek Language and Culture",
+       "credits": 3
+      }
+     ]
+    },
+    {
+     "id": "ge-tech",
+     "name": "1.2 ด้านทักษะการใช้เทคโนโลยี (เลือก 1 วิชา) 3 หน่วยกิต",
+     "path": [
+      "1. กลุ่มวิชาพัฒนาทักษะการเรียนรู้ตลอดชีวิต ไม่น้อยกว่า 15 หน่วยกิต"
+     ],
+     "type": "elective",
+     "requiredCredits": 3,
+     "courses": [
+      {
+       "code": "RAM1131",
+       "name": "ทักษะการเข้าใจดิจิทัล",
+       "nameEn": "Digital Literacy",
+       "credits": 3
+      },
+      {
+       "code": "RAM1132",
+       "name": "ทักษะทางสารสนเทศ",
+       "nameEn": "Information Literacy",
+       "credits": 3
+      }
+     ]
+    },
+    {
+     "id": "ge-adapt",
+     "name": "1.3 ด้านทักษะการปรับตัว (เลือก 1 วิชา) 3 หน่วยกิต",
+     "path": [
+      "1. กลุ่มวิชาพัฒนาทักษะการเรียนรู้ตลอดชีวิต ไม่น้อยกว่า 15 หน่วยกิต"
+     ],
+     "type": "elective",
+     "requiredCredits": 3,
+     "courses": [
+      {
+       "code": "RAM1141",
+       "name": "ศาสตร์แห่งบุคลิกภาพ",
+       "nameEn": "Science of Personality",
+       "credits": 3
+      },
+      {
+       "code": "RAM1142",
+       "name": "การพัฒนาคุณภาพชีวิตและสังคม",
+       "nameEn": "Quality of Life and Society Development",
+       "credits": 3
+      }
+     ]
+    },
+    {
+     "id": "ge-think",
+     "name": "2.1 ด้านทักษะการคิด (เลือก 1 วิชา) 3 หน่วยกิต",
+     "path": [
+      "2. กลุ่มวิชาพัฒนาทักษะการเป็นผู้สร้างสรรค์นวัตกรรม ไม่น้อยกว่า 6 หน่วยกิต"
+     ],
+     "type": "elective",
+     "requiredCredits": 3,
+     "courses": [
+      {
+       "code": "RAM1201",
+       "name": "ความคิดสร้างสรรค์เพื่อการพัฒนานวัตกรรม",
+       "nameEn": "Creativity for Innovation Development",
+       "credits": 3
+      },
+      {
+       "code": "RAM1202",
+       "name": "ศิลป์สร้างสรรค์",
+       "nameEn": "Creativity Arts",
+       "credits": 3
+      },
+      {
+       "code": "RAM1203",
+       "name": "ศาสตร์การคิดเปลี่ยนโลก",
+       "nameEn": "Thinking Science that Changes the World",
+       "credits": 3
+      },
+      {
+       "code": "RAM1204",
+       "name": "คณิตศาสตร์และสถิติเพื่อการดำเนินชีวิตในโลกสมัยใหม่",
+       "nameEn": "Mathematics and Statistics for Daily Life in the Modern World",
+       "credits": 3
+      }
+     ]
+    },
+    {
+     "id": "ge-entre",
+     "name": "2.2 ด้านทักษะการเป็นผู้ประกอบการ (เลือก 1 วิชา) 3 หน่วยกิต",
+     "path": [
+      "2. กลุ่มวิชาพัฒนาทักษะการเป็นผู้สร้างสรรค์นวัตกรรม ไม่น้อยกว่า 6 หน่วยกิต"
+     ],
+     "type": "elective",
+     "requiredCredits": 3,
+     "courses": [
+      {
+       "code": "RAM1211",
+       "name": "ศาสตร์แห่งการเป็นผู้ประกอบการ",
+       "nameEn": "Principles of Entrepreneurship",
+       "credits": 3
+      },
+      {
+       "code": "RAM1212",
+       "name": "ผู้ประกอบการรุ่นใหม่",
+       "nameEn": "Smart Entrepreneurs",
+       "credits": 3
+      },
+      {
+       "code": "RAM1213",
+       "name": "ภูมิปัญญาท้องถิ่นกับการพัฒนานวัตกรรมเพื่อสังคมและเศรษฐกิจ",
+       "nameEn": "Local Wisdom and Innovation Development for Society and Economy",
+       "credits": 3
+      },
+      {
+       "code": "RAM1214",
+       "name": "วิถีวิทย์สู่โมเดลเศรษฐกิจ BCG",
+       "nameEn": "Science, Technology, and Innovation (STI) for the BCG Economy Model",
+       "credits": 3
+      }
+     ]
+    },
+    {
+     "id": "ge-citizen-req",
+     "name": "บังคับ 1 วิชา 3 หน่วยกิต",
+     "path": [
+      "3. กลุ่มวิชาพัฒนาทักษะการเป็นพลเมืองที่เข้มแข็ง ไม่น้อยกว่า 9 หน่วยกิต",
+      "3.1 ด้านทักษะการเป็นพลเมืองและการมีจิตอาสา 6 หน่วยกิต"
+     ],
+     "type": "required",
+     "requiredCredits": 3,
+     "courses": [
+      {
+       "code": "RAM1301",
+       "name": "(RAM1000) คุณธรรมคู่ความรู้",
+       "nameEn": "Morality and Knowledge",
+       "credits": 3
+      }
+     ]
+    },
+    {
+     "id": "ge-citizen-el",
+     "name": "เลือก 1 วิชา 3 หน่วยกิต",
+     "path": [
+      "3. กลุ่มวิชาพัฒนาทักษะการเป็นพลเมืองที่เข้มแข็ง ไม่น้อยกว่า 9 หน่วยกิต",
+      "3.1 ด้านทักษะการเป็นพลเมืองและการมีจิตอาสา 6 หน่วยกิต"
+     ],
+     "type": "elective",
+     "requiredCredits": 3,
+     "courses": [
+      {
+       "code": "RAM1302",
+       "name": "การเมืองและกฎหมายในชีวิตประจำวัน",
+       "nameEn": "Politics and Law in Daily Life",
+       "credits": 3
+      },
+      {
+       "code": "RAM1303",
+       "name": "วิทยาศาสตร์เพื่อการพัฒนาที่ยั่งยืน",
+       "nameEn": "Science for Sustainable Development",
+       "credits": 3
+      }
+     ]
+    },
+    {
+     "id": "ge-art",
+     "name": "3.2 ด้านการเห็นคุณค่าของศิลปะและวัฒนธรรม (เลือก 1 วิชา) 3 หน่วยกิต",
+     "path": [
+      "3. กลุ่มวิชาพัฒนาทักษะการเป็นพลเมืองที่เข้มแข็ง ไม่น้อยกว่า 9 หน่วยกิต"
+     ],
+     "type": "elective",
+     "requiredCredits": 3,
+     "courses": [
+      {
+       "code": "RAM1311",
+       "name": "ศิลปะและวัฒนธรรมในท้องถิ่นไทย",
+       "nameEn": "Thai Local Art and Culture",
+       "credits": 3
+      },
+      {
+       "code": "RAM1312",
+       "name": "วัฒนธรรมร่วมสมัยกับการเปลี่ยนฉับพลันทางดิจิทัล",
+       "nameEn": "Contemporary Culture and Digital Disruption",
+       "credits": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "major",
+   "name": "หมวดวิชาเฉพาะ",
+   "heading": "หมวดวิชาเฉพาะ 104 หน่วยกิต",
+   "credits": 104,
+   "groups": [
+    {
+     "id": "core-1",
+     "name": "1. กลุ่มวิชาหลักทั่วไปแห่งกฎหมาย",
+     "path": [
+      "กลุ่มวิชาแกน (วิชาบังคับทางกฎหมาย) 92 หน่วยกิต"
+     ],
+     "type": "required",
+     "requiredCredits": 9,
+     "courses": [
+      {
+       "code": "LAW1102",
+       "name": "หลักกฎหมายเอกชน",
+       "nameEn": "Principle of Private Law",
+       "credits": 2
+      },
+      {
+       "code": "LAW1106",
+       "name": "ประวัติศาสตร์กฎหมายไทยและระบบกฎหมายหลัก",
+       "nameEn": "Thai Legal History and Major Legal Systems",
+       "credits": 3
+      },
+      {
+       "code": "LAW4105",
+       "name": "หลักวิชาชีพและจรรยาบรรณของนักกฎหมาย",
+       "nameEn": "Legal Profession, Ethics Visual Moral and Disciplines for Lawyers",
+       "credits": 2
+      },
+      {
+       "code": "LAW4107",
+       "name": "นิติปรัชญา",
+       "nameEn": "Philosophy of Law",
+       "credits": 2
+      }
+     ]
+    },
+    {
+     "id": "core-2",
+     "name": "2. กลุ่มวิชากฎหมายแพ่ง",
+     "path": [
+      "กลุ่มวิชาแกน (วิชาบังคับทางกฎหมาย) 92 หน่วยกิต"
+     ],
+     "type": "required",
+     "requiredCredits": 16,
+     "courses": [
+      {
+       "code": "LAW1103",
+       "name": "กฎหมายแพ่งและพาณิชย์ว่าด้วยนิติกรรมและสัญญา",
+       "nameEn": "Civil and Commercial Code : Juristic Acts and Contracts",
+       "credits": 3
+      },
+      {
+       "code": "LAW2101",
+       "name": "กฎหมายแพ่งและพาณิชย์ว่าด้วยทรัพย์",
+       "nameEn": "Civil and Commercial Code : Property",
+       "credits": 3
+      },
+      {
+       "code": "LAW2102",
+       "name": "กฎหมายแพ่งและพาณิชย์ว่าด้วยหนี้",
+       "nameEn": "Civil and Commercial Code : Obligation",
+       "credits": 3
+      },
+      {
+       "code": "LAW2103",
+       "name": "กฎหมายแพ่งและพาณิชย์ว่าด้วยละเมิด จัดการงานนอกสั่ง ลาภมิควรได้",
+       "nameEn": "Civil and Commercial Code : Torts, Management of Affairs Without Mandate and Undue Enrichment",
+       "credits": 2
+      },
+      {
+       "code": "LAW3103",
+       "name": "กฎหมายแพ่งและพาณิชย์ว่าด้วยครอบครัว",
+       "nameEn": "Civil and Commercial Code : Family",
+       "credits": 3
+      },
+      {
+       "code": "LAW3109",
+       "name": "กฎหมายแพ่งและพาณิชย์ว่าด้วยมรดก",
+       "nameEn": "Civil and Commercial Code : Succession",
+       "credits": 2
+      }
+     ]
+    },
+    {
+     "id": "core-3",
+     "name": "3. กลุ่มวิชากฎหมายอาญา",
+     "path": [
+      "กลุ่มวิชาแกน (วิชาบังคับทางกฎหมาย) 92 หน่วยกิต"
+     ],
+     "type": "required",
+     "requiredCredits": 7,
+     "courses": [
+      {
+       "code": "LAW2106",
+       "name": "กฎหมายอาญา 1",
+       "nameEn": "Criminal Law 1",
+       "credits": 3
+      },
+      {
+       "code": "LAW2107",
+       "name": "กฎหมายอาญา 2",
+       "nameEn": "Criminal Law 2",
+       "credits": 2
+      },
+      {
+       "code": "LAW3101",
+       "name": "กฎหมายอาญา 3",
+       "nameEn": "Criminal Law 3",
+       "credits": 2
+      }
+     ]
+    },
+    {
+     "id": "core-4",
+     "name": "4. กลุ่มวิชากฎหมายมหาชน",
+     "path": [
+      "กลุ่มวิชาแกน (วิชาบังคับทางกฎหมาย) 92 หน่วยกิต"
+     ],
+     "type": "required",
+     "requiredCredits": 8,
+     "courses": [
+      {
+       "code": "LAW1101",
+       "name": "หลักกฎหมายมหาชน",
+       "nameEn": "Principle of Public Law",
+       "credits": 2
+      },
+      {
+       "code": "LAW2104",
+       "name": "กฎหมายรัฐธรรมนูญและสถาบันการเมือง",
+       "nameEn": "Constitutional Law and Political Institution",
+       "credits": 3
+      },
+      {
+       "code": "LAW3112",
+       "name": "กฎหมายปกครอง",
+       "nameEn": "Administrative Law",
+       "credits": 3
+      }
+     ]
+    },
+    {
+     "id": "core-5",
+     "name": "5. กลุ่มวิชากฎหมายพาณิชย์และธุรกิจ",
+     "path": [
+      "กลุ่มวิชาแกน (วิชาบังคับทางกฎหมาย) 92 หน่วยกิต"
+     ],
+     "type": "required",
+     "requiredCredits": 16,
+     "courses": [
+      {
+       "code": "LAW2105",
+       "name": "กฎหมายแพ่งและพาณิชย์ว่าด้วยซื้อขาย แลกเปลี่ยน ให้",
+       "nameEn": "Civil and Commercial Code : Sale, Exchange, Gift",
+       "credits": 2
+      },
+      {
+       "code": "LAW2108",
+       "name": "กฎหมายแพ่งและพาณิชย์ว่าด้วยเช่าทรัพย์ เช่าซื้อ จ้างแรงงาน จ้างทำของ รับขน",
+       "nameEn": "Civil and Commercial Code : Hire of Property, Hire Purchase, Hire of Services,Hire of work, Carriages",
+       "credits": 2
+      },
+      {
+       "code": "LAW2109",
+       "name": "กฎหมายแพ่งและพาณิชย์ว่าด้วยยืม ฝากทรัพย์ เก็บของในคลังสินค้า ประนีประนอมยอมความ การพนันขันต่อ",
+       "nameEn": "Civil and Commercial Code : Loan, Deposit, Warehousing, Compromise, Gambling and Betting",
+       "credits": 2
+      },
+      {
+       "code": "LAW2110",
+       "name": "กฎหมายแพ่งและพาณิชย์ว่าด้วย ค้ำประกัน จำนอง จำนำ",
+       "nameEn": "Civil and Commercial Code : Suretyship, Mortgage, Pledge",
+       "credits": 2
+      },
+      {
+       "code": "LAW2111",
+       "name": "กฎหมายแพ่งและพาณิชย์ว่าด้วยตัวแทน นายหน้า",
+       "nameEn": "Civil and Commercial Code : Agency, Brokerage",
+       "credits": 2
+      },
+      {
+       "code": "LAW2112",
+       "name": "กฎหมายแพ่งและพาณิชย์ว่าด้วยประกันภัย",
+       "nameEn": "Civil and Commercial Code : Insurance",
+       "credits": 2
+      },
+      {
+       "code": "LAW2113",
+       "name": "กฎหมายแพ่งและพาณิชย์ว่าด้วยตั๋วเงิน บัญชีเดินสะพัด",
+       "nameEn": "Civil and Commercial Code : Bills, Current Account",
+       "credits": 2
+      },
+      {
+       "code": "LAW3102",
+       "name": "กฎหมายแพ่งและพาณิชย์ว่าด้วยหุ้นส่วน บริษัท และบริษัทมหาชนจำกัด",
+       "nameEn": "Civil and Commercial Code : Partnerships, Companies, Public Company Limited",
+       "credits": 2
+      }
+     ]
+    },
+    {
+     "id": "core-6",
+     "name": "6. กลุ่มวิชากฎหมายวิธีสบัญญัติ",
+     "path": [
+      "กลุ่มวิชาแกน (วิชาบังคับทางกฎหมาย) 92 หน่วยกิต"
+     ],
+     "type": "required",
+     "requiredCredits": 16,
+     "courses": [
+      {
+       "code": "LAW3104",
+       "name": "พระธรรมนูญศาลยุติธรรม",
+       "nameEn": "Law on Court Organization",
+       "credits": 2
+      },
+      {
+       "code": "LAW3105",
+       "name": "กฎหมายวิธีพิจารณาความแพ่ง 1",
+       "nameEn": "Civil Procedure Code 1",
+       "credits": 3
+      },
+      {
+       "code": "LAW3106",
+       "name": "กฎหมายวิธีพิจารณาความอาญา 1",
+       "nameEn": "Criminal Procedure Code 1",
+       "credits": 3
+      },
+      {
+       "code": "LAW3107",
+       "name": "กฎหมายวิธีพิจารณาความแพ่ง 2",
+       "nameEn": "Civil Procedure Code 2",
+       "credits": 2
+      },
+      {
+       "code": "LAW3108",
+       "name": "กฎหมายวิธีพิจารณาความอาญา 2",
+       "nameEn": "Criminal Procedure Code 2",
+       "credits": 2
+      },
+      {
+       "code": "LAW3111",
+       "name": "กฎหมายลักษณะพยาน",
+       "nameEn": "Law of Evidence",
+       "credits": 2
+      },
+      {
+       "code": "LAW3117",
+       "name": "หลักวิธีพิจารณาความทางกฎหมายมหาชน",
+       "nameEn": "Principle of Public Procedure Law",
+       "credits": 2
+      }
+     ]
+    },
+    {
+     "id": "core-7",
+     "name": "7. กลุ่มวิชากฎหมายระหว่างประเทศ",
+     "path": [
+      "กลุ่มวิชาแกน (วิชาบังคับทางกฎหมาย) 92 หน่วยกิต"
+     ],
+     "type": "required",
+     "requiredCredits": 6,
+     "courses": [
+      {
+       "code": "LAW4103",
+       "name": "กฎหมายระหว่างประเทศแผนกคดีเมือง",
+       "nameEn": "Public International Law",
+       "credits": 3
+      },
+      {
+       "code": "LAW4106",
+       "name": "กฎหมายระหว่างประเทศแผนกคดีบุคคลและคดีอาญา",
+       "nameEn": "Private and Criminal International Law",
+       "credits": 3
+      }
+     ]
+    },
+    {
+     "id": "core-8",
+     "name": "8. กลุ่มวิชากฎหมายเกี่ยวกับการเปลี่ยนแปลงทางสังคม การพัฒนาชุมชนหรือวิทยาศาสตร์และเทคโนโลยี",
+     "path": [
+      "กลุ่มวิชาแกน (วิชาบังคับทางกฎหมาย) 92 หน่วยกิต"
+     ],
+     "type": "required",
+     "requiredCredits": 14,
+     "courses": [
+      {
+       "code": "LAW3110",
+       "name": "กฎหมายล้มละลายและฟื้นฟูกิจการ",
+       "nameEn": "Bankruptcy and Reorganization Law",
+       "credits": 2
+      },
+      {
+       "code": "LAW4101",
+       "name": "กฎหมายเกี่ยวกับภาษีเงินได้",
+       "nameEn": "Law on Income Tax",
+       "credits": 2
+      },
+      {
+       "code": "LAW4102",
+       "name": "การว่าความและการจัดทำเอกสารทางกฎหมาย",
+       "nameEn": "Lawyer Practice and Legal Document Preparation",
+       "credits": 2
+      },
+      {
+       "code": "LAW4104",
+       "name": "กฎหมายแรงงานและการประกันสังคม",
+       "nameEn": "Labour and Social Security Law",
+       "credits": 2
+      },
+      {
+       "code": "LAW4108",
+       "name": "กฎหมายที่ดิน",
+       "nameEn": "Land Law",
+       "credits": 2
+      },
+      {
+       "code": "LAW4109",
+       "name": "กฎหมายทรัพย์สินทางปัญญา 1",
+       "nameEn": "Intellectual Property Law 1",
+       "credits": 2
+      },
+      {
+       "code": "LAW4110",
+       "name": "กฎหมายการค้าระหว่างประเทศ",
+       "nameEn": "International Trade Law",
+       "credits": 2
+      }
+     ]
+    },
+    {
+     "id": "law-elective",
+     "name": "กลุ่มวิชาเฉพาะด้าน (วิชาเลือกทางกฎหมาย) 12 หน่วยกิต",
+     "path": [],
+     "type": "elective",
+     "requiredCredits": 12,
+     "courses": [
+      {
+       "code": "LAW3131",
+       "name": "กฎหมายอาญาเปรียบเทียบ",
+       "nameEn": "Comparative Criminal Law",
+       "credits": 3,
+       "sub": "1. กฎหมายอาญาและกระบวนการยุติธรรมทางอาญา"
+      },
+      {
+       "code": "LAW3132",
+       "name": "ปัญหาในกฎหมายอาญา",
+       "nameEn": "Problems in Criminal Law",
+       "credits": 3,
+       "sub": "1. กฎหมายอาญาและกระบวนการยุติธรรมทางอาญา"
+      },
+      {
+       "code": "LAW3133",
+       "name": "อาชญาวิทยาและทัณฑวิทยา",
+       "nameEn": "Criminology and Penology",
+       "credits": 3,
+       "sub": "1. กฎหมายอาญาและกระบวนการยุติธรรมทางอาญา"
+      },
+      {
+       "code": "LAW3134",
+       "name": "นิติเวชศาสตร์",
+       "nameEn": "Forensic Medicine",
+       "credits": 3,
+       "sub": "1. กฎหมายอาญาและกระบวนการยุติธรรมทางอาญา"
+      },
+      {
+       "code": "LAW3135",
+       "name": "การสืบสวนและสอบสวน",
+       "nameEn": "Criminal Inquiry and Interrogation",
+       "credits": 3,
+       "sub": "1. กฎหมายอาญาและกระบวนการยุติธรรมทางอาญา"
+      },
+      {
+       "code": "LAW3136",
+       "name": "ปัญหาในกฎหมายวิธีพิจารณาความอาญา",
+       "nameEn": "Problems in Criminal Procedure Law",
+       "credits": 3,
+       "sub": "1. กฎหมายอาญาและกระบวนการยุติธรรมทางอาญา"
+      },
+      {
+       "code": "LAW3138",
+       "name": "กฎหมายเกี่ยวกับการกระทำผิดของเด็กและเยาวชน และวิธีพิจารณาคดีเยาวชนและครอบครัว",
+       "nameEn": "Law on Juvenile Delinquency and Procedure of the Court",
+       "credits": 3,
+       "sub": "1. กฎหมายอาญาและกระบวนการยุติธรรมทางอาญา"
+      },
+      {
+       "code": "LAW3155",
+       "name": "อาชญากรรมทางเศรษฐกิจ",
+       "nameEn": "Economic Crime",
+       "credits": 3,
+       "sub": "1. กฎหมายอาญาและกระบวนการยุติธรรมทางอาญา"
+      },
+      {
+       "code": "LAW3168",
+       "name": "กฎหมายยาเสพติด",
+       "nameEn": "Law of Narcotic Drugs",
+       "credits": 3,
+       "sub": "1. กฎหมายอาญาและกระบวนการยุติธรรมทางอาญา",
+       "star": true
+      },
+      {
+       "code": "LAW3169",
+       "name": "อาชญากรรมไซเบอร์",
+       "nameEn": "Cybercrime Law",
+       "credits": 3,
+       "sub": "1. กฎหมายอาญาและกระบวนการยุติธรรมทางอาญา",
+       "star": true
+      },
+      {
+       "code": "LAW4173",
+       "name": "กระบวนการยุติธรรมทางอาญาเปรียบเทียบ",
+       "nameEn": "Comparative Criminal Law",
+       "credits": 3,
+       "sub": "1. กฎหมายอาญาและกระบวนการยุติธรรมทางอาญา"
+      },
+      {
+       "code": "LAW3137",
+       "name": "ปัญหาในกฎหมายวิธีพิจารณาความแพ่ง",
+       "nameEn": "Problems in Civil Procedure Law",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW3156",
+       "name": "อนุญาโตตุลาการ",
+       "nameEn": "Arbitration",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW3161",
+       "name": "กฎหมายแพ่งเปรียบเทียบ",
+       "nameEn": "Comparative Civil Law",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW3162",
+       "name": "กฎหมายธุรกิจเปรียบเทียบ",
+       "nameEn": "Comparative Business Law",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW3163",
+       "name": "สัญญาสำคัญทางธุรกิจ",
+       "nameEn": "Major Business Contracts",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW3164",
+       "name": "ปัญหาในกฎหมายแพ่ง",
+       "nameEn": "Problems in Civil Law",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW3165",
+       "name": "การให้คำปรึกษาปัญหากฎหมายทางธุรกิจ",
+       "nameEn": "Counsel for Problems in Business Law",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW3167",
+       "name": "กฎหมายเกี่ยวกับธุรกิจประกันภัย",
+       "nameEn": "Insurance Business Law",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4137",
+       "name": "กฎหมายทรัพย์สินทางปัญญา 2",
+       "nameEn": "Law on Intellectual Property 2",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4138",
+       "name": "กฎหมายศุลกากร",
+       "nameEn": "Customs Law",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4143",
+       "name": "กฎหมายเกี่ยวกับธุรกิจอสังหาริมทรัพย์",
+       "nameEn": "Law on Real Estate Business",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4154",
+       "name": "หลักการบัญชีสำหรับนักกฎหมาย",
+       "nameEn": "Accounting for Lawyers",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4159",
+       "name": "การเจรจาต่อรอง",
+       "nameEn": "Negotiation",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4169",
+       "name": "ปัญหาในกฎหมายทรัพย์สินทางปัญญาและการค้าระหว่างประเทศ",
+       "nameEn": "Problems in Intellectual Property Law",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4170",
+       "name": "กฎหมายการค้าระหว่างประเทศในยุคเศรษฐกิจดิจิทัล",
+       "nameEn": "International Trade Law in Digital Economy",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4171",
+       "name": "กฎหมายบริษัทเปรียบเทียบ",
+       "nameEn": "Comparative Company Tax",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4176",
+       "name": "กฎหมายเกี่ยวกับภาษีสรรพสามิต",
+       "nameEn": "Law on Excise Tax",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4177",
+       "name": "กฎหมายเกี่ยวกับภาษีมูลค่าเพิ่ม ภาษีธุรกิจเฉพาะและอากรแสตมป์",
+       "nameEn": "Law on Value Added Tax, Specific Business Tax and Stamp Duty",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4180",
+       "name": "การวางแผนโครงสร้างภาษีเบื้องต้นสำหรับธุรกิจ",
+       "nameEn": "Basic Tax Planning for Business",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4183",
+       "name": "กฎหมายภาษีระหว่างประเทศเบื้องต้น",
+       "nameEn": "Introduction to International Tax Law",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4184",
+       "name": "กฎหมายเกี่ยวกับสถาบันการเงิน",
+       "nameEn": "Law on Financial Institution",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4185",
+       "name": "กฎหมายเกี่ยวกับการลงทุน",
+       "nameEn": "Investment Law",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4186",
+       "name": "กฎหมายหลักทรัพย์และตลาดหลักทรัพย์",
+       "nameEn": "Securities and Exchange Law",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4187",
+       "name": "ปัญหาในกฎหมายพาณิชย์",
+       "nameEn": "Problems in Commercial Law",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4190",
+       "name": "กฎหมายซื้อขายระหว่างประเทศ",
+       "nameEn": "International Sale of Goods Law",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4191",
+       "name": "กฎหมายเกี่ยวกับการก่อสร้าง",
+       "nameEn": "Construction Law",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4192",
+       "name": "กฎหมายการแข่งขันทางการค้า",
+       "nameEn": "Competition Law",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4193",
+       "name": "กฎหมายดิจิทัล",
+       "nameEn": "Digital Law",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4194",
+       "name": "กฎหมายคุ้มครองข้อมูลส่วนบุคคลสำหรับภาคธุรกิจ",
+       "nameEn": "Personal Data Protection Law for Business",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4195",
+       "name": "ปัญหาในกฎหมายล้มละลาย",
+       "nameEn": "Problem in Bankruptcy Law",
+       "credits": 3,
+       "sub": "2. กฎหมายเอกชนและกฎหมายธุรกิจ"
+      },
+      {
+       "code": "LAW4131",
+       "name": "กฎหมายว่าด้วยองค์การระหว่างประเทศ",
+       "nameEn": "Law on International Organization",
+       "credits": 3,
+       "sub": "3. กฎหมายระหว่างประเทศ",
+       "star": true
+      },
+      {
+       "code": "LAW4132",
+       "name": "กฎหมายอาเซียน",
+       "nameEn": "ASEAN Law",
+       "credits": 3,
+       "sub": "3. กฎหมายระหว่างประเทศ"
+      },
+      {
+       "code": "LAW4133",
+       "name": "ปัญหากฎหมายระหว่างประเทศ",
+       "nameEn": "Problems of International Law",
+       "credits": 3,
+       "sub": "3. กฎหมายระหว่างประเทศ"
+      },
+      {
+       "code": "LAW4134",
+       "name": "กฎหมายระหว่างประเทศว่าด้วยทะเล",
+       "nameEn": "International Law of The Sea",
+       "credits": 3,
+       "sub": "3. กฎหมายระหว่างประเทศ"
+      },
+      {
+       "code": "LAW4135",
+       "name": "กฎหมายเศรษฐกิจระหว่างประเทศ",
+       "nameEn": "International Economic Law",
+       "credits": 3,
+       "sub": "3. กฎหมายระหว่างประเทศ"
+      },
+      {
+       "code": "LAW4136",
+       "name": "กฎหมายพาณิชย์นาวี",
+       "nameEn": "Maritime Law",
+       "credits": 3,
+       "sub": "3. กฎหมายระหว่างประเทศ"
+      },
+      {
+       "code": "LAW4149",
+       "name": "กฎหมายอากาศ",
+       "nameEn": "Air Law",
+       "credits": 3,
+       "sub": "3. กฎหมายระหว่างประเทศ"
+      },
+      {
+       "code": "LAW4160",
+       "name": "กฎหมายประชาคมอาเซียน",
+       "nameEn": "ASEAN Community Law",
+       "credits": 3,
+       "sub": "3. กฎหมายระหว่างประเทศ"
+      },
+      {
+       "code": "LAW4161",
+       "name": "กฎหมายสหภาพยุโรป",
+       "nameEn": "European Union Law",
+       "credits": 3,
+       "sub": "3. กฎหมายระหว่างประเทศ"
+      },
+      {
+       "code": "LAW4163",
+       "name": "สิทธิมนุษยชน",
+       "nameEn": "Human Rights",
+       "credits": 3,
+       "sub": "3. กฎหมายระหว่างประเทศ"
+      },
+      {
+       "code": "LAW4188",
+       "name": "กฎหมายการทูตและความสัมพันธ์ทางกงสุล",
+       "nameEn": "Diplomatic Law and Consular Relations",
+       "credits": 3,
+       "sub": "3. กฎหมายระหว่างประเทศ"
+      },
+      {
+       "code": "LAW4189",
+       "name": "กฎหมายมนุษยธรรมระหว่างประเทศ",
+       "nameEn": "International Humanitarian Law",
+       "credits": 3,
+       "sub": "3. กฎหมายระหว่างประเทศ"
+      },
+      {
+       "code": "LAW3139",
+       "name": "กฎหมายรัฐธรรมนูญเปรียบเทียบ",
+       "nameEn": "Comparative Constitutional Law",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน",
+       "star": true
+      },
+      {
+       "code": "LAW3140",
+       "name": "กฎหมายปกครองเปรียบเทียบ",
+       "nameEn": "Comparative Administrative Law",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน",
+       "star": true
+      },
+      {
+       "code": "LAW3141",
+       "name": "ศาลปกครองและวิธีพิจารณาคดีปกครอง",
+       "nameEn": "Administrative Courts and Administrative Procedure",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน",
+       "star": true
+      },
+      {
+       "code": "LAW3142",
+       "name": "กฎหมายวิธีปฏิบัติราชการทางปกครองและความรับผิดทางละเมิดของเจ้าหน้าที่",
+       "nameEn": "Law on Administrative Procedure and Liability for the Wrongful Acts of Officials",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน"
+      },
+      {
+       "code": "LAW3143",
+       "name": "กฎหมายเกี่ยวกับระเบียบบริหารราชการแผ่นดิน",
+       "nameEn": "Law on Administrative of State Affairs",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน"
+      },
+      {
+       "code": "LAW3144",
+       "name": "การบริหารงานบุคคลภาครัฐ",
+       "nameEn": "Personal Executive of State Affairs",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน"
+      },
+      {
+       "code": "LAW3145",
+       "name": "สัญญาของฝ่ายปกครอง",
+       "nameEn": "Administrative Contracts",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน"
+      },
+      {
+       "code": "LAW3146",
+       "name": "กฎหมายข้อมูลข่าวสารของทางราชการ",
+       "nameEn": "Official Information Law",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน",
+       "star": true
+      },
+      {
+       "code": "LAW3147",
+       "name": "กฎหมายรัฐวิสาหกิจ",
+       "nameEn": "Public Enterprise Law",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน",
+       "star": true
+      },
+      {
+       "code": "LAW3149",
+       "name": "กฎหมายเกี่ยวกับบริการสาธารณะ",
+       "nameEn": "Law on Public Service",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน",
+       "star": true
+      },
+      {
+       "code": "LAW3150",
+       "name": "กฎหมายศาลรัฐธรรมนูญ",
+       "nameEn": "Law on Constitution Court",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน",
+       "star": true
+      },
+      {
+       "code": "LAW3151",
+       "name": "กฎหมายรัฐสภา",
+       "nameEn": "Parliamentary Law",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน",
+       "star": true
+      },
+      {
+       "code": "LAW3152",
+       "name": "กฎหมายว่าด้วยระบบพรรคการเมือง",
+       "nameEn": "Law on Political Parties",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน",
+       "star": true
+      },
+      {
+       "code": "LAW3153",
+       "name": "กฎหมายเลือกตั้ง",
+       "nameEn": "Election Law",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน"
+      },
+      {
+       "code": "LAW3154",
+       "name": "กฎหมายเกี่ยวกับสถาบันการคลังของรัฐ",
+       "nameEn": "Financial Institution Law",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน"
+      },
+      {
+       "code": "LAW4144",
+       "name": "กฎหมายเกี่ยวกับการปฏิรูปที่ดิน",
+       "nameEn": "Land Reform Law",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน"
+      },
+      {
+       "code": "LAW4145",
+       "name": "กฎหมายว่าด้วยการเกษตร",
+       "nameEn": "Law of Agriculture",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน"
+      },
+      {
+       "code": "LAW4150",
+       "name": "กฎหมายสิ่งแวดล้อม",
+       "nameEn": "Environmental Law",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน",
+       "star": true
+      },
+      {
+       "code": "LAW4151",
+       "name": "การร่างกฎหมาย",
+       "nameEn": "Legislative Drafting",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน",
+       "star": true
+      },
+      {
+       "code": "LAW4178",
+       "name": "กฎหมายภาษีท้องถิ่น",
+       "nameEn": "Law on local Tax",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน"
+      },
+      {
+       "code": "LAW4179",
+       "name": "กฎหมายเกี่ยวกับการดำเนินคดีภาษีอากร",
+       "nameEn": "Law on Tax Case Procedure",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน"
+      },
+      {
+       "code": "LAW4181",
+       "name": "ระบบภาษีเปรียบเทียบ",
+       "nameEn": "Comparative Tax Systems",
+       "credits": 3,
+       "sub": "4. กฎหมายมหาชน"
+      },
+      {
+       "code": "LAW3148",
+       "name": "สังคมวิทยาทางกฎหมาย",
+       "nameEn": "Sociology of Law",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW3157",
+       "name": "กฎหมายโรมัน",
+       "nameEn": "Roman Law",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW3158",
+       "name": "กฎหมายแองโกล - อเมริกัน",
+       "nameEn": "Anglo-American Law",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW3159",
+       "name": "สถาบันกฎหมายอเมริกัน",
+       "nameEn": "American Legal Institution",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW3160",
+       "name": "กฎหมายอิสลาม",
+       "nameEn": "Islamic Law",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW3170",
+       "name": "ศาลจำลอง 1",
+       "nameEn": "Moot Court 1",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW3171",
+       "name": "ศาลจำลอง 2",
+       "nameEn": "Moot Court 2",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4146",
+       "name": "กฎหมายเกี่ยวกับการขนส่งและการจราจร",
+       "nameEn": "Transportation and Traffic Law",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4147",
+       "name": "กฎหมายเกี่ยวกับอุตสาหกรรม",
+       "nameEn": "Industrial Law",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4148",
+       "name": "กฎหมายทหาร",
+       "nameEn": "Military Law",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4152",
+       "name": "การใช้และการตีความกฎหมาย",
+       "nameEn": "Application and Interpretation of Laws",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4153",
+       "name": "กฎหมายเกี่ยวกับคอมพิวเตอร์",
+       "nameEn": "Computer Law",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4155",
+       "name": "ภาษากฎหมายไทย",
+       "nameEn": "Language of Thai Law",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4156",
+       "name": "ภาษาอังกฤษสำหรับนักกฎหมาย",
+       "nameEn": "English for Lawyers",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4157",
+       "name": "ภาษาฝรั่งเศสสำหรับนักกฎหมาย",
+       "nameEn": "French for Lawyers",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4158",
+       "name": "ภาษาเยอรมันสำหรับนักกฎหมาย",
+       "nameEn": "German for Lawyers",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4164",
+       "name": "เศรษฐศาสตร์การเมืองสำหรับนักกฎหมาย",
+       "nameEn": "Political Economics for Lawyers",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4165",
+       "name": "สังคมการเมืองสำหรับนักกฎหมาย",
+       "nameEn": "Political Sociology for Lawyers",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4166",
+       "name": "กฎหมายเศรษฐกิจ",
+       "nameEn": "Economic Law",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4167",
+       "name": "กฎหมายป้องกันการผูกขาดทางเศรษฐกิจ และการคุ้มครองผู้บริโภค",
+       "nameEn": "Anti Trust and Consumer Protection Law",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4168",
+       "name": "กฎหมายเกี่ยวกับความรับผิดต่อความเสียหายที่เกิดขึ้นจากสินค้า",
+       "nameEn": "Product Liability Law",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4172",
+       "name": "กฎหมายการแพทย์",
+       "nameEn": "Medical Law",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4174",
+       "name": "นิติเศรษฐศาสตร์",
+       "nameEn": "Economic Law",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4175",
+       "name": "กฎหมายกีฬา",
+       "nameEn": "Sports Law",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4182",
+       "name": "กฎหมายภาษีการรับมรดกและภาษีการให้",
+       "nameEn": "Inheritance and Gift Tax Law",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      },
+      {
+       "code": "LAW4196",
+       "name": "ปัญหาในกฎหมายแรงงาน",
+       "nameEn": "Problem in Labour Law",
+       "credits": 3,
+       "sub": "5. กฎหมายเฉพาะและวิชาทั่วไปสำหรับนักกฎหมาย"
+      }
+     ],
+     "note": "เลือกเรียนวิชากฎหมาย 12 หน่วยกิต จากกระบวนวิชาในกลุ่มวิชาใดกลุ่มวิชาหนึ่ง หรือหลายกลุ่ม"
+    }
+   ]
+  },
+  {
+   "id": "free",
+   "name": "หมวดวิชาเลือกเสรี",
+   "heading": "หมวดวิชาเลือกเสรี 6 หน่วยกิต",
+   "credits": 6,
+   "groups": [
+    {
+     "id": "free",
+     "name": "เลือกเรียน 2 กระบวนวิชา กระบวนวิชาละ 3 หน่วยกิต",
+     "path": [],
+     "type": "elective",
+     "requiredCredits": 6,
+     "courses": [],
+     "note": "เลือกวิชาใดก็ได้ที่เปิดสอนใน ม.ร. ที่ไม่ซ้ำกับวิชาศึกษาทั่วไปและวิชาเฉพาะ ยกเว้นวิชากฎหมายสำหรับนักศึกษาคณะอื่น (LAW1104, LAW1105, LAW2114-2116, LAW3113-3116)",
+     "excludedCodes": [
+      "LAW1104",
+      "LAW1105",
+      "LAW2114",
+      "LAW2115",
+      "LAW2116",
+      "LAW3113",
+      "LAW3114",
+      "LAW3115",
+      "LAW3116"
+     ]
+    }
+   ]
+  }
+ ]
+};
+/* ==== CURRICULUM END ==== */
+
+/* ------------------------------------------------------------------
+   ข้อมูลเริ่มต้นของผู้ใช้ (โหลดครั้งแรกเมื่อยังไม่มีข้อมูลในเบราว์เซอร์)
+   result: เกรด A…F (ต่อท้าย # ได้ เช่น "F#"), "P" = ผ่าน, "NP" = ไม่ผ่าน,
+           "I" = ยังไม่ทราบผล, null = ยังไม่มีผล
+   examPeriod: คาบสอบ (A/B/…) ไม่ใช่เกรด
+   ------------------------------------------------------------------ */
+/* ==== SEED START ==== */
+const SEED_DATA = {
+  currentSemester: "2/2569",
+  courses: {
+    RAM1103: { mode: "pf", attempts: [{ kind: "regular", semester: "ภาคก่อน", result: "P" }] },
+    RAM1111: { mode: "grade", attempts: [
+      { kind: "regular", semester: "ภาคก่อน", result: "F#" },
+      { kind: "retake", semester: "2/2569", result: null }] },
+    RAM1112: { mode: "grade", attempts: [{ kind: "regular", semester: "2/2569", result: null, examDate: "2027-03-21", examPeriod: "A" }] },
+    RAM1131: { mode: "grade", attempts: [{ kind: "regular", semester: "2/2569", result: null, examDate: "2027-03-09", examPeriod: "A" }] },
+    RAM1142: { mode: "grade", attempts: [{ kind: "regular", semester: "2/2569", result: null, examDate: "2027-03-19", examPeriod: "B" }] },
+    RAM1204: { mode: "grade", attempts: [{ kind: "regular", semester: "ภาคก่อน", result: "D#" }] },
+    RAM1212: { mode: "grade", attempts: [{ kind: "regular", semester: "2/2569", result: null, examDate: "2027-03-16", examPeriod: "B" }] },
+    RAM1301: { mode: "grade", attempts: [{ kind: "regular", semester: "2/2569", result: null, examDate: "2027-03-10", examPeriod: "B" }] },
+    RAM1302: { mode: "grade", attempts: [{ kind: "regular", semester: "2/2569", result: null, examDate: "2027-03-18", examPeriod: "B" }] },
+    RAM1312: { mode: "grade", attempts: [{ kind: "regular", semester: "2/2569", result: null, examDate: "2027-03-20", examPeriod: "A" }] },
+    LAW1102: { mode: "grade", attempts: [{ kind: "regular", semester: "ภาคก่อน", result: "I" }] },
+    LAW1106: { mode: "grade", attempts: [{ kind: "regular", semester: "2/2569", result: null, examDate: "2027-03-19", examPeriod: "A" }] },
+  },
+  customCourses: {},
+};
+/* ==== SEED END ==== */
+
+const STORAGE_KEY = "ru-law-plan-v2";
+const STORAGE_KEY_V1 = "ru-law-plan-v1";
+const STATUS = {
+  none:     { label: "ยังไม่ลง" },
+  studying: { label: "กำลังเรียน" },
+  pending:  { label: "รอผล" },
+  passed:   { label: "ผ่านแล้ว" },
+  retake:   { label: "สอบซ่อม" },
+  reenroll: { label: "ต้องลงใหม่" },
+};
+const STATUS_ORDER = ["none", "studying", "pending", "passed", "retake", "reenroll"];
+const GRADE_POINTS = { "A": 4, "B+": 3.5, "B": 3, "C+": 2.5, "C": 2, "D+": 1.5, "D": 1, "F": 0 };
+const PASSING = new Set(["A", "B+", "B", "C+", "C", "D+", "D", "P"]);
+const FAILING = new Set(["F", "NP"]);
+const KIND_LABEL = { regular: "เรียนปกติ", retake: "สอบซ่อม" };
+const PERIODS = ["", "A", "B", "C", "D"];
+const TH_MONTHS = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
+
+function semesterOptions() {
+  const out = ["ภาคก่อน"];
+  for (let y = 2565; y <= 2572; y++) out.push(`1/${y}`, `2/${y}`, `ฤดูร้อน/${y}`);
+  return out;
+}
+
+/* ======================== Pure logic ======================== */
+
+function emptyState() { return { currentSemester: "2/2569", courses: {}, customCourses: {} }; }
+function clone(x) { return JSON.parse(JSON.stringify(x)); }
+
+/** "d#" -> "D", "ผ่าน" -> "P", "ไม่ผ่าน" -> "NP". Returns null for empty. */
+function normalizeGrade(r) {
+  if (r == null) return null;
+  let s = String(r).trim();
+  if (!s) return null;
+  if (s === "ผ่าน") return "P";
+  if (s === "ไม่ผ่าน") return "NP";
+  return s.toUpperCase().replace(/#+$/, "").replace(/\s+/g, "");
+}
+/** Canonical stored form of a user-entered result, or undefined if invalid. */
+function cleanResult(r) {
+  if (r == null || String(r).trim() === "") return null;
+  const raw = String(r).trim();
+  const n = normalizeGrade(raw);
+  if (!(PASSING.has(n) || FAILING.has(n) || n === "I")) return undefined;
+  if (raw === "ผ่าน" || raw === "ไม่ผ่าน") return n;
+  return raw.toUpperCase().replace(/\s+/g, "");
+}
+function isPass(r) { return PASSING.has(normalizeGrade(r)); }
+function isFail(r) { return FAILING.has(normalizeGrade(r)); }
+function resultLabel(r) {
+  const n = normalizeGrade(r);
+  if (n == null) return "";
+  if (n === "P") return "ผ่าน";
+  if (n === "NP") return "ไม่ผ่าน";
+  if (n === "I") return "I (รอผล)";
+  return String(r).toUpperCase();
+}
+
+function courseStatus(rec) {
+  if (!rec || !rec.attempts || !rec.attempts.length) return "none";
+  if (rec.attempts.some(a => isPass(a.result))) return "passed";
+  const last = rec.attempts[rec.attempts.length - 1];
+  const n = normalizeGrade(last.result);
+  if (n == null) return last.kind === "retake" ? "retake" : "studying";
+  if (n === "I") return "pending";
+  if (FAILING.has(n)) return last.kind === "retake" ? "reenroll" : "retake";
+  return "studying";
+}
+
+function gpa(state, lookup) {
+  let pts = 0, cr = 0;
+  for (const [code, rec] of Object.entries(state.courses)) {
+    const c = lookup(code);
+    if (!c) continue;
+    const graded = rec.attempts.filter(a => normalizeGrade(a.result) in GRADE_POINTS);
+    if (!graded.length) continue;
+    pts += GRADE_POINTS[normalizeGrade(graded[graded.length - 1].result)] * c.credits;
+    cr += c.credits;
+  }
+  return cr ? { value: pts / cr, credits: cr } : null;
+}
+
+const GRADE_ORDER = ["A", "B+", "B", "C+", "C", "D+", "D", "F", "P", "NP"];
+/** Latest known result per course (ignores I / no result): { "A": {count, credits, codes}, ... } */
+function gradeDistribution(state, lookup) {
+  const out = {};
+  for (const [code, rec] of Object.entries(state.courses)) {
+    const c = lookup(code);
+    if (!c) continue;
+    const done = rec.attempts.filter(a => { const n = normalizeGrade(a.result); return n != null && n !== "I"; });
+    if (!done.length) continue;
+    const g = normalizeGrade(done[done.length - 1].result);
+    const slot = out[g] || (out[g] = { count: 0, credits: 0, codes: [] });
+    slot.count++; slot.credits += c.credits; slot.codes.push(code);
+  }
+  return out;
+}
+function latestGrade(rec) {
+  if (!rec) return null;
+  const done = rec.attempts.filter(a => { const n = normalizeGrade(a.result); return n != null && n !== "I"; });
+  return done.length ? normalizeGrade(done[done.length - 1].result) : null;
+}
+
+function allGroups(cur) { return cur.sections.flatMap(s => s.groups); }
+function groupCourses(group, state) {
+  return group.courses.concat((state.customCourses && state.customCourses[group.id]) || []);
+}
+
+function categoryProgress(group, state) {
+  const courses = groupCourses(group, state);
+  const credits = { none: 0, studying: 0, pending: 0, passed: 0, retake: 0, reenroll: 0 };
+  const counts = { none: 0, studying: 0, pending: 0, passed: 0, retake: 0, reenroll: 0 };
+  for (const c of courses) {
+    const s = courseStatus(state.courses[c.code]);
+    credits[s] += c.credits; counts[s]++;
+  }
+  const req = group.requiredCredits;
+  const passedCredits = Math.min(credits.passed, req);
+  const remainingCredits = req - passedCredits;
+  // credits that are on their way (registered, waiting for result, or retaking)
+  const active = credits.studying + credits.pending + credits.retake;
+  let needToRegister;  // number of courses not yet registered at all
+  if (group.type === "required") needToRegister = counts.none + counts.reenroll;
+  else needToRegister = Math.ceil(Math.max(0, remainingCredits - active) / 3);
+  const missingCourses = group.type === "required"
+    ? courses.filter(c => courseStatus(state.courses[c.code]) !== "passed") : [];
+  return { passedCredits, remainingCredits, passedRaw: credits.passed, credits, counts,
+           activeCredits: active, needToRegister, missingCourses,
+           complete: remainingCredits === 0 && missingCourses.length === 0 };
+}
+
+function overallProgress(cur, state) {
+  const o = { total: cur.totalCredits, passed: 0, studying: 0, pending: 0, retake: 0,
+              counts: { none: 0, studying: 0, pending: 0, passed: 0, retake: 0, reenroll: 0 }, sections: [] };
+  for (const sec of cur.sections) {
+    const s = { id: sec.id, name: sec.name, credits: sec.credits, passed: 0 };
+    for (const g of sec.groups) {
+      const p = categoryProgress(g, state);
+      s.passed += p.passedCredits;
+      o.passed += p.passedCredits;
+      o.studying += p.credits.studying; o.pending += p.credits.pending; o.retake += p.credits.retake;
+      for (const k of STATUS_ORDER) if (k !== "none") o.counts[k] += p.counts[k];
+      o.counts.none += group_none(g, p);
+    }
+    o.sections.push(s);
+  }
+  return o;
+}
+function group_none(g, p) { return g.type === "required" ? p.counts.none : p.needToRegister; }
+
+function normText(s) { return String(s || "").toLowerCase().replace(/\s+/g, ""); }
+/** Partial match on code, Thai name, English name. Excludes codes in `exclude`. */
+function searchCourses(query, pool, exclude) {
+  const q = normText(query);
+  return pool.filter(c => !(exclude && exclude.has(c.code)) &&
+    (!q || normText(c.code).includes(q) || normText(c.name).includes(q) || normText(c.nameEn).includes(q)));
+}
+
+function validRecord(r) {
+  if (!r || typeof r !== "object" || !Array.isArray(r.attempts)) return false;
+  if (r.mode !== "grade" && r.mode !== "pf") return false;
+  return r.attempts.every(a => a && (a.kind === "regular" || a.kind === "retake") &&
+    typeof a.semester === "string" && (a.result === null || cleanResult(a.result) !== undefined));
+}
+function isValidState(x) {
+  if (!x || typeof x !== "object" || Array.isArray(x)) return false;
+  if (typeof x.currentSemester !== "string") return false;
+  if (!x.courses || typeof x.courses !== "object" || Array.isArray(x.courses)) return false;
+  if (!Object.values(x.courses).every(validRecord)) return false;
+  if (!x.customCourses || typeof x.customCourses !== "object" || Array.isArray(x.customCourses)) return false;
+  for (const list of Object.values(x.customCourses)) {
+    if (!Array.isArray(list)) return false;
+    for (const c of list) if (!c || typeof c.code !== "string" || typeof c.name !== "string"
+        || !Number.isInteger(c.credits) || c.credits <= 0) return false;
+  }
+  return true;
+}
+function isValidV1(x) {
+  return x && typeof x === "object" && x.statuses && typeof x.statuses === "object" &&
+    Object.values(x.statuses).every(v => v === "registered" || v === "passed");
+}
+function migrateV1(old) {
+  const s = emptyState();
+  for (const [code, st] of Object.entries(old.statuses || {})) {
+    s.courses[code] = st === "passed"
+      ? { mode: "pf", attempts: [{ kind: "regular", semester: "ภาคก่อน", result: "P" }] }
+      : { mode: "grade", attempts: [{ kind: "regular", semester: "ภาคก่อน", result: null }] };
+  }
+  s.customCourses = clone(old.customCourses || {});
+  return s;
+}
+/** Decide the start-up state from raw storage strings. */
+function initialState(v2raw, v1raw, seed) {
+  try { const x = JSON.parse(v2raw); if (isValidState(x)) return { state: x, from: "v2" }; } catch (e) {}
+  try { const x = JSON.parse(v1raw); if (isValidV1(x)) return { state: migrateV1(x), from: "v1" }; } catch (e) {}
+  return { state: clone(seed), from: "seed" };
+}
+
+function validateCustomCourse(cur, state, group, input) {
+  const code = String(input.code || "").trim().toUpperCase();
+  if (!code) return "กรุณากรอกรหัสวิชา";
+  if (!/^[A-Z]{2,4}\d{3,4}$/.test(code)) return "รหัสวิชาควรเป็นตัวอักษรตามด้วยตัวเลข เช่น ENG1001";
+  if (findCourse(code, cur, state)) return "รหัสวิชานี้มีอยู่ในหลักสูตรแล้ว";
+  if ((group.excludedCodes || []).includes(code)) return "วิชานี้นับเป็นวิชาเลือกเสรีของคณะนิติศาสตร์ไม่ได้";
+  const credits = Number(input.credits);
+  if (!Number.isInteger(credits) || credits <= 0 || credits > 12) return "หน่วยกิตต้องเป็นจำนวนเต็ม 1-12";
+  return null;
+}
+function findCourse(code, cur, state) {
+  for (const g of allGroups(cur)) for (const c of groupCourses(g, state)) if (c.code === code) return { course: c, group: g };
+  return null;
+}
+
+function thaiDate(iso) {
+  if (!iso) return "";
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!m) return iso;
+  return `${Number(m[3])} ${TH_MONTHS[Number(m[2]) - 1]} ${String(Number(m[1]) + 543).slice(2)}`;
+}
+
+/* ======================== Storage ======================== */
+
+let state = emptyState();
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch (e) { alert("บันทึกข้อมูลไม่สำเร็จ: " + e.message); }
+}
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+/* ======================== UI helpers ======================== */
+
+let ui = { tab: "table", status: null, grade: null, query: "" };
+const openGroups = {};
+
+function el(tag, props, ...children) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k === "class") n.className = v;
+    else if (k === "text") n.textContent = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (k === "value") n.value = v;
+    else n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of children.flat()) if (c != null && c !== false) n.append(c);
+  return n;
+}
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 2200);
+}
+function badge(status) { return el("span", { class: `badge st-${status}`, text: STATUS[status].label }); }
+function bar(parts, total) {
+  return el("div", { class: "bar" }, parts.map(([v, color]) =>
+    el("div", { style: `width:${total ? 100 * v / total : 0}%;background:${color}` })));
+}
+const lookupCredits = code => { const f = findCourse(code, CURRICULUM, state); return f && f.course; };
+
+/* ======================== Screen 1: Dashboard ======================== */
+
+function renderDash() {
+  const o = overallProgress(CURRICULUM, state);
+  const g = gpa(state, lookupCredits);
+  const css = getComputedStyle(document.documentElement);
+  const col = k => css.getPropertyValue(`--s-${k}`).trim();
+  document.getElementById("dash").replaceChildren(
+    el("div", { class: "nums" },
+      el("span", {}, "ผ่านแล้ว ", el("b", { text: o.passed }), ` / ${o.total} หน่วยกิต`),
+      el("span", {}, "GPA ", el("b", { text: g ? g.value.toFixed(2) : "-" }),
+        g ? el("small", { class: "hint", text: ` (จาก ${g.credits} หน่วยกิตที่มีเกรด)` }) : null),
+      el("span", { class: "hint", text: `กำลังเรียน ${o.studying} · รอผล ${o.pending} · สอบซ่อม ${o.retake} หน่วยกิต` })),
+    bar([[o.passed, col("passed")], [o.studying + o.retake, col("studying")], [o.pending, col("pending")]], o.total),
+    el("div", { class: "boxes" }, STATUS_ORDER.map(k =>
+      el("button", { class: `box st-${k}` + (ui.status === k ? " on" : ""), type: "button",
+        title: `แสดงเฉพาะวิชาสถานะ "${STATUS[k].label}"`,
+        onclick: () => { ui.status = ui.status === k ? null : k; ui.grade = null; ui.tab = "table"; render(); } },
+        el("span", { class: "n", text: o.counts[k] }),
+        el("span", { class: "l", style: "color:var(--text)", text: k === "none" ? "ยังไม่ลง (ต้องลงอีก)" : STATUS[k].label })))),
+    el("div", { class: "hint", text: "คลิกกล่องเพื่อกรองตารางตามสถานะ คลิกซ้ำเพื่อยกเลิก" }),
+    renderGrades());
+}
+
+function renderGrades() {
+  const dist = gradeDistribution(state, lookupCredits);
+  const keys = GRADE_ORDER.filter(k => dist[k]);
+  const label = k => k === "P" ? "ผ่าน (ยังไม่ใส่เกรด)" : k === "NP" ? "ไม่ผ่าน" : k;
+  const cls = k => (k === "F" || k === "NP") ? "fail" : k === "P" ? "nog" : "";
+  return el("div", { class: "grades" },
+    el("div", { class: "grades-h" }, el("b", { text: "เกรดที่ได้" }),
+      el("span", { class: "hint", text: keys.length ? ` · ${keys.reduce((a, k) => a + dist[k].count, 0)} วิชา (ผลล่าสุดของแต่ละวิชา)` : " · ยังไม่มีผลสอบ" })),
+    el("div", { class: "chips" }, keys.map(k =>
+      el("button", { type: "button", class: `gchip ${cls(k)}` + (ui.grade === k ? " on" : ""),
+        title: dist[k].codes.join(", "),
+        onclick: () => { ui.grade = ui.grade === k ? null : k; ui.status = null; ui.tab = "table"; render(); } },
+        el("span", { class: "g", text: label(k) }),
+        el("span", { class: "c", text: `${dist[k].count} วิชา · ${dist[k].credits} นก.` })))));
+}
+
+/* ======================== Screen 2: course table ======================== */
+
+function rowVisible(course, status) {
+  if (ui.status && status !== ui.status) return false;
+  if (ui.grade && latestGrade(state.courses[course.code]) !== ui.grade) return false;
+  if (ui.query) {
+    const q = normText(ui.query);
+    if (!(normText(course.code).includes(q) || normText(course.name).includes(q) || normText(course.nameEn).includes(q))) return false;
+  }
+  return true;
+}
+
+function lastAttempt(rec) { return rec && rec.attempts.length ? rec.attempts[rec.attempts.length - 1] : null; }
+
+function resultCell(rec, status) {
+  if (!rec) return "";
+  const last = lastAttempt(rec);
+  if (status === "retake" && last.kind === "retake" && last.result == null) {
+    const prev = [...rec.attempts].reverse().find(a => a.result != null);
+    return el("span", {}, el("span", { class: "result st-reenroll", text: prev ? resultLabel(prev.result) : "" }), " · ลงซ่อมแล้ว");
+  }
+  const shown = [...rec.attempts].reverse().find(a => a.result != null);
+  if (!shown) return el("span", { class: "hint", text: "ยังไม่มีผล" });
+  if (normalizeGrade(shown.result) === "P")
+    return el("span", {}, el("span", { class: "result st-passed", text: "ผ่าน" }), " ",
+      el("span", { class: "need-grade", text: "ใส่เกรด" }));
+  return el("span", { class: `result st-${status}`, text: resultLabel(shown.result) });
+}
+
+function addCourse(code, kind) {
+  const rec = state.courses[code];
+  const attempt = { kind: kind || "regular", semester: state.currentSemester, result: null };
+  if (rec) rec.attempts.push(attempt);
+  else state.courses[code] = { mode: "grade", attempts: [attempt] };
+  saveState(); render();
+  toast(`เพิ่ม ${code} ภาค ${state.currentSemester} แล้ว · กด "แก้ไข" เพื่อลงผลสอบ`);
+}
+
+function courseRow(course, group) {
+  const rec = state.courses[course.code];
+  const status = courseStatus(rec);
+  const last = lastAttempt(rec);
+  const sems = rec ? [...new Set(rec.attempts.map(a => a.semester))].join(" → ") : "-";
+  const exam = last && last.examDate ? `${thaiDate(last.examDate)}${last.examPeriod ? " คาบ " + last.examPeriod : ""}` : "";
+  const act = rec
+    ? el("button", { class: "small", type: "button", text: "แก้ไข", onclick: e => { e.stopPropagation(); openDialog(course.code); } })
+    : el("button", { class: "small primary", type: "button", text: "+ ลง", title: `ลงวิชานี้ในภาค ${state.currentSemester}`,
+        onclick: e => { e.stopPropagation(); addCourse(course.code); } });
+  return el("tr", { class: "row", onclick: () => rec ? openDialog(course.code) : null },
+    el("td", { class: "c-code code", "data-label": "รหัส", text: course.code }),
+    el("td", { class: "c-name", "data-label": "ชื่อวิชา" }, course.name, course.nameEn ? el("span", { class: "en", text: course.nameEn }) : null),
+    el("td", { class: "c-cr nowrap", "data-label": "นก.", text: course.credits }),
+    el("td", { class: "c-sem nowrap", "data-label": "ภาค", text: sems }),
+    el("td", { class: "c-st", "data-label": "สถานะ" }, badge(status)),
+    el("td", { class: "c-res", "data-label": "เกรด/ผล" }, resultCell(rec, status)),
+    el("td", { class: "c-exam nowrap", "data-label": "วันสอบ", text: exam || "-" }),
+    el("td", { class: "c-act", "data-label": "" }, act));
+}
+
+function picker(group, pool) {
+  const wrap = el("div", { class: "picker" });
+  const input = el("input", { type: "search", autocomplete: "off",
+    placeholder: `+ เลือกวิชา: พิมพ์รหัสหรือชื่อบางส่วน เช่น "${pool[0] ? pool[0].code.slice(3) : ""}" แล้วกดเลือก` });
+  let list = null, items = [], active = -1;
+  const close = () => { if (list) list.remove(); list = null; active = -1; };
+  const choose = c => { close(); input.value = ""; addCourse(c.code); };
+  const show = () => {
+    const taken = new Set(Object.keys(state.courses));
+    items = searchCourses(input.value, pool, taken).slice(0, 60);
+    close();
+    list = el("ul", { role: "listbox" });
+    if (!items.length) list.append(el("li", { class: "sub", text: "ไม่พบวิชา (หรือเลือกครบแล้ว)" }));
+    let lastSub = null;
+    items.forEach((c, i) => {
+      if (c.sub && c.sub !== lastSub) { list.append(el("li", { class: "sub", text: c.sub })); lastSub = c.sub; }
+      list.append(el("li", { role: "option", "data-i": i,
+          onmousedown: e => { e.preventDefault(); choose(c); } },
+        el("span", { class: "code", text: c.code }), el("span", { class: "nm", text: c.name }),
+        el("span", { class: "cr", text: `${c.credits} นก.` })));
+    });
+    wrap.append(list);
+  };
+  const highlight = () => {
+    if (!list) return;
+    list.querySelectorAll("li[data-i]").forEach(li => li.classList.toggle("act", Number(li.dataset.i) === active));
+    const a = list.querySelector("li.act"); if (a) a.scrollIntoView({ block: "nearest" });
+  };
+  input.addEventListener("focus", show);
+  input.addEventListener("input", show);
+  input.addEventListener("blur", () => setTimeout(close, 100));
+  input.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown") { if (!list) show(); active = Math.min(items.length - 1, active + 1); highlight(); e.preventDefault(); }
+    else if (e.key === "ArrowUp") { active = Math.max(0, active - 1); highlight(); e.preventDefault(); }
+    else if (e.key === "Enter") { const c = items[active >= 0 ? active : 0]; if (list && c && (active >= 0 || items.length === 1)) choose(c); e.preventDefault(); }
+    else if (e.key === "Escape") { close(); input.blur(); }
+  });
+  wrap.append(input);
+  return wrap;
+}
+
+function addForm(group) {
+  const err = el("div", { class: "err" });
+  const form = el("form", { class: "add" },
+    el("input", { name: "code", placeholder: "รหัสวิชา", required: true, autocomplete: "off" }),
+    el("input", { name: "name", placeholder: "ชื่อวิชา (ไม่บังคับ)", autocomplete: "off" }),
+    el("input", { name: "credits", type: "number", min: "1", max: "12", value: "3", required: true }),
+    el("button", { type: "submit", class: "primary", text: "+ เพิ่มวิชาเลือกเสรี" }), err);
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const input = { code: form.code.value, name: form.name.value, credits: form.credits.value };
+    const msg = validateCustomCourse(CURRICULUM, state, group, input);
+    if (msg) { err.textContent = msg; return; }
+    const code = input.code.trim().toUpperCase();
+    (state.customCourses[group.id] = state.customCourses[group.id] || [])
+      .push({ code, name: input.name.trim() || "(วิชาเลือกเสรี)", credits: Number(input.credits) });
+    addCourse(code);
+  });
+  return form;
+}
+
+function tableHead() {
+  return el("thead", {}, el("tr", {}, ["รหัส", "ชื่อวิชา", "นก.", "ภาค", "สถานะ", "เกรด/ผล", "วันสอบ", ""].map(h => el("th", { text: h }))));
+}
+
+function groupMessage(group, p) {
+  if (p.complete) return "ครบแล้ว ✓";
+  if (group.type === "required") return `ยังไม่ผ่าน ${p.missingCourses.length} วิชา` +
+    (p.needToRegister ? ` (ยังไม่ลง ${p.needToRegister})` : "");
+  return `ขาดอีก ${p.remainingCredits} หน่วยกิต` + (p.activeCredits ? ` (กำลังดำเนินการ ${Math.min(p.activeCredits, p.remainingCredits)})` : "");
+}
+
+function renderGroup(group, depth) {
+  const p = categoryProgress(group, state);
+  const courses = groupCourses(group, state);
+  const searching = !!ui.query;
+  // Required groups list every course; elective groups list chosen courses (or all matches while searching).
+  const base = group.type === "required" || searching ? courses : courses.filter(c => state.courses[c.code]);
+  const rows = [];
+  let lastSub = null;
+  for (const c of base) {
+    if (!rowVisible(c, courseStatus(state.courses[c.code]))) continue;
+    if (c.sub && c.sub !== lastSub && group.type === "required") { lastSub = c.sub; }
+    rows.push(courseRow(c, group));
+  }
+  // hide the picker once the chosen courses (passed or in progress) already cover the requirement
+  const showPicker = group.type === "elective" && p.needToRegister > 0 && !searching && group.courses.length > 0;
+  const needFilterHit = ui.status === "none" && group_none(group, p) > 0;
+  if (ui.grade && !rows.length) return null;
+  if ((ui.status || searching) && !rows.length && !needFilterHit) return null;
+
+  const css = getComputedStyle(document.documentElement);
+  const total = group.requiredCredits;
+  return el("div", { class: `card group d${depth}` },
+    el("div", { class: "g-head" },
+      el("span", { class: "g-title", text: group.name }),
+      el("span", { class: "g-msg" + (p.complete ? " done" : ""), text: groupMessage(group, p) })),
+    el("div", { class: "g-meta", text:
+      `${group.type === "required" ? "บังคับทุกวิชา" : "เลือกเรียน"} · ผ่าน ${p.passedCredits}/${total} หน่วยกิต` +
+      (p.passedRaw > total ? ` · ผ่านเกินกำหนด ${p.passedRaw - total} (ไม่นับเพิ่ม)` : "") }),
+    bar([[p.passedCredits, css.getPropertyValue("--s-passed")],
+         [Math.min(p.activeCredits, p.remainingCredits), css.getPropertyValue("--s-studying")]], total),
+    group.note ? el("div", { class: "note", text: group.note }) : null,
+    rows.length ? el("table", { class: "courses" },
+      tableHead(), el("tbody", {}, rows)) : (group.type === "elective" && !searching ? el("div", { class: "empty", text: "ยังไม่ได้เลือกวิชาในกลุ่มนี้" }) : null),
+    showPicker ? picker(group, group.courses) : null,
+    group.id === "free" && !p.complete && !searching ? addForm(group) : null);
+}
+
+/** Sum progress for every group whose path starts with `prefix`. */
+function pathProgress(sec, prefix) {
+  let passed = 0, req = 0;
+  for (const g of sec.groups) {
+    if (prefix.every((h, i) => g.path[i] === h)) {
+      const p = categoryProgress(g, state); passed += p.passedCredits; req += g.requiredCredits;
+    }
+  }
+  return { passed, req };
+}
+
+function renderTable() {
+  const box = el("div");
+  const search = el("input", { type: "search", value: ui.query, placeholder: "🔍 ค้นหาทั้งหลักสูตร: รหัสหรือชื่อวิชาบางส่วน เช่น \"อาญา\", \"LAW21\", \"1103\"" });
+  search.addEventListener("input", () => {
+    ui.query = search.value; renderTableBody(body);
+  });
+  const tools = el("div", { class: "tools" }, search,
+    ui.status ? el("span", { class: "filter-tag" }, `กรอง: ${STATUS[ui.status].label} `,
+      el("button", { class: "small", type: "button", text: "✕", onclick: () => { ui.status = null; render(); } })) : null,
+    ui.grade ? el("span", { class: "filter-tag" }, `กรอง: เกรด ${ui.grade === "P" ? "ผ่าน (ยังไม่ใส่เกรด)" : ui.grade === "NP" ? "ไม่ผ่าน" : ui.grade} `,
+      el("button", { class: "small", type: "button", text: "✕", onclick: () => { ui.grade = null; render(); } })) : null);
+  const body = el("div");
+  box.append(tools, body);
+  renderTableBody(body);
+  return box;
+}
+
+function renderTableBody(body) {
+  const nodes = [];
+  for (const sec of CURRICULUM.sections) {
+    const secNodes = [];
+    let prevPath = [];
+    for (const g of sec.groups) {
+      const node = renderGroup(g, g.path.length);
+      if (!node) continue;
+      g.path.forEach((h, i) => {
+        if (prevPath[i] !== h) {
+          const pp = pathProgress(sec, g.path.slice(0, i + 1));
+          secNodes.push(el("div", { class: `lvl l${i + 1}` }, el("span", { text: h }),
+            el("span", { class: "p", text: `ผ่าน ${pp.passed}/${pp.req}` })));
+          prevPath = g.path.slice(0, i + 1);
+        }
+      });
+      prevPath = g.path.slice();
+      secNodes.push(node);
+    }
+    if (!secNodes.length) continue;
+    const sp = pathProgress(sec, []);
+    nodes.push(el("div", { class: "sec-head" },
+      el("h2", {}, sec.name, " ", el("small", { text: sec.heading !== sec.name ? sec.heading : `${sec.credits} หน่วยกิต` })),
+      el("span", { class: "g-meta", text: `ผ่าน ${sp.passed}/${sec.credits} หน่วยกิต` })), ...secNodes);
+  }
+  if (!nodes.length) nodes.push(el("div", { class: "card empty", text: "ไม่พบวิชาที่ตรงกับการค้นหาหรือตัวกรอง" }));
+  body.replaceChildren(...nodes);
+}
+
+/* ======================== Screen 3: detail dialog ======================== */
+
+function openDialog(code) {
+  const found = findCourse(code, CURRICULUM, state);
+  if (!found) return;
+  const { course, group } = found;
+  const work = clone(state.courses[code] || { mode: "grade", attempts: [] });
+  const dlg = document.getElementById("dlg");
+  const sems = semesterOptions();
+  if (!sems.includes(state.currentSemester)) sems.push(state.currentSemester);
+
+  const draw = () => {
+    const status = courseStatus(work);
+    const opts = ["", "A", "B+", "B", "C+", "C", "D+", "D", "F", "ผ่าน", "ไม่ผ่าน", "I"];
+    const err = el("div", { class: "err" });
+    const attemptsBox = work.attempts.map((a, i) => {
+      const semSel = el("select", { onchange: e => { a.semester = e.target.value; } },
+        [...new Set([a.semester, ...sems])].map(s => el("option", { value: s, text: s })));
+      semSel.value = a.semester;
+      const kindSel = el("select", { onchange: e => { a.kind = e.target.value; draw(); } },
+        Object.entries(KIND_LABEL).map(([v, t]) => el("option", { value: v, text: t })));
+      kindSel.value = a.kind;
+      const current = a.result == null ? "" : (normalizeGrade(a.result) === "P" ? "ผ่าน" : normalizeGrade(a.result) === "NP" ? "ไม่ผ่าน" : a.result);
+      const resSel = el("select", { onchange: e => { a.result = e.target.value === "" ? null : cleanResult(e.target.value); draw(); } },
+        [...new Set([...opts, current])].map(v => el("option", { value: v, text: v === "" ? "- ยังไม่มีผล -" : v === "I" ? "I (ยังไม่ทราบผล)" : v })));
+      resSel.value = current;
+      const resTxt = el("input", { placeholder: "หรือพิมพ์ เช่น F#, D#", value: "", maxlength: "6",
+        onchange: e => {
+          const v = cleanResult(e.target.value);
+          if (v === undefined) { err.textContent = `ผล "${e.target.value}" ไม่ถูกต้อง ใช้ A–F (ต่อท้าย # ได้), ผ่าน, ไม่ผ่าน หรือ I`; return; }
+          a.result = v; draw();
+        } });
+      const date = el("input", { type: "date", value: a.examDate || "", onchange: e => { a.examDate = e.target.value || undefined; } });
+      const per = el("select", { onchange: e => { a.examPeriod = e.target.value || undefined; } },
+        PERIODS.map(v => el("option", { value: v, text: v || "-" })));
+      per.value = a.examPeriod || "";
+      return el("div", { class: "attempt" },
+        el("div", { class: "a-h" }, el("span", { text: `ครั้งที่ ${i + 1}` }),
+          work.attempts.length > 1 ? el("button", { class: "small danger", type: "button", text: "ลบครั้งนี้",
+            onclick: () => { work.attempts.splice(i, 1); draw(); } }) : null),
+        el("label", {}, "ประเภท", kindSel),
+        el("label", {}, "ภาคการศึกษา", semSel),
+        el("label", {}, "เกรดที่ได้", resSel),
+        el("label", {}, "พิมพ์ผลเอง", resTxt),
+        el("label", {}, "วันสอบไล่", date),
+        el("label", {}, "คาบสอบ", per));
+    });
+    const modeRadio = (v, t) => el("label", {}, el("input", { type: "radio", name: "mode", value: v, checked: work.mode === v,
+      onchange: () => { work.mode = v; draw(); } }), " ", t);
+    const canRetake = status === "retake" && lastAttempt(work).kind !== "retake";
+    const canReenroll = status === "reenroll";
+
+    dlg.replaceChildren(
+      el("div", { class: "dlg-h" },
+        el("h3", {}, `${course.code} ${course.name}`, el("small", { style: "display:block;font-weight:normal;opacity:.85",
+          text: `${course.credits} หน่วยกิต · ${group.name}` })),
+        el("button", { type: "button", "aria-label": "ปิด", text: "✕", onclick: () => dlg.close() })),
+      el("div", { class: "dlg-b" },
+        el("div", {}, "สถานะ: ", badge(status)),
+        work.attempts.some(a => normalizeGrade(a.result) === "P")
+          ? el("div", { class: "need-grade", style: "display:block;margin-top:6px",
+              text: "บันทึกไว้แค่ว่า \"ผ่าน\" เลือกเกรดที่ได้จริง (A–D) ในช่อง \"เกรดที่ได้\" เพื่อให้คิด GPA ได้" }) : null,
+        el("div", { style: "margin-top:8px;font-weight:600", text: "ประวัติการเรียน" }),
+        attemptsBox.length ? attemptsBox : el("div", { class: "empty", text: "ยังไม่มีการลงทะเบียน" }),
+        canRetake ? el("button", { type: "button", text: `+ ลงสอบซ่อม (ภาค ${state.currentSemester})`,
+          onclick: () => { work.attempts.push({ kind: "retake", semester: state.currentSemester, result: null }); draw(); } }) : null,
+        canReenroll ? el("button", { type: "button", text: `+ ลงทะเบียนเรียนใหม่ (ภาค ${state.currentSemester})`,
+          onclick: () => { work.attempts.push({ kind: "regular", semester: state.currentSemester, result: null }); draw(); } }) : null,
+        status === "none" ? el("button", { type: "button", text: `+ ลงเรียน (ภาค ${state.currentSemester})`,
+          onclick: () => { work.attempts.push({ kind: "regular", semester: state.currentSemester, result: null }); draw(); } }) : null,
+        el("div", { class: "info", text: "ข้อมูลวันบรรยายและวันสอบจาก มร.30 จะเพิ่มในขั้นถัดไป" }),
+        err),
+      el("div", { class: "dlg-f" },
+        el("button", { class: "danger", type: "button", text: "ลบวิชานี้", onclick: () => {
+          if (!confirm(`ลบ ${course.code} และประวัติทั้งหมดของวิชานี้?`)) return;
+          delete state.courses[code];
+          if (state.customCourses[group.id]) {
+            state.customCourses[group.id] = state.customCourses[group.id].filter(c => c.code !== code);
+            if (!state.customCourses[group.id].length) delete state.customCourses[group.id];
+          }
+          saveState(); dlg.close(); render();
+        } }),
+        el("span", { class: "spacer" }),
+        el("button", { type: "button", text: "ยกเลิก", onclick: () => dlg.close() }),
+        el("button", { class: "primary", type: "button", text: "บันทึก", onclick: () => {
+          if (!work.attempts.length) { delete state.courses[code]; }
+          else {
+            if (!validRecord(work)) { err.textContent = "ข้อมูลไม่ถูกต้อง"; return; }
+            // grade mode unless only ผ่าน/ไม่ผ่าน were recorded
+            const ns = work.attempts.map(a => normalizeGrade(a.result)).filter(Boolean);
+            work.mode = ns.some(n => n in GRADE_POINTS) || !ns.some(n => n === "P" || n === "NP") ? "grade" : "pf";
+            state.courses[code] = work;
+          }
+          saveState(); dlg.close(); render();
+          toast(`บันทึก ${code}: ${STATUS[courseStatus(state.courses[code])].label}`);
+        } })));
+  };
+  draw();
+  if (!dlg.open) dlg.showModal();
+}
+
+/* ======================== Screen 4 + calendar (next step) ======================== */
+
+function renderRetake() {
+  const list = (st) => Object.keys(state.courses).filter(c => courseStatus(state.courses[c]) === st)
+    .map(code => { const f = findCourse(code, CURRICULUM, state); return f ? courseRow(f.course, f.group) : null; }).filter(Boolean);
+  const block = (st, title) => {
+    const rows = list(st);
+    return el("div", { class: "card" }, el("div", { class: "g-head" }, el("span", { class: "g-title" }, badge(st), " ", title),
+      el("span", { class: "g-meta", text: `${rows.length} วิชา` })),
+      rows.length ? el("table", { class: "courses" }, tableHead(), el("tbody", {}, rows)) : el("div", { class: "empty", text: "ไม่มี" }));
+  };
+  return el("div", {}, block("retake", "สอบซ่อม"), block("reenroll", "ต้องลงทะเบียนเรียนใหม่"),
+    el("div", { class: "hint", text: "ช่วงลงทะเบียนสอบซ่อม การนับถอยหลัง และปุ่มลงใหม่แบบเลือกภาค จะเพิ่มในขั้นถัดไป" }));
+}
+function renderCalendar() {
+  return el("div", { class: "card empty", text: "ปฏิทินวันสำคัญจะเพิ่มในขั้นถัดไป" });
+}
+
+/* ======================== Render root ======================== */
+
+function render() {
+  renderDash();
+  const nRetake = Object.values(state.courses).filter(r => ["retake", "reenroll"].includes(courseStatus(r))).length;
+  document.querySelectorAll("#tabs [data-tab]").forEach(b => {
+    b.classList.toggle("on", b.dataset.tab === ui.tab);
+    if (b.dataset.tab === "retake") b.textContent = `สอบซ่อม (${nRetake})`;
+  });
+  const view = document.getElementById("view");
+  view.replaceChildren(ui.tab === "table" ? renderTable() : ui.tab === "retake" ? renderRetake() : renderCalendar());
+}
+
+/* ======================== Backup ======================== */
+
+function exportState() {
+  const blob = new Blob([JSON.stringify(state, null, 1)], { type: "application/json" });
+  const a = el("a", { href: URL.createObjectURL(blob), download: `ru-law-plan-${new Date().toISOString().slice(0, 10)}.json` });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function importFile(file) {
+  const r = new FileReader();
+  r.onload = () => {
+    let x = null; try { x = JSON.parse(r.result); } catch (e) {}
+    if (isValidV1(x) && !isValidState(x)) x = migrateV1(x);
+    if (!isValidState(x)) { alert("ไฟล์ไม่ถูกต้อง ไม่ใช่ไฟล์สำรองของแอปนี้"); return; }
+    if (!confirm("แทนที่ข้อมูลปัจจุบันด้วยข้อมูลจากไฟล์นี้?")) return;
+    state = x; saveState(); render();
+  };
+  r.readAsText(file);
+}
+
+/* ======================== Self-test (index.html?test) ======================== */
+
+function runSelfTests() {
+  const results = [];
+  const t = (name, fn) => { try { fn(); results.push([true, name]); } catch (e) { results.push([false, `${name}: ${e.message}`]); } };
+  const eq = (a, b, m) => { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(`${m || ""} expected ${JSON.stringify(b)} got ${JSON.stringify(a)}`); };
+  const R = (...atts) => ({ mode: "grade", attempts: atts.map(([kind, result]) => ({ kind, semester: "x", result })) });
+
+  t("normalizeGrade / isPass", () => {
+    eq(normalizeGrade("D#"), "D"); eq(normalizeGrade("f#"), "F"); eq(normalizeGrade("ผ่าน"), "P"); eq(normalizeGrade("ไม่ผ่าน"), "NP");
+    eq([isPass("D#"), isPass("F#"), isPass("I"), isPass("P"), isPass("NP"), isPass("B+")], [true, false, false, true, false, true]);
+    eq([isFail("F#"), isFail("NP"), isFail("I")], [true, true, false]);
+    eq([cleanResult("d#"), cleanResult("ผ่าน"), cleanResult("X"), cleanResult("")], ["D#", "P", undefined, null]);
+  });
+  t("courseStatus ทุกเส้นทาง", () => {
+    eq(courseStatus(undefined), "none");
+    eq(courseStatus(R(["regular", null])), "studying");
+    eq(courseStatus(R(["regular", "I"])), "pending");
+    eq(courseStatus(R(["regular", "B"])), "passed");
+    eq(courseStatus(R(["regular", "F#"])), "retake");
+    eq(courseStatus(R(["regular", "F"], ["retake", null])), "retake");
+    eq(courseStatus(R(["regular", "F"], ["retake", "D"])), "passed");
+    eq(courseStatus(R(["regular", "F"], ["retake", "F"])), "reenroll");
+    eq(courseStatus(R(["regular", "F"], ["retake", "F"], ["regular", null])), "studying");
+    eq(courseStatus(R(["regular", "F"], ["retake", "F"], ["regular", "C"])), "passed");
+    eq(courseStatus(R(["regular", "NP"])), "retake");
+  });
+  const seed = clone(SEED_DATA);
+  const look = code => { const f = findCourse(code, CURRICULUM, seed); return f && f.course; };
+  t("GPA คำนวณด้วยมือ", () => {
+    // seed: RAM1204 D# (1 x 3) + RAM1111 F# (0 x 3) = 3 / 6 = 0.5 ; RAM1103 "P" not counted
+    eq(gpa(seed, look).value, 0.5); eq(gpa(seed, look).credits, 6);
+    const s2 = { courses: { LAW2106: R(["regular", "B+"]), LAW2107: R(["regular", "A"]) } };
+    eq(gpa(s2, look).value, (3.5 * 3 + 4 * 2) / 5);
+    eq(gpa({ courses: {} }, look), null);
+  });
+  t("ตัวเลข dashboard จากข้อมูลเริ่มต้น", () => {
+    const o = overallProgress(CURRICULUM, seed);
+    eq(o.passed, 6, "passed"); eq(o.studying, 24, "studying"); eq(o.pending, 2, "pending"); eq(o.retake, 3, "retake");
+    eq(o.counts.passed, 2); eq(o.counts.studying, 8); eq(o.counts.pending, 1); eq(o.counts.retake, 1); eq(o.counts.reenroll, 0);
+    eq(o.counts.none, 38 + 4 + 2, "none = 38 core + 4 law elective + 2 free");
+  });
+  t("ค้นหาบางส่วน", () => {
+    const pool = allGroups(CURRICULUM).find(g => g.id === "ge-thai").courses;
+    eq(searchCourses("1103", pool).map(c => c.code), ["RAM1103"]);
+    eq(searchCourses("ram1103", pool).map(c => c.code), ["RAM1103"]);
+    eq(searchCourses("ภาษาไทย", pool).length, 3);
+    eq(searchCourses("", pool, new Set(["RAM1103"])).map(c => c.code), ["RAM1101", "RAM1102"]);
+    const crim = allGroups(CURRICULUM).find(g => g.id === "core-3").courses;
+    eq(searchCourses("อาญา 2", crim).map(c => c.code), ["LAW2107"]);
+  });
+  t("ย้ายข้อมูลจาก v1", () => {
+    const m = migrateV1({ statuses: { LAW1101: "passed", LAW1102: "registered" }, customCourses: {} });
+    eq(courseStatus(m.courses.LAW1101), "passed"); eq(courseStatus(m.courses.LAW1102), "studying");
+    eq(isValidState(m), true);
+    eq(initialState(null, JSON.stringify({ statuses: { LAW1101: "passed" }, customCourses: {} }), SEED_DATA).from, "v1");
+  });
+  t("ข้อมูลเสียหาย → ใช้ข้อมูลเริ่มต้น", () => {
+    eq(initialState("{oops", null, SEED_DATA).from, "seed");
+    eq(initialState(JSON.stringify({ currentSemester: "1/2569", courses: { A: { mode: "x", attempts: [] } }, customCourses: {} }), null, SEED_DATA).from, "seed");
+    eq(initialState(JSON.stringify(SEED_DATA), null, emptyState()).from, "v2");
+    eq(isValidState(SEED_DATA), true);
+  });
+  t("วิชาเลือกเสรีที่เพิ่มเองถูกนับหน่วยกิต", () => {
+    const s = emptyState();
+    s.customCourses.free = [{ code: "ENG1001", name: "x", credits: 3 }];
+    s.courses.ENG1001 = R(["regular", "B"]);
+    const p = categoryProgress(allGroups(CURRICULUM).find(g => g.id === "free"), s);
+    eq([p.passedCredits, p.remainingCredits], [3, 3]);
+    eq(validateCustomCourse(CURRICULUM, s, allGroups(CURRICULUM).find(g => g.id === "free"), { code: "LAW1104", credits: 3 }) !== null, true);
+  });
+  t("สรุปเกรดที่ได้", () => {
+    const d = gradeDistribution(seed, look);
+    eq(Object.keys(d).sort(), ["D", "F", "P"]);
+    eq([d.D.count, d.D.credits, d.F.codes, d.P.codes], [1, 3, ["RAM1111"], ["RAM1103"]]);
+    const s2 = { courses: { LAW2106: R(["regular", "F"], ["retake", "C+"]), LAW2107: R(["regular", "I"]) } };
+    eq(Object.keys(gradeDistribution(s2, look)), ["C+"], "ใช้ผลล่าสุด, ไม่นับ I");
+  });
+  t("วันที่ไทย", () => { eq(thaiDate("2027-03-21"), "21 มี.ค. 70"); eq(thaiDate("2026-12-14"), "14 ธ.ค. 69"); });
+  t("หลักสูตร: รหัสไม่ซ้ำ, 140 หน่วยกิต, ลำดับหัวข้อ", () => {
+    const codes = allGroups(CURRICULUM).flatMap(g => g.courses.map(c => c.code));
+    eq(new Set(codes).size, codes.length);
+    eq(allGroups(CURRICULUM).reduce((a, g) => a + g.requiredCredits, 0), 140);
+    eq(allGroups(CURRICULUM).every(g => Array.isArray(g.path)), true);
+  });
+
+  const box = document.getElementById("tests");
+  box.hidden = false;
+  const passed = results.filter(r => r[0]).length;
+  box.replaceChildren(el("b", { text: `Self-test: ผ่าน ${passed}/${results.length}` }),
+    ...results.map(([ok, name]) => el("div", { class: ok ? "ok" : "bad", text: `${ok ? "✓" : "✗"} ${name}` })));
+  console.log(`Self-test: ${passed}/${results.length} passed`);
+}
+
+/* ======================== Init ======================== */
+
+document.getElementById("title").replaceChildren(CURRICULUM.name,
+  el("small", { text: `${CURRICULUM.faculty} · ${CURRICULUM.totalCredits} หน่วยกิต` }));
+const init = initialState(lsGet(STORAGE_KEY), lsGet(STORAGE_KEY_V1), SEED_DATA);
+state = init.state;
+if (init.from !== "v2") saveState();
+
+const semSel = document.getElementById("cur-sem");
+const semList = semesterOptions().filter(s => s !== "ภาคก่อน");
+if (!semList.includes(state.currentSemester)) semList.push(state.currentSemester);
+semList.forEach(s => semSel.append(el("option", { value: s, text: s })));
+semSel.value = state.currentSemester;
+semSel.addEventListener("change", () => { state.currentSemester = semSel.value; saveState(); render(); });
+
+document.querySelectorAll("#tabs [data-tab]").forEach(b => b.addEventListener("click", () => { ui.tab = b.dataset.tab; render(); }));
+document.getElementById("btn-export").addEventListener("click", exportState);
+document.getElementById("btn-import").addEventListener("click", () => document.getElementById("file-import").click());
+document.getElementById("file-import").addEventListener("change", e => { if (e.target.files[0]) importFile(e.target.files[0]); e.target.value = ""; });
+document.getElementById("btn-reset").addEventListener("click", () => {
+  const choice = prompt("รีเซ็ตข้อมูล: พิมพ์ 1 = กลับเป็นข้อมูลเริ่มต้น (ของฉัน), 2 = ล้างทั้งหมด\n(แนะนำให้ Export สำรองไว้ก่อน)");
+  if (choice === "1") state = clone(SEED_DATA);
+  else if (choice === "2") state = emptyState();
+  else return;
+  saveState(); render();
+});
+
+/* ======================== Install as app (PWA) ======================== */
+(function setupPwa() {
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  // Service workers only work on http(s), not when the file is opened by double-click.
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+  if (standalone) return;
+  const btn = document.getElementById("btn-install");
+  let deferred = null;
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; btn.hidden = false; });
+  btn.addEventListener("click", async () => {
+    if (!deferred) return;
+    deferred.prompt();
+    await deferred.userChoice.catch(() => null);
+    deferred = null; btn.hidden = true;
+  });
+  window.addEventListener("appinstalled", () => { btn.hidden = true; toast("ติดตั้งแอปแล้ว"); });
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (ios && location.protocol.startsWith("http") && !lsGet("ru-law-ios-tip-closed")) {
+    document.getElementById("ios-tip").hidden = false;
+    document.getElementById("ios-tip-close").addEventListener("click", () => {
+      document.getElementById("ios-tip").hidden = true;
+      try { localStorage.setItem("ru-law-ios-tip-closed", "1"); } catch (e) {}
+    });
+  }
+})();
+
+render();
+if (init.from === "v1") toast("ย้ายข้อมูลจากเวอร์ชันแรกเรียบร้อย");
+if (new URLSearchParams(location.search).has("test")) runSelfTests();
+</script>
+</body>
+</html>
