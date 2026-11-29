@@ -52,6 +52,7 @@ OVERRIDES = {
     "LAW2109": {"name": "กฎหมายแพ่งและพาณิชย์ว่าด้วยยืม ฝากทรัพย์ เก็บของในคลังสินค้า ประนีประนอมยอมความ การพนันขันต่อ",
                 "nameEn": "Civil and Commercial Code : Loan, Deposit, Warehousing, Compromise, Gambling and Betting"},
     "RAM1123": {"name": "ภาษาฮินดีและวัฒนธรรมอินเดีย"},
+    "RAM1301": {"name": "คุณธรรมคู่ความรู้ (เดิม RAM1000)"},
     "LAW3171": {"name": "ศาลจำลอง 2"},
     "LAW4107": {"nameEn": "Philosophy of Law"},
     "LAW4102": {"name": "การว่าความและการจัดทำเอกสารทางกฎหมาย",

@@ -64,6 +64,8 @@
   .tabs { display: flex; gap: 4px; margin: 4px 0 12px; border-bottom: 2px solid var(--line); flex-wrap: wrap; }
   .tabs button { border: none; border-radius: 8px 8px 0 0; padding: 7px 14px; background: none; margin-bottom: -2px; border-bottom: 3px solid transparent; }
   .tabs button.on { border-bottom-color: var(--brand); color: var(--brand); font-weight: 700; }
+  .tabs button.small { border: 1px solid var(--line); border-radius: 8px; padding: 3px 10px; margin: 0 0 4px; align-self: center; }
+  .tabs button.small.primary { background: var(--brand); color: #fff; border-color: var(--brand); }
   .tabs .spacer { flex: 1; }
 
   /* Screen 2: course table */
@@ -134,6 +136,26 @@
   .attempt .a-h { grid-column: 1 / -1; display: flex; justify-content: space-between; font-weight: 600; font-size: .9rem; }
   .info { background: #f9fafb; border-radius: 8px; padding: 8px 10px; font-size: .88rem; margin-top: 10px; }
   .modes label { margin-right: 14px; }
+  .banner { border-left: 5px solid var(--s-retake); background: #fff7ed; }
+  .banner.now { border-left-color: var(--danger); background: #fef2f2; }
+  .banner.past { border-left-color: var(--s-none); background: #f9fafb; }
+  table.courses.side { table-layout: auto; }
+  table.courses.side td.c-act { text-align: right; white-space: nowrap; }
+  table.courses.side select { padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; }
+  ul.cal-list { list-style: none; margin: 10px 0; padding: 0; }
+  li.cal { display: grid; grid-template-columns: 170px 1fr 140px; gap: 4px 12px; padding: 8px 6px; border-top: 1px solid var(--line); align-items: baseline; }
+  li.cal .cal-d { font-weight: 600; white-space: nowrap; }
+  li.cal .cal-s { text-align: right; font-size: .85rem; color: var(--muted); }
+  li.cal.past { display: none; } ul.show-past li.cal.past { display: grid; opacity: .5; }
+  li.cal.now { background: #fef2f2; } li.cal.now .cal-s { color: var(--danger); font-weight: 700; }
+  li.cal.soon { background: #fffbeb; } li.cal.soon .cal-s { color: var(--warn); font-weight: 700; }
+  li.cal.own .cal-d { color: var(--s-studying); }
+  li.cal.now.lecture { background: #f0fdf4; } li.cal.now.lecture .cal-s { color: var(--s-passed); font-weight: 600; }
+  .tag { display: inline-block; font-size: .72rem; background: #dbeafe; color: var(--s-studying); border-radius: 999px; padding: 0 7px; margin-right: 6px; }
+  @media (max-width: 720px) {
+    li.cal { grid-template-columns: 1fr auto; } li.cal .cal-t { grid-column: 1 / -1; grid-row: 2; }
+    table.courses.side td.c-act { white-space: normal; text-align: left; flex-basis: 100%; }
+  }
   textarea.paste { width: 100%; font: inherit; font-size: .88rem; padding: 8px; border: 1px solid var(--line); border-radius: 8px; margin: 8px 0; }
   table.preview { table-layout: auto; }
 
@@ -496,7 +518,7 @@ const CURRICULUM = {
      "courses": [
       {
        "code": "RAM1301",
-       "name": "(RAM1000) คุณธรรมคู่ความรู้",
+       "name": "คุณธรรมคู่ความรู้ (เดิม RAM1000)",
        "nameEn": "Morality and Knowledge",
        "credits": 3
       }
@@ -1679,6 +1701,29 @@ const SEED_DATA = {
 };
 /* ==== SEED END ==== */
 
+/* ------------------------------------------------------------------
+   ปฏิทินการศึกษา (แก้ไขได้) วันที่เป็น ค.ศ. YYYY-MM-DD
+   kind: "retake-reg" = ช่วงลงทะเบียนสอบซ่อม (แสดงในแท็บสอบซ่อม)
+   ------------------------------------------------------------------ */
+/* ==== CALENDAR START ==== */
+const CALENDAR = {
+  semester: "ภาค 2/2569 (ส่วนกลาง)",
+  source: "https://www.ru.ac.th/th/",
+  fetched: "2026-11-30",
+  events: [
+    { start: "2026-11-16", end: "2027-03-05", title: "บรรยายในชั้นเรียน ภาค 2/2569", kind: "lecture" },
+    { start: "2026-11-17", end: "2026-11-30", title: "ลงทะเบียนเรียนนักศึกษาเก่า ภาค 2/2569 ทาง Internet และ Application", kind: "reg" },
+    { start: "2026-12-14", end: "2026-12-18", title: "ลงทะเบียนสอบซ่อมของภาค 1/2569 ทาง Internet และ Application", kind: "retake-reg" },
+    { start: "2026-12-21", end: "2026-12-25", title: "ลงทะเบียนสอบ e-Testing", kind: "etest",
+      note: "รายละเอียดการสอบดูตามประกาศของสถาบันบริการวิชาการทางอิเล็กทรอนิกส์" },
+    { start: "2026-12-23", openEnd: true, title: "ลงทะเบียนสอบซ่อมของภาค 1/2569 ล่าช้า (มีค่าปรับ)", kind: "retake-reg",
+      note: "เว็บไซต์ยังไม่ระบุวันสิ้นสุด" },
+    { start: "2027-01-05", end: "2027-01-06", title: "ลงทะเบียนเรียนนักศึกษาเก่า ภาค 2/2569 ล่าช้า (มีค่าปรับ)", kind: "reg" },
+    { start: "2027-01-05", end: "2027-01-07", title: "ยื่นขอสอบซ้ำซ้อนสอบซ่อม ภาค 1/2569 ทาง Online", kind: "retake" },
+  ],
+};
+/* ==== CALENDAR END ==== */
+
 const STORAGE_KEY = "ru-law-plan-v2";
 const STORAGE_KEY_V1 = "ru-law-plan-v1";
 const STATUS = {
@@ -2473,22 +2518,154 @@ function openDialog(code) {
   if (!dlg.open) dlg.showModal();
 }
 
-/* ======================== Screen 4 + calendar (next step) ======================== */
+/* ======================== Screen 4: สอบซ่อม ======================== */
+
+function retakeWindow(today) {
+  const regs = CALENDAR.events.filter(e => e.kind === "retake-reg").sort((a, b) => a.start.localeCompare(b.start));
+  return regs.find(e => e.openEnd || (e.end || e.start) >= today) || null;
+}
+
+function courseInfoCells(code) {
+  const f = findCourse(code, CURRICULUM, state);
+  return [el("td", { class: "c-code code", text: code }),
+          el("td", { class: "c-name" }, f.course.name, el("span", { class: "en", text: `${f.course.credits} หน่วยกิต · ${f.group.name}` }))];
+}
 
 function renderRetake() {
-  const list = (st) => Object.keys(state.courses).filter(c => courseStatus(state.courses[c]) === st)
-    .map(code => { const f = findCourse(code, CURRICULUM, state); return f ? courseRow(f.course, f.group) : null; }).filter(Boolean);
-  const block = (st, title) => {
-    const rows = list(st);
-    return el("div", { class: "card" }, el("div", { class: "g-head" }, el("span", { class: "g-title" }, badge(st), " ", title),
-      el("span", { class: "g-meta", text: `${rows.length} วิชา` })),
-      rows.length ? el("table", { class: "courses" }, tableHead(), el("tbody", {}, rows)) : el("div", { class: "empty", text: "ไม่มี" }));
-  };
-  return el("div", {}, block("retake", "สอบซ่อม"), block("reenroll", "ต้องลงทะเบียนเรียนใหม่"),
-    el("div", { class: "hint", text: "ช่วงลงทะเบียนสอบซ่อม การนับถอยหลัง และปุ่มลงใหม่แบบเลือกภาค จะเพิ่มในขั้นถัดไป" }));
+  const today = todayISO();
+  const codes = st => Object.keys(state.courses).filter(c => findCourse(c, CURRICULUM, state) && courseStatus(state.courses[c]) === st);
+  const nodes = [];
+
+  // registration window banner
+  const w = retakeWindow(today);
+  if (w) {
+    const cs = calendarState(w, today);
+    nodes.push(el("div", { class: `card banner ${cs.state}` },
+      el("b", { text: w.title }), el("br"),
+      `${dateRange(w)} · `, el("b", { text: cs.label }),
+      w.note ? el("div", { class: "hint", text: w.note }) : null));
+  }
+
+  // retake list
+  const retake = codes("retake");
+  const rRows = retake.map(code => {
+    const rec = state.courses[code];
+    const last = lastAttempt(rec);
+    const failed = [...rec.attempts].reverse().find(a => isFail(a.result));
+    let action;
+    if (last.kind === "retake" && last.result == null) {
+      const sel = el("select", { "aria-label": `ผลสอบซ่อม ${code}`, onchange: e => {
+          if (!e.target.value) return;
+          last.result = cleanResult(e.target.value); rec.mode = recordMode(rec); saveState(); render();
+          toast(`${code}: ${STATUS[courseStatus(rec)].label}`);
+        } },
+        ["", "A", "B+", "B", "C+", "C", "D+", "D", "F", "ผ่าน", "ไม่ผ่าน"].map(v => el("option", { value: v, text: v || "ลงผลสอบซ่อม…" })));
+      action = el("div", {}, el("div", { class: "hint", text: `ลงสอบซ่อมแล้ว ภาค ${last.semester}` +
+        (last.examDate ? ` · สอบ ${thaiDate(last.examDate)}${last.examPeriod ? " คาบ " + last.examPeriod : ""}` : "") }), sel);
+    } else {
+      action = el("button", { class: "small primary", type: "button", text: `ลงสอบซ่อมแล้ว (ภาค ${state.currentSemester})`,
+        title: "กดเมื่อลงทะเบียนสอบซ่อมในระบบของมหาวิทยาลัยแล้ว",
+        onclick: () => { rec.attempts.push({ kind: "retake", semester: state.currentSemester, result: null }); saveState(); render(); } });
+    }
+    return el("tr", { class: "row" }, ...courseInfoCells(code),
+      el("td", { class: "c-res" }, el("span", { class: "result st-reenroll", text: failed ? resultLabel(failed.result) : "" }),
+        el("span", { class: "hint", style: "display:block", text: failed ? `ภาค ${failed.semester}` : "" })),
+      el("td", { class: "c-act" }, action, " ",
+        el("button", { class: "small", type: "button", text: "แก้ไข", onclick: () => openDialog(code) })));
+  });
+  nodes.push(el("div", { class: "card" },
+    el("div", { class: "g-head" }, el("span", { class: "g-title" }, badge("retake"), " ต้องสอบซ่อม"),
+      el("span", { class: "g-meta", text: `${retake.length} วิชา · ${retake.reduce((a, c) => a + lookupCredits(c).credits, 0)} หน่วยกิต` })),
+    el("div", { class: "note", text: "วิชาที่ได้ F หรือไม่ผ่านในการเรียนปกติ · ลงผลสอบซ่อมที่ช่องด้านขวา: ผ่าน → นับหน่วยกิต, ไม่ผ่าน → ต้องลงทะเบียนเรียนใหม่" }),
+    rRows.length ? el("table", { class: "courses side" }, el("tbody", {}, rRows)) : el("div", { class: "empty", text: "ไม่มีวิชาที่ต้องสอบซ่อม ✓" })));
+
+  // re-enroll list
+  const re = codes("reenroll");
+  const sems = semesterOptions().filter(s => s !== "ภาคก่อน");
+  const eRows = re.map(code => {
+    const rec = state.courses[code];
+    const semSel = el("select", { "aria-label": "ภาคที่จะลงใหม่" }, sems.map(s => el("option", { value: s, text: s })));
+    semSel.value = sems.includes(state.currentSemester) ? state.currentSemester : sems[0];
+    const fails = rec.attempts.filter(a => isFail(a.result)).map(a => `${KIND_LABEL[a.kind]} ${a.semester}: ${resultLabel(a.result)}`).join(" · ");
+    return el("tr", { class: "row" }, ...courseInfoCells(code),
+      el("td", { class: "c-res" }, el("span", { class: "hint", text: fails })),
+      el("td", { class: "c-act" }, semSel, " ",
+        el("button", { class: "small primary", type: "button", text: "ลงใหม่", onclick: () => {
+          rec.attempts.push({ kind: "regular", semester: semSel.value, result: null }); saveState(); render();
+          toast(`ลง ${code} ใหม่ภาค ${semSel.value} แล้ว`);
+        } })));
+  });
+  nodes.push(el("div", { class: "card" },
+    el("div", { class: "g-head" }, el("span", { class: "g-title" }, badge("reenroll"), " ต้องลงทะเบียนเรียนใหม่"),
+      el("span", { class: "g-meta", text: `${re.length} วิชา` })),
+    el("div", { class: "note", text: "สอบซ่อมแล้วยังไม่ผ่าน ต้องลงทะเบียนเรียนวิชานี้ใหม่ เลือกภาคแล้วกด \"ลงใหม่\"" }),
+    eRows.length ? el("table", { class: "courses side" }, el("tbody", {}, eRows)) : el("div", { class: "empty", text: "ไม่มี ✓" })));
+  return el("div", {}, nodes);
 }
+
+/* ======================== Calendar tab ======================== */
+
+function todayISO() {
+  const q = new URLSearchParams(location.search).get("today");  // for testing: ?today=2026-12-15
+  if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return q;
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+function daysUntil(iso, today) {
+  const p = s => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d); };
+  return Math.round((p(iso) - p(today)) / 86400000);
+}
+/** past | now | soon (≤14 days) | later, with a Thai label */
+function calendarState(ev, today) {
+  const start = daysUntil(ev.start, today);
+  const end = ev.end ? daysUntil(ev.end, today) : start;
+  if (ev.openEnd && start <= 0) return { state: "now", label: "เริ่มแล้ว (ยังไม่ระบุวันสิ้นสุด)" };
+  if (end < 0) return { state: "past", label: "ผ่านไปแล้ว" };
+  if (start <= 0) return { state: "now", label: end === 0 ? "วันนี้วันสุดท้าย" : ev.end ? `อยู่ในช่วงนี้ · เหลืออีก ${end} วัน` : "วันนี้" };
+  return { state: start <= 14 ? "soon" : "later", label: start === 1 ? "พรุ่งนี้" : `อีก ${start} วัน` };
+}
+function dateRange(ev) {
+  if (!ev.end) return thaiDate(ev.start) + (ev.openEnd ? " เป็นต้นไป" : "");
+  return ev.end === ev.start ? thaiDate(ev.start) : `${thaiDate(ev.start)} – ${thaiDate(ev.end)}`;
+}
+/** Official events plus this user's own exam dates. */
+function calendarEvents(st) {
+  const evs = CALENDAR.events.map(e => ({ ...e, own: false }));
+  for (const [code, rec] of Object.entries(st.courses)) {
+    const f = findCourse(code, CURRICULUM, st);
+    for (const a of rec.attempts) {
+      if (!a.examDate || a.result != null) continue;
+      evs.push({ start: a.examDate, title: `สอบ${a.kind === "retake" ? "ซ่อม" : ""} ${code}${f ? " " + f.course.name : ""}` +
+        (a.examPeriod ? ` (คาบ ${a.examPeriod})` : ""), kind: "exam", own: true });
+    }
+  }
+  return evs.sort((a, b) => a.start.localeCompare(b.start) || (a.end || "").localeCompare(b.end || ""));
+}
+
 function renderCalendar() {
-  return el("div", { class: "card empty", text: "ปฏิทินวันสำคัญจะเพิ่มในขั้นถัดไป" });
+  const today = todayISO();
+  const evs = calendarEvents(state);
+  const sameDay = {};
+  evs.filter(e => e.kind === "exam").forEach(e => { sameDay[e.start] = (sameDay[e.start] || 0) + 1; });
+  const rows = evs.map(e => {
+    const cs = calendarState(e, today);
+    return el("li", { class: `cal ${cs.state} ${e.kind || ""}${e.own ? " own" : ""}` },
+      el("div", { class: "cal-d", text: dateRange(e) }),
+      el("div", { class: "cal-t" }, e.own ? el("span", { class: "tag", text: "สอบของฉัน" }) : null, e.title,
+        e.note ? el("span", { class: "en", text: e.note }) : null,
+        e.kind === "exam" && sameDay[e.start] > 1 ? el("span", { class: "en", style: "color:var(--warn)", text: `วันเดียวกันมีสอบ ${sameDay[e.start]} วิชา (ดูคาบสอบว่าไม่ชนกัน)` }) : null),
+      el("div", { class: "cal-s", text: cs.label }));
+  });
+  const showPast = !!ui.showPast;
+  const past = evs.filter(e => calendarState(e, today).state === "past").length;
+  return el("div", { class: "card" },
+    el("div", { class: "g-head" }, el("span", { class: "g-title", text: `ปฏิทินวันสำคัญ ${CALENDAR.semester}` }),
+      el("span", { class: "g-meta", text: `วันนี้ ${thaiDate(today)}` })),
+    el("div", { class: "note" }, "ข้อมูลจาก ", el("a", { href: CALENDAR.source, target: "_blank", rel: "noopener", text: "ru.ac.th" }),
+      ` (ดึงเมื่อ ${thaiDate(CALENDAR.fetched)}) รวมกับวันสอบของวิชาที่คุณลงไว้ · ควรตรวจวันที่กับประกาศของมหาวิทยาลัยอีกครั้ง`),
+    el("ul", { class: "cal-list" + (showPast ? " show-past" : "") }, rows),
+    past ? el("button", { class: "small", type: "button", text: showPast ? "ซ่อนรายการที่ผ่านไปแล้ว" : `แสดงรายการที่ผ่านไปแล้ว (${past})`,
+      onclick: () => { ui.showPast = !showPast; render(); } }) : null);
 }
 
 /* ======================== Render root ======================== */
@@ -2499,6 +2676,11 @@ function render() {
   document.querySelectorAll("#tabs [data-tab]").forEach(b => {
     b.classList.toggle("on", b.dataset.tab === ui.tab);
     if (b.dataset.tab === "retake") b.textContent = `สอบซ่อม (${nRetake})`;
+    if (b.dataset.tab === "calendar") {
+      const t = todayISO();
+      const soon = calendarEvents(state).filter(e => ["now", "soon"].includes(calendarState(e, t).state)).length;
+      b.textContent = soon ? `ปฏิทิน (${soon} ใกล้ถึง)` : "ปฏิทิน";
+    }
   });
   const view = document.getElementById("view");
   view.replaceChildren(ui.tab === "table" ? renderTable() : ui.tab === "retake" ? renderRetake() : renderCalendar());
@@ -2676,6 +2858,32 @@ LAW1102\t2\tI (ยังไม่ทราบผล)
     const r = planImport(CURRICULUM, clone(SEED_DATA), parseEService("RAM1111 /3 B"));  // retake passed
     eq(courseStatus(r.next.courses.RAM1111), "passed");
     eq(parseThaiDate("5", "ม.ค.", "70"), "2027-01-05");
+  });
+  t("ปฏิทิน: นับวัน, สถานะ, ช่วงสอบซ่อม", () => {
+    eq(daysUntil("2026-12-14", "2026-11-30"), 14);
+    eq(daysUntil("2027-03-01", "2027-02-28"), 1);
+    const reg = { start: "2026-12-14", end: "2026-12-18" };
+    eq(calendarState(reg, "2026-11-30").state, "soon");
+    eq(calendarState(reg, "2026-11-01").state, "later");
+    eq([calendarState(reg, "2026-12-15").state, calendarState(reg, "2026-12-15").label], ["now", "อยู่ในช่วงนี้ · เหลืออีก 3 วัน"]);
+    eq(calendarState(reg, "2026-12-19").state, "past");
+    eq(retakeWindow("2026-11-30").start, "2026-12-14");
+    eq(retakeWindow("2026-12-20").start, "2026-12-23", "ช่วงล่าช้า");
+    const own = calendarEvents(clone(SEED_DATA)).filter(e => e.own).map(e => e.start);
+    eq(own.length, 8); eq(own[0], "2027-03-09");
+    eq(dateRange({ start: "2026-12-23", openEnd: true }), "23 ธ.ค. 69 เป็นต้นไป");
+    eq(calendarState({ start: "2026-12-23", openEnd: true }, "2027-01-10").state, "now");
+    eq(retakeWindow("2027-01-10").start, "2026-12-23");
+  });
+  t("สอบซ่อมไม่ผ่าน → ลงใหม่ → ผ่าน นับหน่วยกิต", () => {
+    const s = clone(SEED_DATA);
+    const g = allGroups(CURRICULUM).find(x => x.id === "ge-eng");
+    s.courses.RAM1111.attempts[1].result = "F";
+    eq(courseStatus(s.courses.RAM1111), "reenroll");
+    s.courses.RAM1111.attempts.push({ kind: "regular", semester: "1/2570", result: null });
+    eq(courseStatus(s.courses.RAM1111), "studying");
+    s.courses.RAM1111.attempts[2].result = "C";
+    eq([courseStatus(s.courses.RAM1111), categoryProgress(g, s).passedCredits], ["passed", 3]);
   });
   t("สรุปเกรดที่ได้", () => {
     const d = gradeDistribution(seed, look);
