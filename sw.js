@@ -1,6 +1,6 @@
 // Service worker: lets the app open offline after the first visit.
 // Bump VERSION whenever index.html or other app files change so phones get the update.
-const VERSION = "v4-2026-11-30c";
+const VERSION = "v5-2026-11-30d";
 const CACHE = `ru-law-plan-${VERSION}`;
 const FILES = [
   "./", "./index.html", "./manifest.webmanifest",

@@ -1,0 +1,2040 @@
+{
+ "semester": "2/2569",
+ "source": "มร.30 ภาค 2/2569 ส่วนกลาง (20260904_mr30_269.pdf)",
+ "courses": {
+  "LAW1101": {
+   "credits": 2,
+   "sections": [
+    {
+     "section": "1",
+     "day": "พ.",
+     "time": "13.50-16.20",
+     "room": "KTB 201"
+    },
+    {
+     "section": "2",
+     "day": "จ.",
+     "time": "11.10-13.40",
+     "room": "PBB 401"
+    }
+   ],
+   "examDate": "2027-03-16",
+   "examPeriod": "B"
+  },
+  "LAW1102": {
+   "credits": 2,
+   "sections": [
+    {
+     "section": "1",
+     "day": "จ.",
+     "time": "13.50-16.20",
+     "room": "KTB 301"
+    },
+    {
+     "section": "2",
+     "day": "พฤ.",
+     "time": "13.50-16.20",
+     "room": "KTB 301"
+    }
+   ],
+   "examDate": "2027-03-21",
+   "examPeriod": "B"
+  },
+  "LAW1103": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "1",
+     "day": "จ.",
+     "time": "13.50-16.20",
+     "room": "KTB 201"
+    },
+    {
+     "section": "2",
+     "day": "อ.",
+     "time": "11.10-13.40",
+     "room": "KTB 301"
+    }
+   ],
+   "examDate": "2027-03-13",
+   "examPeriod": "A"
+  },
+  "LAW1106": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "1",
+     "day": "จ.",
+     "time": "08.30-11.00",
+     "room": "KTB 201"
+    },
+    {
+     "section": "2",
+     "day": "อ.",
+     "time": "11.10-13.40",
+     "room": "KTB 501"
+    }
+   ],
+   "examDate": "2027-03-19",
+   "examPeriod": "A"
+  },
+  "LAW2101": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "1",
+     "day": "พ.",
+     "time": "13.30-15.20",
+     "room": "KLB 201"
+    },
+    {
+     "section": "2",
+     "day": "พฤ.",
+     "time": "13.30-15.20",
+     "room": "VPB 301"
+    }
+   ],
+   "examDate": "2027-03-12",
+   "examPeriod": "B"
+  },
+  "LAW2102": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "1",
+     "day": "อ.",
+     "time": "15.30-17.20",
+     "room": "LOB 2201"
+    },
+    {
+     "section": "2",
+     "day": "อ.",
+     "time": "11.30-13.20",
+     "room": "LOB 2201"
+    }
+   ],
+   "examDate": "2027-03-11",
+   "examPeriod": "B"
+  },
+  "LAW2103": {
+   "credits": 2,
+   "sections": [
+    {
+     "section": "1",
+     "day": "จ.",
+     "time": "13.30-15.20",
+     "room": "VPB 401"
+    },
+    {
+     "section": "2",
+     "day": "อ.",
+     "time": "11.30-13.20",
+     "room": "KLB 501"
+    }
+   ],
+   "examDate": "2027-03-12",
+   "examPeriod": "A"
+  },
+  "LAW2104": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "1",
+     "day": "พฤ.",
+     "time": "11.30-13.20",
+     "room": "KLB 301"
+    },
+    {
+     "section": "2",
+     "day": "พ.",
+     "time": "11.30-13.20",
+     "room": "VPB 501"
+    }
+   ],
+   "examDate": "2027-03-22",
+   "examPeriod": "B"
+  },
+  "LAW2105": {
+   "credits": 2,
+   "sections": [
+    {
+     "section": "1",
+     "day": "จ.",
+     "time": "13.30-15.20",
+     "room": "VKB 501"
+    },
+    {
+     "section": "2",
+     "day": "อ.",
+     "time": "13.30-15.20",
+     "room": "KLB 501"
+    }
+   ],
+   "examDate": "2027-03-09",
+   "examPeriod": "B"
+  },
+  "LAW2106": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "1",
+     "day": "จ.",
+     "time": "11.30-13.20",
+     "room": "KLB 501"
+    },
+    {
+     "section": "2",
+     "day": "จ.",
+     "time": "09.30-11.20",
+     "room": "KLB 501"
+    }
+   ],
+   "examDate": "2027-03-15",
+   "examPeriod": "A"
+  },
+  "LAW2107": {
+   "credits": 2,
+   "sections": [
+    {
+     "section": "1",
+     "day": "พ.",
+     "time": "09.30-11.20",
+     "room": "VPB 401"
+    },
+    {
+     "section": "2",
+     "day": "พฤ.",
+     "time": "13.30-15.20",
+     "room": "VPB 401"
+    }
+   ],
+   "examDate": "2027-03-22",
+   "examPeriod": "A"
+  },
+  "LAW2108": {
+   "credits": 2,
+   "sections": [
+    {
+     "section": "1",
+     "day": "พ.",
+     "time": "13.30-15.20",
+     "room": "VKB 301"
+    },
+    {
+     "section": "2",
+     "day": "จ.",
+     "time": "07.30-09.20",
+     "room": "KLB 201"
+    }
+   ],
+   "examDate": "2027-03-16",
+   "examPeriod": "A"
+  },
+  "LAW2109": {
+   "credits": 2,
+   "sections": [
+    {
+     "section": "1",
+     "day": "อ.",
+     "time": "11.30-13.20",
+     "room": "KLB 401"
+    },
+    {
+     "section": "2",
+     "day": "พ.",
+     "time": "11.30-13.20",
+     "room": "KLB 201"
+    }
+   ],
+   "examDate": "2027-03-17",
+   "examPeriod": "A"
+  },
+  "LAW2110": {
+   "credits": 2,
+   "sections": [
+    {
+     "section": "1",
+     "day": "พฤ.",
+     "time": "09.30-11.20",
+     "room": "LOB 2201"
+    },
+    {
+     "section": "2",
+     "day": "จ.",
+     "time": "11.30-13.20",
+     "room": "KLB 401"
+    }
+   ],
+   "examDate": "2027-03-11",
+   "examPeriod": "A"
+  },
+  "LAW2111": {
+   "credits": 2,
+   "sections": [
+    {
+     "section": "1",
+     "day": "ศ.",
+     "time": "09.30-11.20",
+     "room": "KLB 401"
+    },
+    {
+     "section": "2",
+     "day": "อ.",
+     "time": "15.30-17.20",
+     "room": "VKB 401"
+    }
+   ],
+   "examDate": "2027-03-15",
+   "examPeriod": "B"
+  },
+  "LAW2112": {
+   "credits": 2,
+   "sections": [
+    {
+     "section": "1",
+     "day": "อ.",
+     "time": "09.30-11.20",
+     "room": "VKB 401"
+    },
+    {
+     "section": "2",
+     "day": "ศ.",
+     "time": "13.30-15.20",
+     "room": "VKB 501"
+    }
+   ],
+   "examDate": "2027-03-19",
+   "examPeriod": "A"
+  },
+  "LAW2113": {
+   "credits": 2,
+   "sections": [
+    {
+     "section": "1",
+     "day": "พฤ.",
+     "time": "11.30-13.20",
+     "room": "VPB 501"
+    },
+    {
+     "section": "2",
+     "day": "จ.",
+     "time": "15.30-17.20",
+     "room": "VPB 301"
+    }
+   ],
+   "examDate": "2027-03-14",
+   "examPeriod": "A"
+  },
+  "LAW3101": {
+   "credits": 2,
+   "sections": [
+    {
+     "section": "1",
+     "day": "อ.",
+     "time": "13.30-15.20",
+     "room": "KLB 301"
+    },
+    {
+     "section": "2",
+     "day": "พฤ.",
+     "time": "09.30-11.20",
+     "room": "KLB 301"
+    }
+   ],
+   "examDate": "2027-03-18",
+   "examPeriod": "A"
+  },
+  "LAW3102": {
+   "credits": 2,
+   "sections": [
+    {
+     "section": "1",
+     "day": "จ.",
+     "time": "13.30-15.20",
+     "room": "KLB 501"
+    },
+    {
+     "section": "2",
+     "day": "พฤ.",
+     "time": "13.30-15.20",
+     "room": "LOB 2302"
+    }
+   ],
+   "examDate": "2027-03-11",
+   "examPeriod": "B"
+  },
+  "LAW3103": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "1",
+     "day": "จ.",
+     "time": "15.30-17.20",
+     "room": "VKB 401"
+    },
+    {
+     "section": "2",
+     "day": "จ.",
+     "time": "09.30-11.20",
+     "room": "KLB 201"
+    }
+   ],
+   "examDate": "2027-03-10",
+   "examPeriod": "A"
+  },
+  "LAW3104": {
+   "credits": 2,
+   "sections": [
+    {
+     "section": "1",
+     "day": "อ.",
+     "time": "07.30-09.20",
+     "room": "VKB 401"
+    },
+    {
+     "section": "2",
+     "day": "พฤ.",
+     "time": "11.30-13.20",
+     "room": "VPB 301"
+    }
+   ],
+   "examDate": "2027-03-17",
+   "examPeriod": "B"
+  },
+  "LAW3105": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "1",
+     "day": "จ.",
+     "time": "13.30-15.20",
+     "room": "KLB 201"
+    },
+    {
+     "section": "2",
+     "day": "อ.",
+     "time": "15.30-17.20",
+     "room": "VPB 301"
+    }
+   ],
+   "examDate": "2027-03-15",
+   "examPeriod": "A"
+  },
+  "LAW3106": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "1",
+     "day": "อ.",
+     "time": "13.30-15.20",
+     "room": "KLB 401"
+    },
+    {
+     "section": "2",
+     "day": "พ.",
+     "time": "09.30-11.20",
+     "room": "KLB 301"
+    }
+   ],
+   "examDate": "2027-03-21",
+   "examPeriod": "A"
+  },
+  "LAW3107": {
+   "credits": 2,
+   "sections": [
+    {
+     "section": "1",
+     "day": "พ.",
+     "time": "13.30-15.20",
+     "room": "KLB 401"
+    },
+    {
+     "section": "2",
+     "day": "พ.",
+     "time": "11.30-13.20",
+     "room": "KLB 401"
+    }
+   ],
+   "examDate": "2027-03-12",
+   "examPeriod": "B"
+  },
+  "LAW3108": {
+   "credits": 2,
+   "sections": [
+    {
+     "section": "1",
+     "day": "อ.",
+     "time": "09.30-11.20",
+     "room": "VKB 301"
+    },
+    {
+     "section": "2",
+     "day": "พฤ.",
+     "time": "09.30-11.20",
+     "room": "VKB 401"
+    }
+   ],
+   "examDate": "2027-03-11",
+   "examPeriod": "A"
+  },
+  "LAW3109": {
+   "credits": 2,
+   "sections": [
+    {
+     "section": "1",
+     "day": "พฤ.",
+     "time": "11.30-13.20",
+     "room": "VKB 501"
+    },
+    {
+     "section": "2",
+     "day": "จ.",
+     "time": "13.30-15.20",
+     "room": "VPB 301"
+    }
+   ],
+   "examDate": "2027-03-09",
+   "examPeriod": "B"
+  },
+  "LAW3110": {
+   "credits": 2,
+   "sections": [
+    {
+     "section": "1",
+     "day": "อ.",
+     "time": "09.30-11.20",
+     "room": "KLB 501"
+    },
+    {
+     "section": "2",
+     "day": "พฤ.",
+     "time": "13.30-15.20",
+     "room": "LOB 2201"
+    }
+   ],
+   "examDate": "2027-03-20",
+   "examPeriod": "A"
+  },
+  "LAW3111": {
+   "credits": 2,
+   "sections": [
+    {
+     "section": "1",
+     "day": "ศ.",
+     "time": "09.30-11.20",
+     "room": "LOB 2310"
+    },
+    {
+     "section": "2",
+     "day": "อ.",
+     "time": "09.30-11.20",
+     "room": "KLB 401"
+    }
+   ],
+   "examDate": "2027-03-13",
+   "examPeriod": "B"
+  },
+  "LAW3112": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "1",
+     "day": "อ.",
+     "time": "11.30-13.20",
+     "room": "LOB 2312"
+    },
+    {
+     "section": "2",
+     "day": "พ.",
+     "time": "11.30-13.20",
+     "room": "LOB 2301"
+    }
+   ],
+   "examDate": "2027-03-15",
+   "examPeriod": "B"
+  },
+  "LAW3117": {
+   "credits": 2,
+   "sections": [
+    {
+     "section": "1",
+     "day": "อ.",
+     "time": "13.30-15.20",
+     "room": "KLB 201"
+    },
+    {
+     "section": "2",
+     "day": "จ.",
+     "time": "07.30-09.20",
+     "room": "KLB 401"
+    }
+   ],
+   "examDate": "2027-03-18",
+   "examPeriod": "A"
+  },
+  "LAW3131": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พฤ.",
+     "time": "13.30-15.20",
+     "room": "LOB 2405"
+    }
+   ],
+   "examDate": "2027-03-19",
+   "examPeriod": "B"
+  },
+  "LAW3132": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พ.",
+     "time": "13.30-15.20",
+     "room": "LOB 2401"
+    }
+   ],
+   "examDate": "2027-03-22",
+   "examPeriod": "A"
+  },
+  "LAW3133": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "อ.",
+     "time": "09.30-11.20",
+     "room": "LOB 2301"
+    }
+   ],
+   "examDate": "2027-03-18",
+   "examPeriod": "B"
+  },
+  "LAW3134": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พฤ.",
+     "time": "13.30-15.20",
+     "room": "LOB 2310"
+    }
+   ],
+   "examDate": "2027-03-22",
+   "examPeriod": "B"
+  },
+  "LAW3135": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "จ.",
+     "time": "11.30-13.20",
+     "room": "LOB 2401"
+    }
+   ],
+   "examDate": "2027-03-20",
+   "examPeriod": "B"
+  },
+  "LAW3136": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พฤ.",
+     "time": "09.30-11.20",
+     "room": "LOB 2404"
+    }
+   ],
+   "examDate": "2027-03-10",
+   "examPeriod": "B"
+  },
+  "LAW3137": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พ.",
+     "time": "13.30-15.20",
+     "room": "LOB 2405"
+    }
+   ],
+   "examDate": "2027-03-11",
+   "examPeriod": "B"
+  },
+  "LAW3138": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พ.",
+     "time": "13.30-15.20",
+     "room": "LOB 2404"
+    }
+   ],
+   "examDate": "2027-03-09",
+   "examPeriod": "A"
+  },
+  "LAW3139": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พฤ.",
+     "time": "11.30-13.20",
+     "room": "LOB 2312"
+    }
+   ],
+   "examDate": "2027-03-14",
+   "examPeriod": "B"
+  },
+  "LAW3140": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พ.",
+     "time": "09.30-11.20",
+     "room": "LOB 2306"
+    }
+   ],
+   "examDate": "2027-03-16",
+   "examPeriod": "B"
+  },
+  "LAW3141": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "อ.",
+     "time": "13.30-15.20",
+     "room": "LOB 2312"
+    }
+   ],
+   "examDate": "2027-03-19",
+   "examPeriod": "A"
+  },
+  "LAW3142": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พฤ.",
+     "time": "13.30-15.20",
+     "room": "LOB 2305"
+    }
+   ],
+   "examDate": "2027-03-11",
+   "examPeriod": "B"
+  },
+  "LAW3143": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พฤ.",
+     "time": "13.30-15.20",
+     "room": "LOB 2312"
+    }
+   ],
+   "examDate": "2027-03-09",
+   "examPeriod": "A"
+  },
+  "LAW3144": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พฤ.",
+     "time": "11.30-13.20",
+     "room": "LOB 2305"
+    }
+   ],
+   "examDate": "2027-03-14",
+   "examPeriod": "A"
+  },
+  "LAW3145": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พ.",
+     "time": "09.30-11.20",
+     "room": "LOB 2313"
+    }
+   ],
+   "examDate": "2027-03-22",
+   "examPeriod": "A"
+  },
+  "LAW3146": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พฤ.",
+     "time": "09.30-11.20",
+     "room": "LOB 2313"
+    }
+   ],
+   "examDate": "2027-03-14",
+   "examPeriod": "B"
+  },
+  "LAW3147": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "จ.",
+     "time": "11.30-13.20",
+     "room": "LOB 2404"
+    }
+   ],
+   "examDate": "2027-03-11",
+   "examPeriod": "A"
+  },
+  "LAW3149": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พฤ.",
+     "time": "09.30-11.20",
+     "room": "LOB 2401"
+    }
+   ],
+   "examDate": "2027-03-10",
+   "examPeriod": "B"
+  },
+  "LAW3150": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พฤ.",
+     "time": "13.30-15.20",
+     "room": "LOB 2306"
+    }
+   ],
+   "examDate": "2027-03-18",
+   "examPeriod": "B"
+  },
+  "LAW3151": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พฤ.",
+     "time": "11.30-13.20",
+     "room": "LOB 2313"
+    }
+   ],
+   "examDate": "2027-03-14",
+   "examPeriod": "A"
+  },
+  "LAW3152": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "จ.",
+     "time": "13.30-15.20",
+     "room": "LOB 2306"
+    }
+   ],
+   "examDate": "2027-03-12",
+   "examPeriod": "A"
+  },
+  "LAW3153": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "อ.",
+     "time": "11.30-13.20",
+     "room": "LOB 2405"
+    }
+   ],
+   "examDate": "2027-03-17",
+   "examPeriod": "A"
+  },
+  "LAW3154": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "จ.",
+     "time": "09.30-11.20",
+     "room": "LOB 2404"
+    }
+   ],
+   "examDate": "2027-03-21",
+   "examPeriod": "B"
+  },
+  "LAW3155": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "อ.",
+     "time": "11.30-13.20",
+     "room": "LOB 2305"
+    }
+   ],
+   "examDate": "2027-03-18",
+   "examPeriod": "A"
+  },
+  "LAW3156": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พ.",
+     "time": "13.30-15.20",
+     "room": "LOB 2313"
+    }
+   ],
+   "examDate": "2027-03-16",
+   "examPeriod": "B"
+  },
+  "LAW3157": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "อ.",
+     "time": "11.30-13.20",
+     "room": "LOB 2306"
+    }
+   ],
+   "examDate": "2027-03-17",
+   "examPeriod": "A"
+  },
+  "LAW3158": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พฤ.",
+     "time": "13.30-15.20",
+     "room": "LOB 2406"
+    }
+   ],
+   "examDate": "2027-03-13",
+   "examPeriod": "A"
+  },
+  "LAW3162": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พ.",
+     "time": "13.30-15.20",
+     "room": "LOB 2305"
+    }
+   ],
+   "examDate": "2027-03-16",
+   "examPeriod": "A"
+  },
+  "LAW3163": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พฤ.",
+     "time": "13.30-15.20",
+     "room": "LOB 2313"
+    }
+   ],
+   "examDate": "2027-03-22",
+   "examPeriod": "B"
+  },
+  "LAW3167": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พฤ.",
+     "time": "13.30-15.20",
+     "room": "LOB 2301"
+    }
+   ],
+   "examDate": "2027-03-12",
+   "examPeriod": "B"
+  },
+  "LAW4101": {
+   "credits": 2,
+   "sections": [
+    {
+     "section": "1",
+     "day": "พ.",
+     "time": "13.30-15.20",
+     "room": "VPB 401"
+    },
+    {
+     "section": "2",
+     "day": "อ.",
+     "time": "07.30-09.20",
+     "room": "KLB 301"
+    }
+   ],
+   "examDate": "2027-03-15",
+   "examPeriod": "B"
+  },
+  "LAW4102": {
+   "credits": 2,
+   "sections": [
+    {
+     "section": "1",
+     "day": "พฤ.",
+     "time": "09.30-11.20",
+     "room": "KLB 401"
+    },
+    {
+     "section": "2",
+     "day": "จ.",
+     "time": "15.30-17.20",
+     "room": "KLB 301"
+    }
+   ],
+   "examDate": "2027-03-09",
+   "examPeriod": "B"
+  },
+  "LAW4103": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "1",
+     "day": "อ.",
+     "time": "13.30-15.20",
+     "room": "VPB 401"
+    },
+    {
+     "section": "2",
+     "day": "พฤ.",
+     "time": "09.30-11.20",
+     "room": "VKB 501"
+    }
+   ],
+   "examDate": "2027-03-18",
+   "examPeriod": "A"
+  },
+  "LAW4104": {
+   "credits": 2,
+   "sections": [
+    {
+     "section": "1",
+     "day": "จ.",
+     "time": "09.30-11.20",
+     "room": "KLB 401"
+    },
+    {
+     "section": "2",
+     "day": "พ.",
+     "time": "13.30-15.20",
+     "room": "VPB 301"
+    }
+   ],
+   "examDate": "2027-03-10",
+   "examPeriod": "A"
+  },
+  "LAW4105": {
+   "credits": 2,
+   "sections": [
+    {
+     "section": "1",
+     "day": "จ.",
+     "time": "13.30-15.20",
+     "room": "VKB 301"
+    },
+    {
+     "section": "2",
+     "day": "พฤ.",
+     "time": "11.30-13.20",
+     "room": "KLB 401"
+    }
+   ],
+   "examDate": "2027-03-14",
+   "examPeriod": "B"
+  },
+  "LAW4106": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "1",
+     "day": "พฤ.",
+     "time": "13.30-15.20",
+     "room": "VKB 501"
+    },
+    {
+     "section": "2",
+     "day": "พฤ.",
+     "time": "09.30-11.20",
+     "room": "VPB 201"
+    }
+   ],
+   "examDate": "2027-03-13",
+   "examPeriod": "A"
+  },
+  "LAW4107": {
+   "credits": 2,
+   "sections": [
+    {
+     "section": "1",
+     "day": "พฤ.",
+     "time": "11.30-13.20",
+     "room": "VKB 401"
+    },
+    {
+     "section": "2",
+     "day": "อ.",
+     "time": "07.30-09.20",
+     "room": "KLB 401"
+    }
+   ],
+   "examDate": "2027-03-17",
+   "examPeriod": "B"
+  },
+  "LAW4108": {
+   "credits": 2,
+   "sections": [
+    {
+     "section": "1",
+     "day": "จ.",
+     "time": "13.30-15.20",
+     "room": "KLB 401"
+    },
+    {
+     "section": "2",
+     "day": "พ.",
+     "time": "13.30-15.20",
+     "room": "KLB 301"
+    }
+   ],
+   "examDate": "2027-03-22",
+   "examPeriod": "B"
+  },
+  "LAW4109": {
+   "credits": 2,
+   "sections": [
+    {
+     "section": "1",
+     "day": "พ.",
+     "time": "11.30-13.20",
+     "room": "VPB 401"
+    },
+    {
+     "section": "2",
+     "day": "พฤ.",
+     "time": "11.30-13.20",
+     "room": "VKB 301"
+    }
+   ],
+   "examDate": "2027-03-12",
+   "examPeriod": "A"
+  },
+  "LAW4110": {
+   "credits": 2,
+   "sections": [
+    {
+     "section": "1",
+     "day": "ส.",
+     "time": "09.30-11.20",
+     "room": "VKB 501"
+    },
+    {
+     "section": "2",
+     "day": "จ.",
+     "time": "09.30-11.20",
+     "room": "VPB 401"
+    }
+   ],
+   "examDate": "2027-03-21",
+   "examPeriod": "B"
+  },
+  "LAW4131": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "อ.",
+     "time": "11.30-13.20",
+     "room": "LOB 2313"
+    }
+   ],
+   "examDate": "2027-03-09",
+   "examPeriod": "A"
+  },
+  "LAW4132": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พ.",
+     "time": "13.30-15.20",
+     "room": "LOB 2201"
+    }
+   ],
+   "examDate": "2027-03-12",
+   "examPeriod": "B"
+  },
+  "LAW4134": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "อ.",
+     "time": "09.30-11.20",
+     "room": "LOB 2302"
+    }
+   ],
+   "examDate": "2027-03-20",
+   "examPeriod": "B"
+  },
+  "LAW4135": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "จ.",
+     "time": "11.30-13.20",
+     "room": "LOB 2405"
+    }
+   ],
+   "examDate": "2027-03-11",
+   "examPeriod": "A"
+  },
+  "LAW4137": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "จ.",
+     "time": "11.30-13.20",
+     "room": "LOB 2305"
+    }
+   ],
+   "examDate": "2027-03-16",
+   "examPeriod": "B"
+  },
+  "LAW4138": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "จ.",
+     "time": "09.30-11.20",
+     "room": "LOB 2302"
+    }
+   ],
+   "examDate": "2027-03-10",
+   "examPeriod": "A"
+  },
+  "LAW4143": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พฤ.",
+     "time": "09.30-11.20",
+     "room": "LOB 2312"
+    }
+   ],
+   "examDate": "2027-03-16",
+   "examPeriod": "A"
+  },
+  "LAW4145": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "อ.",
+     "time": "13.30-15.20",
+     "room": "LOB 2404"
+    }
+   ],
+   "examDate": "2027-03-14",
+   "examPeriod": "B"
+  },
+  "LAW4146": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "จ.",
+     "time": "11.30-13.20",
+     "room": "LOB 2406"
+    }
+   ],
+   "examDate": "2027-03-20",
+   "examPeriod": "B"
+  },
+  "LAW4148": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พ.",
+     "time": "15.30-17.20",
+     "room": "LOB 2310"
+    }
+   ],
+   "examDate": "2027-03-19",
+   "examPeriod": "B"
+  },
+  "LAW4149": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "อ.",
+     "time": "07.30-09.20",
+     "room": "LOB 2406"
+    }
+   ],
+   "examDate": "2027-03-09",
+   "examPeriod": "A"
+  },
+  "LAW4150": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "อ.",
+     "time": "09.30-11.20",
+     "room": "LOB 2404"
+    }
+   ],
+   "examDate": "2027-03-20",
+   "examPeriod": "B"
+  },
+  "LAW4152": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พ.",
+     "time": "07.30-09.20",
+     "room": "VKB 401"
+    }
+   ],
+   "examDate": "2027-03-21",
+   "examPeriod": "A"
+  },
+  "LAW4153": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พ.",
+     "time": "09.30-11.20",
+     "room": "LOB 2301"
+    }
+   ],
+   "examDate": "2027-03-13",
+   "examPeriod": "B"
+  },
+  "LAW4156": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พฤ.",
+     "time": "09.30-11.20",
+     "room": "LOB 2301"
+    }
+   ],
+   "examDate": "2027-03-10",
+   "examPeriod": "B"
+  },
+  "LAW4159": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พ.",
+     "time": "09.30-11.20",
+     "room": "LOB 2201"
+    }
+   ],
+   "examDate": "2027-03-18",
+   "examPeriod": "B"
+  },
+  "LAW4160": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พ.",
+     "time": "09.30-11.20",
+     "room": "LOB 2404"
+    }
+   ],
+   "examDate": "2027-03-09",
+   "examPeriod": "B"
+  },
+  "LAW4163": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พ.",
+     "time": "15.30-17.20",
+     "room": "LOB 2305"
+    }
+   ],
+   "examDate": "2027-03-13",
+   "examPeriod": "A"
+  },
+  "LAW4164": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "อ.",
+     "time": "15.30-17.20",
+     "room": "LOB 2405"
+    }
+   ],
+   "examDate": "2027-03-14",
+   "examPeriod": "A"
+  },
+  "LAW4167": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พ.",
+     "time": "11.30-13.20",
+     "room": "LOB 2302"
+    }
+   ],
+   "examDate": "2027-03-16",
+   "examPeriod": "A"
+  },
+  "LAW4168": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "อ.",
+     "time": "09.30-11.20",
+     "room": "LOB 2405"
+    }
+   ],
+   "examDate": "2027-03-15",
+   "examPeriod": "A"
+  },
+  "LAW4170": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "จ.",
+     "time": "13.30-15.20",
+     "room": "LOB 2406"
+    }
+   ],
+   "examDate": "2027-03-12",
+   "examPeriod": "A"
+  },
+  "LAW4171": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "อ.",
+     "time": "13.30-15.20",
+     "room": "LOB 2313"
+    }
+   ],
+   "examDate": "2027-03-21",
+   "examPeriod": "A"
+  },
+  "LAW4172": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "ศ.",
+     "time": "11.30-13.20",
+     "room": "LOB 2313"
+    }
+   ],
+   "examDate": "2027-03-17",
+   "examPeriod": "B"
+  },
+  "LAW4173": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "จ.",
+     "time": "09.30-11.20",
+     "room": "LOB 2405"
+    }
+   ],
+   "examDate": "2027-03-10",
+   "examPeriod": "A"
+  },
+  "LAW4174": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พ.",
+     "time": "13.30-15.20",
+     "room": "LOB 2406"
+    }
+   ],
+   "examDate": "2027-03-13",
+   "examPeriod": "B"
+  },
+  "LAW4177": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พ.",
+     "time": "09.30-11.20",
+     "room": "LOB 2305"
+    }
+   ],
+   "examDate": "2027-03-22",
+   "examPeriod": "A"
+  },
+  "LAW4180": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พฤ.",
+     "time": "13.30-15.20",
+     "room": "LOB 2404"
+    }
+   ],
+   "examDate": "2027-03-12",
+   "examPeriod": "B"
+  },
+  "LAW4182": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พ.",
+     "time": "13.30-15.20",
+     "room": "LOB 2302"
+    }
+   ],
+   "examDate": "2027-03-20",
+   "examPeriod": "A"
+  },
+  "LAW4184": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "จ.",
+     "time": "13.30-15.20",
+     "room": "LOB 2302"
+    }
+   ],
+   "examDate": "2027-03-19",
+   "examPeriod": "B"
+  },
+  "LAW4188": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พฤ.",
+     "time": "13.30-15.20",
+     "room": "LOB 2401"
+    }
+   ],
+   "examDate": "2027-03-15",
+   "examPeriod": "A"
+  },
+  "LAW4189": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พ.",
+     "time": "09.30-11.20",
+     "room": "LOB 2302"
+    }
+   ],
+   "examDate": "2027-03-22",
+   "examPeriod": "A"
+  },
+  "LAW4190": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พฤ.",
+     "time": "09.30-11.20",
+     "room": "LOB 2405"
+    }
+   ],
+   "examDate": "2027-03-11",
+   "examPeriod": "B"
+  },
+  "LAW4191": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "อ.",
+     "time": "13.30-15.20",
+     "room": "LOB 2405"
+    }
+   ],
+   "examDate": "2027-03-18",
+   "examPeriod": "A"
+  },
+  "LAW4192": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "จ.",
+     "time": "13.30-15.20",
+     "room": "LOB 2405"
+    }
+   ],
+   "examDate": "2027-03-12",
+   "examPeriod": "A"
+  },
+  "LAW4196": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "จ.",
+     "time": "15.30-17.20",
+     "room": "LOB 2313"
+    }
+   ],
+   "examDate": "2027-03-21",
+   "examPeriod": "A"
+  },
+  "RAM1101": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "อ.",
+     "time": "11.10-13.40",
+     "room": "KTB 401"
+    }
+   ],
+   "examDate": "2027-03-22",
+   "examPeriod": "A"
+  },
+  "RAM1102": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พ.",
+     "time": "11.10-13.40",
+     "room": "KTB 301"
+    }
+   ],
+   "examDate": "2027-03-18",
+   "examPeriod": "A"
+  },
+  "RAM1103": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "อ.",
+     "time": "11.10-13.40",
+     "room": "PBB 501"
+    }
+   ],
+   "examDate": "2027-03-20",
+   "examPeriod": "A"
+  },
+  "RAM1111": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "จ.",
+     "time": "08.30-11.00",
+     "room": "KTB 301"
+    }
+   ],
+   "examDate": "2027-03-14",
+   "examPeriod": "B"
+  },
+  "RAM1112": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "อ.",
+     "time": "13.50-16.20",
+     "room": "KTB 501"
+    }
+   ],
+   "examDate": "2027-03-21",
+   "examPeriod": "A"
+  },
+  "RAM1113": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พ.",
+     "time": "11.10-13.40",
+     "room": "PBB 401"
+    }
+   ],
+   "examDate": "2027-03-13",
+   "examPeriod": "B"
+  },
+  "RAM1114": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "ศ.",
+     "time": "13.50-16.20",
+     "room": "PBB 501"
+    }
+   ],
+   "examDate": "2027-03-17",
+   "examPeriod": "A"
+  },
+  "RAM1115": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พ.",
+     "time": "08.30-11.00",
+     "room": "KTB 301"
+    }
+   ],
+   "examDate": "2027-03-13",
+   "examPeriod": "A"
+  },
+  "RAM1116": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พ.",
+     "time": "13.50-16.20",
+     "room": "SK 1601"
+    }
+   ],
+   "examDate": "2027-03-11",
+   "examPeriod": "B"
+  },
+  "RAM1117": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พฤ.",
+     "time": "13.50-16.20",
+     "room": "SK 1602"
+    }
+   ],
+   "examDate": "2027-03-21",
+   "examPeriod": "B"
+  },
+  "RAM1118": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พ.",
+     "time": "08.30-11.00",
+     "room": "SK 1601"
+    }
+   ],
+   "examDate": "2027-03-22",
+   "examPeriod": "A"
+  },
+  "RAM1121": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พ.",
+     "time": "13.50-16.20",
+     "room": "KTB 301"
+    }
+   ],
+   "examDate": "2027-03-15",
+   "examPeriod": "B"
+  },
+  "RAM1122": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "ศ.",
+     "time": "13.50-16.20",
+     "room": "SK 1401"
+    }
+   ],
+   "examDate": "2027-03-11",
+   "examPeriod": "A"
+  },
+  "RAM1124": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "จ.",
+     "time": "08.30-11.00",
+     "room": "SK 1401"
+    }
+   ],
+   "examDate": "2027-03-17",
+   "examPeriod": "A"
+  },
+  "RAM1125": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "จ.",
+     "time": "11.10-13.40",
+     "room": "SK 1601"
+    }
+   ],
+   "examDate": "2027-03-15",
+   "examPeriod": "A"
+  },
+  "RAM1127": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พ.",
+     "time": "08.30-11.00",
+     "room": "SK 1402"
+    }
+   ],
+   "examDate": "2027-03-22",
+   "examPeriod": "A"
+  },
+  "RAM1131": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "ศ.",
+     "time": "11.10-13.40",
+     "room": "KTB 301"
+    }
+   ],
+   "examDate": "2027-03-09",
+   "examPeriod": "A"
+  },
+  "RAM1132": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "ศ.",
+     "time": "08.30-11.00",
+     "room": "KTB 401"
+    }
+   ],
+   "examDate": "2027-03-13",
+   "examPeriod": "A"
+  },
+  "RAM1141": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พฤ.",
+     "time": "13.50-16.20",
+     "room": "KTB 501"
+    }
+   ],
+   "examDate": "2027-03-16",
+   "examPeriod": "A"
+  },
+  "RAM1142": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "ศ.",
+     "time": "08.30-11.00",
+     "room": "KTB 201"
+    }
+   ],
+   "examDate": "2027-03-19",
+   "examPeriod": "B"
+  },
+  "RAM1201": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "ศ.",
+     "time": "13.50-16.20",
+     "room": "KTB 301"
+    }
+   ],
+   "examDate": "2027-03-17",
+   "examPeriod": "B"
+  },
+  "RAM1202": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "อ.",
+     "time": "13.50-16.20",
+     "room": "KTB 301"
+    }
+   ],
+   "examDate": "2027-03-17",
+   "examPeriod": "A"
+  },
+  "RAM1203": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "อ.",
+     "time": "08.30-11.00",
+     "room": "KTB 301"
+    }
+   ],
+   "examDate": "2027-03-11",
+   "examPeriod": "B"
+  },
+  "RAM1204": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พฤ.",
+     "time": "08.30-11.00",
+     "room": "KTB 501"
+    }
+   ],
+   "examDate": "2027-03-17",
+   "examPeriod": "A"
+  },
+  "RAM1212": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พ.",
+     "time": "13.50-16.20",
+     "room": "KTB 401"
+    }
+   ],
+   "examDate": "2027-03-16",
+   "examPeriod": "B"
+  },
+  "RAM1213": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "ศ.",
+     "time": "11.10-13.40",
+     "room": "KTB 201"
+    }
+   ],
+   "examDate": "2027-03-09",
+   "examPeriod": "A"
+  },
+  "RAM1214": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "จ.",
+     "time": "13.50-16.20",
+     "room": "SK 1401"
+    }
+   ],
+   "examDate": "2027-03-10",
+   "examPeriod": "B"
+  },
+  "RAM1301": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "ศ.",
+     "time": "09.30-11.20",
+     "room": "KLB 201"
+    }
+   ],
+   "examDate": "2027-03-10",
+   "examPeriod": "B"
+  },
+  "RAM1302": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "อ.",
+     "time": "13.50-16.20",
+     "room": "KTB 401"
+    }
+   ],
+   "examDate": "2027-03-18",
+   "examPeriod": "B"
+  },
+  "RAM1303": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "อ.",
+     "time": "08.30-11.00",
+     "room": "KTB 401"
+    }
+   ],
+   "examDate": "2027-03-18",
+   "examPeriod": "A"
+  },
+  "RAM1311": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "พฤ.",
+     "time": "13.50-16.20",
+     "room": "KTB 201"
+    }
+   ],
+   "examDate": "2027-03-20",
+   "examPeriod": "B"
+  },
+  "RAM1312": {
+   "credits": 3,
+   "sections": [
+    {
+     "section": "",
+     "day": "จ.",
+     "time": "08.30-11.00",
+     "room": "KTB 401"
+    }
+   ],
+   "examDate": "2027-03-20",
+   "examPeriod": "A"
+  }
+ }
+}
