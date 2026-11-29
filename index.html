@@ -134,6 +134,8 @@
   .attempt .a-h { grid-column: 1 / -1; display: flex; justify-content: space-between; font-weight: 600; font-size: .9rem; }
   .info { background: #f9fafb; border-radius: 8px; padding: 8px 10px; font-size: .88rem; margin-top: 10px; }
   .modes label { margin-right: 14px; }
+  textarea.paste { width: 100%; font: inherit; font-size: .88rem; padding: 8px; border: 1px solid var(--line); border-radius: 8px; margin: 8px 0; }
+  table.preview { table-layout: auto; }
 
   footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 16px; }
   #toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: #111827; color: #fff; padding: 8px 16px;
@@ -179,6 +181,7 @@
     <button data-tab="retake">สอบซ่อม</button>
     <button data-tab="calendar">ปฏิทิน</button>
     <span class="spacer"></span>
+    <button class="small primary" id="btn-paste" title="วางข้อความที่ copy จากหน้า e-Service">📋 วางจาก e-Service</button>
     <button class="small" id="btn-export" title="ดาวน์โหลดไฟล์สำรองข้อมูล">Export</button>
     <button class="small" id="btn-import" title="โหลดข้อมูลจากไฟล์สำรอง">Import</button>
     <button class="small danger" id="btn-reset">รีเซ็ต</button>
@@ -1896,6 +1899,126 @@ function thaiDate(iso) {
   return `${Number(m[3])} ${TH_MONTHS[Number(m[2]) - 1]} ${String(Number(m[1]) + 543).slice(2)}`;
 }
 
+/* ======================== e-Service paste import ======================== */
+
+const TH_MONTH_KEYS = { "มค": 1, "กพ": 2, "มีค": 3, "เมย": 4, "พค": 5, "มิย": 6, "กค": 7, "สค": 8, "กย": 9, "ตค": 10, "พย": 11, "ธค": 12,
+  "มกราคม": 1, "กุมภาพันธ์": 2, "มีนาคม": 3, "เมษายน": 4, "พฤษภาคม": 5, "มิถุนายน": 6, "กรกฎาคม": 7, "สิงหาคม": 8,
+  "กันยายน": 9, "ตุลาคม": 10, "พฤศจิกายน": 11, "ธันวาคม": 12 };
+// "21 มี.ค. 2570  A" -> date + optional exam period letter
+const TH_DATE_RE = /(\d{1,2})\s*([ก-๙][ก-๙.]*\.?)\s*(25\d\d|\d\d)\b(?:\s*[:\-]?\s*([A-Da-d])(?![A-Za-z]))?/;
+
+/** Parse a Thai date like "21 มี.ค. 2570" → "2027-03-21" (null if not a date). */
+function parseThaiDate(day, month, year) {
+  const m = TH_MONTH_KEYS[String(month).replace(/[.\s]/g, "")];
+  if (!m) return null;
+  let y = Number(year);
+  if (y < 100) y += 2500;
+  const d = Number(day);
+  if (d < 1 || d > 31) return null;
+  return `${y - 543}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+}
+
+const GRADE_TOKEN = /^(A|B\+|B|C\+|C|D\+|D|F)#?$/;
+
+/**
+ * Parse text copied from e-Service. Each course code starts a segment that runs to the next code.
+ * Result / "ลงซ่อม" are read from the code's own line; exam date + period from anywhere in the segment.
+ * Returns [{ code, result, retake, examDate, examPeriod, credits }]
+ */
+function parseEService(text) {
+  const src = String(text || "").replace(/\r/g, "").replace(/\u00a0/g, " ");
+  const re = /(\(?)\b([A-Za-z]{2,4}\d{4})\b/g;
+  const hits = [];
+  let m;
+  while ((m = re.exec(src))) if (!m[1]) hits.push({ code: m[2].toUpperCase(), at: m.index, end: m.index + m[0].length });
+  const out = new Map();
+  hits.forEach((h, i) => {
+    const seg = src.slice(h.end, i + 1 < hits.length ? hits[i + 1].at : src.length);
+    const nl = seg.indexOf("\n");
+    let line = nl < 0 ? seg : seg.slice(0, nl);
+    const item = out.get(h.code) || { code: h.code, result: null, retake: false };
+    const dre = new RegExp(TH_DATE_RE.source, "g");
+    let dm;
+    while ((dm = dre.exec(seg))) {
+      const iso = parseThaiDate(dm[1], dm[2], dm[3]);
+      if (!iso) { dre.lastIndex = dm.index + 1; continue; }
+      item.examDate = iso;
+      if (dm[4]) item.examPeriod = dm[4].toUpperCase();
+      line = line.replace(dm[0], " ");
+      break;
+    }
+    const cm = /จำนวนหน่วยกิต\s*:?\s*(\d+)/.exec(seg) || /(?:^|\s)\/?\s*(\d)\s*(?:หน่วยกิต|\s|$)/.exec(line);
+    if (cm && !item.credits) item.credits = Number(cm[1]);
+    const tokens = line.replace(/\//g, " ").split(/\s+/).filter(Boolean);
+    const grade = tokens.find(t => GRADE_TOKEN.test(t.toUpperCase()) && t === t.toUpperCase());
+    if (grade) item.result = grade.toUpperCase();
+    else if (tokens.includes("I") || /\bI\s*\(ยังไม่ทราบผล/.test(line)) item.result = "I";
+    else if (/ไม่ผ่าน/.test(line)) item.result = "NP";
+    else if (/ผ่าน/.test(line)) item.result = "P";
+    if (/ลงซ่อม|ลงทะเบียนสอบซ่อม/.test(line)) item.retake = true;
+    out.set(h.code, item);
+  });
+  return [...out.values()];
+}
+
+function recordMode(rec) {
+  const ns = rec.attempts.map(a => normalizeGrade(a.result)).filter(Boolean);
+  return ns.some(n => n in GRADE_POINTS) || !ns.some(n => n === "P" || n === "NP") ? "grade" : "pf";
+}
+
+/** Apply parsed items to a copy of state. Returns { next, changes: [{code, type, text}] } */
+function planImport(cur, st, items) {
+  const next = clone(st);
+  const sem = next.currentSemester;
+  const changes = [];
+  for (const it of items) {
+    const found = findCourse(it.code, cur, next);
+    if (!found) { changes.push({ code: it.code, type: "unknown", text: "ไม่อยู่ในหลักสูตรนิติศาสตร์ (ถ้าเป็นวิชาเลือกเสรี ให้เพิ่มในหมวดวิชาเลือกเสรีก่อน)" }); continue; }
+    const before = next.courses[it.code] ? JSON.stringify(next.courses[it.code]) : null;
+    const rec = next.courses[it.code] || { mode: "grade", attempts: [] };
+    const notes = [];
+    const exam = a => {
+      if (it.examDate && a.examDate !== it.examDate) { a.examDate = it.examDate; notes.push(`วันสอบ ${thaiDate(it.examDate)}`); }
+      if (it.examPeriod && a.examPeriod !== it.examPeriod) { a.examPeriod = it.examPeriod; notes.push(`คาบ ${it.examPeriod}`); }
+    };
+    if (it.result) {
+      const open = [...rec.attempts].reverse().find(a => a.result == null && !(it.retake && a.kind === "retake"));
+      const last = rec.attempts[rec.attempts.length - 1];
+      // the result this text reports belongs to the regular attempt when "ลงซ่อม" follows it
+      const target = it.retake ? [...rec.attempts].reverse().find(a => a.kind === "regular") : (open || last);
+      if (!target) {
+        rec.attempts.push({ kind: "regular", semester: "ภาคก่อน", result: it.result });
+        notes.push(`ผล ${resultLabel(it.result)}`);
+      } else if (normalizeGrade(target.result) !== normalizeGrade(it.result) || String(target.result) !== it.result) {
+        notes.push(target.result == null ? `ผล ${resultLabel(it.result)}` : `แก้ผล ${resultLabel(target.result)} → ${resultLabel(it.result)}`);
+        target.result = it.result;
+      }
+      if (it.retake && isFail(it.result) && !rec.attempts.some((a, i) => a.kind === "retake" && a.result == null &&
+          i > rec.attempts.findIndex(b => b === target))) {
+        rec.attempts.push({ kind: "retake", semester: sem, result: null });
+        notes.push(`ลงสอบซ่อม ${sem}`);
+      }
+      const retakeA = it.retake ? rec.attempts.find(a => a.kind === "retake" && a.result == null) : null;
+      if (retakeA) exam(retakeA);
+    } else {
+      const status = courseStatus(rec);
+      let a = rec.attempts.find(x => x.semester === sem && x.result == null);
+      if (!a && status === "passed") { changes.push({ code: it.code, type: "same", text: "ผ่านแล้ว ไม่เปลี่ยน" }); continue; }
+      if (!a) {
+        a = { kind: status === "retake" ? "retake" : "regular", semester: sem, result: null };
+        rec.attempts.push(a);
+        notes.push(status === "retake" ? `ลงสอบซ่อม ${sem}` : `ลงเรียน ${sem}`);
+      }
+      exam(a);
+    }
+    rec.mode = recordMode(rec);
+    next.courses[it.code] = rec;
+    if (before === JSON.stringify(rec)) changes.push({ code: it.code, type: "same", text: "ข้อมูลตรงกันแล้ว" });
+    else changes.push({ code: it.code, type: before ? "update" : "new", text: notes.join(" · ") || "อัปเดต" });
+  }
+  return { next, changes };
+}
+
 /* ======================== Storage ======================== */
 
 let state = emptyState();
@@ -2200,6 +2323,55 @@ function renderTableBody(body) {
   body.replaceChildren(...nodes);
 }
 
+/* ======================== Paste from e-Service dialog ======================== */
+
+function openPasteDialog() {
+  const dlg = document.getElementById("dlg");
+  const ta = el("textarea", { rows: "10", class: "paste",
+    placeholder: "วางข้อความที่นี่ เช่น\n\nวิชา:  RAM1112   จำนวนหน่วยกิต: 3\nวัน - เวลา สอบไล่ : 21 มี.ค. 2570  A\n\nRAM1204  /3  D#  ผ่าน\nRAM1111  /3  F# (สอบตก หรือ ขาดสอบ) ลงซ่อม\nLAW1102  2  I (ยังไม่ทราบผล)" });
+  const preview = el("div");
+  const applyBtn = el("button", { class: "primary", type: "button", text: "นำเข้า", disabled: true });
+  let plan = null;
+  const TYPE = { new: ["เพิ่มใหม่", "st-studying"], update: ["อัปเดต", "st-pending"], same: ["ไม่เปลี่ยน", "st-none"], unknown: ["ข้ามไป", "st-reenroll"] };
+  const check = () => {
+    const items = parseEService(ta.value);
+    plan = planImport(CURRICULUM, state, items);
+    const n = plan.changes.filter(c => c.type === "new" || c.type === "update").length;
+    applyBtn.disabled = n === 0;
+    applyBtn.textContent = n ? `นำเข้า ${n} รายการ` : "ไม่มีอะไรเปลี่ยน";
+    if (!items.length) { preview.replaceChildren(el("div", { class: "err", text: "ไม่พบรหัสวิชาในข้อความ" })); return; }
+    preview.replaceChildren(
+      el("div", { class: "hint", text: `พบ ${items.length} วิชา · วิชาที่ยังไม่มีผลจะลงในภาค ${state.currentSemester} · วิชาที่มีผลแล้วแต่ยังไม่เคยบันทึกจะบันทึกเป็น "ภาคก่อน"` }),
+      el("table", { class: "courses preview" }, el("tbody", {}, plan.changes.map(c => {
+        const f = findCourse(c.code, CURRICULUM, state);
+        const after = plan.next.courses[c.code];
+        return el("tr", {},
+          el("td", { class: "code", text: c.code }),
+          el("td", {}, f ? f.course.name : "", el("span", { class: "en", text: c.text })),
+          el("td", { class: "nowrap" }, after && c.type !== "unknown" ? badge(courseStatus(after)) : ""),
+          el("td", { class: "nowrap" }, el("span", { class: `badge ${TYPE[c.type][1]}`, text: TYPE[c.type][0] })));
+      }))));
+  };
+  ta.addEventListener("input", () => { clearTimeout(ta._t); ta._t = setTimeout(check, 250); });
+  applyBtn.addEventListener("click", () => {
+    if (!plan) return;
+    if (plan.changes.some(c => /แก้ผล/.test(c.text)) && !confirm("มีบางวิชาที่ผลสอบจะถูกเปลี่ยน ยืนยันนำเข้า?")) return;
+    const n = plan.changes.filter(c => c.type === "new" || c.type === "update").length;
+    state = plan.next; saveState(); dlg.close(); render();
+    toast(`นำเข้าแล้ว ${n} วิชา`);
+  });
+  dlg.replaceChildren(
+    el("div", { class: "dlg-h" }, el("h3", { text: "📋 วางข้อความจาก e-Service" }),
+      el("button", { type: "button", "aria-label": "ปิด", text: "✕", onclick: () => dlg.close() })),
+    el("div", { class: "dlg-b" },
+      el("div", { class: "note", text: "เปิดหน้า e-Service (ผลการลงทะเบียน / ผลสอบ) → เลือกข้อความทั้งหมด (Ctrl+A หรือกดค้าง → เลือกทั้งหมด) → คัดลอก → วางในช่องด้านล่าง แอปจะอ่านรหัสวิชา วันสอบ คาบสอบ และเกรดให้เอง ข้อความไม่ถูกส่งไปที่ไหน" }),
+      ta, preview),
+    el("div", { class: "dlg-f" }, el("span", { class: "spacer" }),
+      el("button", { type: "button", text: "ยกเลิก", onclick: () => dlg.close() }), applyBtn));
+  if (!dlg.open) dlg.showModal();
+  ta.focus();
+}
+
 /* ======================== Screen 3: detail dialog ======================== */
 
 function openDialog(code) {
@@ -2423,6 +2595,88 @@ function runSelfTests() {
     eq([p.passedCredits, p.remainingCredits], [3, 3]);
     eq(validateCustomCourse(CURRICULUM, s, allGroups(CURRICULUM).find(g => g.id === "free"), { code: "LAW1104", credits: 3 }) !== null, true);
   });
+  const ESERVICE_FIXTURE = `รายวิชาตามทักษะ ไมนอยกวา 30 หนวยกิต
+1. กลุมวิชาพัฒนาทักษะการเรียนรูตลอดชีวิต ไมนอยกวา  15  หนวยกิต หนวยกิต
+1.1 ดานทักษะการใชภาษาเพื่อการสื่อสาร 9 หน่วยกิต
+(1) ภาษาไทย (เลือก 1 วิชา) จำนวนหน่วยกิต: 3
+RAM1103  3หน่วยกิต        ผ่าน
+(2) ภาษาอังกฤษ  (บังคับ 1 วิชา) จำนวนหน่วยกิต: 3
+RAM1111\t/3 หน่วยกิต \tF# (สอบตก หรือ ขาดสอบ) ลงซ่อม
+(3) ภาษาและวัฒนธรรมตางประเทศ (เลือก 1 วิชา)  จำนวนหน่วยกิต: 3
+วิชา:  RAM1112\t \tจำนวนหน่วยกิต: 3
+ชื่อวิชาภาษาไทย: \t ภาษาและวัฒนธรรมอังกฤษ
+ชื่อวิชาภาษาอังกฤษ: \t ENGLISH LANGUAGE AND CULTURE
+วัน - เวลา สอบไล่  :21 มี.ค. 2570  A
+1.2 ดานทักษะการใชเทคโนโลยี  (เลือก 1 วิชา)
+วิชา:  RAM1131\t \tจำนวนหน่วยกิต: 3
+ชื่อวิชาภาษาไทย: \t ทักษะการเข้าใจดิจิทัล
+ชื่อวิชาภาษาอังกฤษ: \t DIGITAL LITERACY
+วัน - เวลา สอบไล่ :9 มี.ค. 2570  A
+1.3 ดานทักษะการปรับตัว  (เลือก 1 วิชา)
+วิชา:  RAM1142\t \tจำนวนหน่วยกิต: 3
+ชื่อวิชาภาษาไทย: \t การพัฒนาคุณภาพชีวิตและสังคม
+ชื่อวิชาภาษาอังกฤษ: \t QUALITY OF LIFE AND SOCIETY DEVELOPMENT
+วัน - เวลา สอบไล่ : 19 มี.ค. 2570  B
+2. กลุมวิชาพัฒนาทักษะการเปนผูสรางสรรคนวัตกรรม ไมนอยกวา 6  หนวยกิต หนวยกิต
+2.1 ดานทักษะการคิด  (เลือก 1 วิชา จำนวนหน่วยกิต: 3
+RAM1204\t /3 \tD# ผ่าน 
+2.2 ดานทักษะการเปนผูประกอบการ (เลือก 1 วิชา)
+วิชา:  RAM1212\t \tจำนวนหน่วยกิต: 3
+ชื่อวิชาภาษาไทย: \t ผู้ประกอบการรุ่นใหม่
+ชื่อวิชาภาษาอังกฤษ: \t SMART ENTREPRENEURS
+วัน - เวลา สอบไล่ : 16 มี.ค. 2570  B
+3. กลุมวิชาพัฒนาทักษะการเปนพลเมืองที่เขมแข็ง ไมนอยกวา 9 หนวยกิต หนวยกิต
+3.1 ดานทักษะการเปนพลเมืองและการมีจิตอาสา 6
+บังคับ 1 วิชา 3 หน่วยกิต
+วิชา:  RAM1301\t \tจำนวนหน่วยกิต: 3
+ชื่อวิชาภาษาไทย: \t คุณธรรมคู่ความรู้
+ชื่อวิชาภาษาอังกฤษ: \t MORALITY AND KNOWLEDGE
+วัน - เวลา สอบไล่ :10 มี.ค. 2570  B
+เลือก 1 วิชา 3 หน่วยกิต
+วิชา:  RAM1302\t \tจำนวนหน่วยกิต: 3
+ชื่อวิชาภาษาไทย: \t การเมืองและกฎหมายในชีวิตประจำวัน
+ชื่อวิชาภาษาอังกฤษ: \t POLITICS AND LAW IN DAILY LIFE
+วัน - เวลา สอบไล่ : 18 มี.ค. 2570  B
+3.2 ดานการเห็นคุณคาของศิลปะและวัฒนธรรม  (เลือก 1 วิชา) 3 หน่วยกิต
+วิชา:  RAM1312\t \tจำนวนหน่วยกิต: 3
+ชื่อวิชาภาษาไทย: \t วัฒนธรรมร่วมสมัยกับการเปลี่ยนฉับพลันทางดิจิทัล
+ชื่อวิชาภาษาอังกฤษ: \t CONTEMPORARY CULTURE AND DIGITAL DISRUPTION
+วัน - เวลา สอบไล่  :\t20 มี.ค. 2570  A
+หมวดวิชาเฉพาะ
+กลุมวิชาแกน (วิชาบังคับทางกฎหมาย) 92 หนวยกิต
+นักศึกษาคณะนิติศาสตรทุกคนตองเรียนวิชากฎหมายในหมวดวิชาเฉพาะทุกกระบวนวิชาจํานวน 40 กระบวนวิชา 
+1. กลุมวิชาหลักทั่วไปแหงกฎหมาย
+LAW1102\t2\tI (ยังไม่ทราบผล)
+วิชา:  LAW1106\t \tจำนวนหน่วยกิต: 3
+ชื่อวิชาภาษาไทย: \t ประวัติศาสตร์กฎหมายไทยและระบบกฎหมาย หลัก
+ชื่อวิชาภาษาอังกฤษ: \t THAI LEGAL HISTORY AND MAJOR LEGAL SYSTEMS
+วัน - เวลา สอบไล่: 19 มี.ค. 2570  A`;
+  t("แยกข้อความ e-Service (ข้อความจริงของผู้ใช้)", () => {
+    const items = parseEService(ESERVICE_FIXTURE);
+    eq(items.map(i => i.code), Object.keys(SEED_DATA.courses));
+    const by = Object.fromEntries(items.map(i => [i.code, i]));
+    eq([by.RAM1103.result, by.RAM1111.result, by.RAM1111.retake, by.RAM1204.result, by.LAW1102.result], ["P", "F#", true, "D#", "I"]);
+    eq([by.RAM1112.result, by.RAM1112.examDate, by.RAM1112.examPeriod], [null, "2027-03-21", "A"]);
+    eq([by.RAM1131.examDate, by.RAM1312.examDate, by.RAM1312.examPeriod, by.LAW1106.examPeriod], ["2027-03-09", "2027-03-20", "A", "A"]);
+    eq(by.RAM1103.examDate, undefined, "ไม่มีวันสอบ");
+  });
+  t("นำเข้าจากสถานะว่าง = ข้อมูลเริ่มต้น, วางซ้ำไม่เปลี่ยน", () => {
+    const items = parseEService(ESERVICE_FIXTURE);
+    const p1 = planImport(CURRICULUM, emptyState(), items);
+    for (const code of Object.keys(SEED_DATA.courses)) eq(p1.next.courses[code], SEED_DATA.courses[code], code);
+    eq(p1.changes.every(c => c.type === "new"), true);
+    const p2 = planImport(CURRICULUM, p1.next, items);
+    eq(p2.changes.map(c => c.type), items.map(() => "same"), "idempotent");
+  });
+  t("นำเข้า: วิชาไม่อยู่ในหลักสูตร, ผลสอบเทอมนี้, แก้ผล", () => {
+    const p = planImport(CURRICULUM, clone(SEED_DATA), parseEService("ENG1001 3 B\nRAM1112 /3 B+\nRAM1204 /3 C"));
+    eq(p.changes.map(c => c.type), ["unknown", "update", "update"]);
+    eq(p.next.courses.RAM1112.attempts, [{ kind: "regular", semester: "2/2569", result: "B+", examDate: "2027-03-21", examPeriod: "A" }]);
+    eq(/แก้ผล/.test(p.changes[2].text), true);
+    const r = planImport(CURRICULUM, clone(SEED_DATA), parseEService("RAM1111 /3 B"));  // retake passed
+    eq(courseStatus(r.next.courses.RAM1111), "passed");
+    eq(parseThaiDate("5", "ม.ค.", "70"), "2027-01-05");
+  });
   t("สรุปเกรดที่ได้", () => {
     const d = gradeDistribution(seed, look);
     eq(Object.keys(d).sort(), ["D", "F", "P"]);
@@ -2463,6 +2717,7 @@ semSel.addEventListener("change", () => { state.currentSemester = semSel.value; 
 
 document.querySelectorAll("#tabs [data-tab]").forEach(b => b.addEventListener("click", () => { ui.tab = b.dataset.tab; render(); }));
 document.getElementById("btn-export").addEventListener("click", exportState);
+document.getElementById("btn-paste").addEventListener("click", openPasteDialog);
 document.getElementById("btn-import").addEventListener("click", () => document.getElementById("file-import").click());
 document.getElementById("file-import").addEventListener("change", e => { if (e.target.files[0]) importFile(e.target.files[0]); e.target.value = ""; });
 document.getElementById("btn-reset").addEventListener("click", () => {
